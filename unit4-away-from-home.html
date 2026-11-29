@@ -69,6 +69,8 @@ h2{font-size:clamp(1.7rem,3.4vw,2.6rem);color:var(--navy)}
 .hero-art span{display:block;aspect-ratio:1/1;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 12px 26px -16px rgba(29,42,87,.7)}
 .hero-art span:nth-child(odd){transform:rotate(-2deg)}.hero-art span:nth-child(even){transform:rotate(2deg)}
 .hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-art span{position:relative;cursor:pointer}.hero-art .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(29,42,87,.88);color:#fff;font:700 .9rem var(--head);padding:7px 4px;text-align:center;line-height:1.15;opacity:0;transition:opacity .2s}.hero-art span.show .cap{opacity:1}
+.vc{cursor:pointer}
 .hero-art span{animation:bob2 3.2s ease-in-out infinite}
 @keyframes bob2{0%,100%{translate:0 0}50%{translate:0 -8px}}
 .hero-art span:nth-child(2n){animation-delay:.6s}.hero-art span:nth-child(3n){animation-delay:1.2s}
@@ -425,11 +427,9 @@ function mcqList(id,items,c){
 add("vocab",'<div class="hero"><div><span class="unit">UNIT 4</span><h1>Away from Home</h1><p>Hotels, rooms, phone messages and asking for help when you travel.</p>'+
  '<div class="goals"><div class="goal"><b>1</b>Leave and take telephone messages</div><div class="goal"><b>2</b>Check in to and out of a hotel</div><div class="goal"><b>3</b>Request services in a hotel</div></div>'+
  '<p style="margin:14px 0 8px;font-weight:800;color:var(--ink)">Today’s plan</p><div class="road">'+SECTIONS.map(function(s){return '<button type="button" data-goto-sec="'+s.id+'" style="--c:'+s.c+'"><span class="big">'+s.ic+'</span>'+s.name+'</button>'}).join("")+'</div></div>'+
- '<div class="hero-art" aria-hidden="true">'+["hotel","hostel","pool","bnb","rental","camp"].map(function(k){return '<span>'+IM(k)+'</span>'}).join("")+'</div></div>',{title:true});
+ '<div class="hero-art">'+[["hotel","a hotel"],["hostel","a youth hostel"],["pool","a pool"],["bnb","a bed and breakfast"],["rental","a short-term vacation rental"],["camp","a campground"]].map(function(k){return '<span class="hp" role="button" tabindex="0" data-say="'+k[1].replace(/^an? /,"")+'">'+IM(k[0],k[1])+'<b class="cap">🔊 '+k[1]+'</b></span>'}).join("")+'</div></div>',{title:true});
 /* ---- vocab ---- */
 add("vocab",'<div class="divider" style="--c:var(--lime-d)"><span class="no">01</span><span style="font-size:2.6rem">🛎️</span><h2>Hotel vocabulary</h2><p>Places to stay, hotel facilities and amenities, rooms and beds, phone messages, and how to ask for services.</p><div class="chips"><span>Tap 🔊 to hear a word</span><span>Rate · Flip · Play</span></div></div>');
-add("vocab",kick("vocab","Warm-up")+'<h2>Kinds of accommodations</h2><p class="lead">When you’ve traveled, which kinds of accommodations have you stayed in?</p>'+vcards(ACCOM,false,"var(--lime-d)").replace('<div class="grid"','<div class="grid" style="--min:190px;--ar:4/3"')+
- '<div class="ask" style="--c:var(--lime-d)"><span class="em">💬</span><span>“I once stayed in a big fancy hotel. It was awesome.” Now you!</span></div>');
 add("vocab",kick("vocab","Survey")+'<h2>Hotel facilities</h2><div class="legend"><span><i style="background:var(--lime-d)">1</i>essential</span><span><i style="background:var(--gold)">2</i>desirable</span><span><i style="background:#9aa0ad">3</i>unnecessary</span></div><p class="lead">Rate each facility: how important is it to <b>you</b>?</p>'+vcards(FACIL,true,"var(--sky)").replace('<div class="grid"','<div class="grid" style="--min:140px;--ar:1/1"'));
 add("vocab",kick("vocab","Survey")+'<h2>Amenities</h2><div class="legend"><span><i style="background:var(--lime-d)">1</i>essential</span><span><i style="background:var(--gold)">2</i>desirable</span><span><i style="background:#9aa0ad">3</i>unnecessary</span></div><p class="lead">The small things in your room. Which ones do you really need?</p>'+vcards(AMEN,true,"var(--teal)").replace('<div class="grid"','<div class="grid" style="--min:124px;--ar:4/3"')+
  '<div class="ask" style="--c:var(--teal);--c-l:var(--teal-l)"><span class="em">🗣️</span><span>Pair work: Talk about a time you stayed in a hotel or other accommodation. What facilities and amenities were there?</span></div>');
@@ -438,19 +438,11 @@ add("vocab",kick("vocab","Lesson 2")+'<h2>Kinds of hotel rooms and beds</h2>'+vc
 add("vocab",kick("vocab","Lesson 1")+'<h2>Telephone messages</h2><p class="lead">Read the word. Can you explain it? Tap the card to check.</p><div class="grid" style="--min:210px">'+PHONE.map(function(p,i){
  return '<button class="flip" type="button" aria-pressed="false" style="animation:pop .45s '+(i*70)+'ms backwards"><span class="fi"><span class="fa"><span class="em">'+p[0]+'</span><span class="w">'+esc(p[1])+'</span><small>tap to flip</small></span><span class="fb">'+esc(p[2])+'</span></span></button>'}).join("")+'</div>');
 add("vocab",kick("vocab","Lesson 3")+'<h2>Ways to request services in a hotel</h2><p class="lead">Listen and repeat. Say each request politely.</p><div class="phr">'+REQ.map(function(r,i){return '<div class="pc" style="animation-delay:'+(i*70)+'ms"><span class="pic">'+IM(r[0])+'</span><span class="t">'+esc(r[1])+'</span>'+sayBtn(r[1].replace(" / towels / hangers",""),"var(--coral)")+'</div>'}).join("")+'</div>');
-add("vocab",kick("vocab","Lesson 3 · Recycle this language")+'<h2>Problems in the room</h2><div class="probs"><div class="comics"><figure>'+IM("r406","Room 406")+'<figcaption>Room 406</figcaption></figure><figure>'+IM("r407","Room 407")+'<figcaption>Room 407</figcaption></figure></div><div class="pboxes">'+
- '<div class="box" style="--c:var(--coral)"><h3>🙋 Guest</h3><div class="lines"><div>The <span class="blank"></span> won’t open / close / turn on / turn off.</div><div>The <span class="blank"></span> isn’t working / is broken / is clogged.</div><div>The <span class="blank"></span> is making a weird sound.</div></div></div>'+
- '<div class="box" style="--c:var(--sky)"><h3>🛎️ Staff</h3><div class="lines"><div>I’ll connect you with <span class="blank"></span>.</div><div>I’m sorry about that.</div><div>That’s ridiculous.</div><div>We’ll send someone to <span class="blank"></span>.</div></div></div>'+
- '<div class="ask" style="--c:var(--coral);--c-l:var(--coral-l)"><span class="em">🎭</span><span>Try it: <i>“Hello. This is Sara in Room 406. The air conditioner is making a weird sound.”</i> — <i>“I’m sorry about that. We’ll send someone to check it.”</i></span></div></div></div>');
 add("vocab",kick("vocab","Quick game")+'<h2>Which word is it?</h2><div class="qbox" id="game"></div>');
 /* ---- zoom ---- */
 add("zoom",'<div class="divider" style="--c:var(--coral)"><span class="no">02</span><span style="font-size:2.6rem">🔍</span><h2>Zoom-In</h2><p>Paula and Brad are planning a vacation. Hotel, B&amp;B or vacation rental? Listen and notice the featured words and phrases.</p><div class="chips"><span>Listen</span><span>Understand from context</span><span>Think and explain</span><span>Speak</span></div></div>');
 add("zoom",kick("zoom","A · Read and listen")+'<h2>Planning a vacation</h2><div class="accent"><span>🎙️ Understand a variety of accents:</span><span><b>Paula</b> = American English (regional)</span><span><b class="bb">Brad</b> = American English (standard)</span><button class="chip" type="button" id="ftBtn" style="background:var(--sky-l);color:var(--sky)" aria-pressed="true">Featured phrases: on</button></div>'+player("wu","Zoom-In: Paula and Brad")+
  '<div class="convo" id="convo">'+[[0,4,"zi1"],[4,9,"zi2"],[9,13,"zi3"]].map(function(g){return '<div class="panel"><div class="ph">'+IM(g[2],"Paula and Brad")+'</div>'+ZOOM.slice(g[0],g[1]).map(function(l){return '<div class="ln '+l[0]+'" data-t="'+l[1]+'"><span class="who">'+(l[0]==="p"?"Paula":"Brad")+'</span><span>'+l[2]+'</span></div>'}).join("")+'</div>'}).join("")+'</div><p class="lead" style="font-size:.95rem">Tip: tap any line to play it from there.</p>');
-add("zoom",kick("zoom","B · Understand from context")+'<h2>What does Brad mean?</h2><p class="lead">Look at the featured words and phrases. Choose the correct answer.</p>'+mcqList("ufc",UFC,"var(--coral)"));
-add("zoom",kick("zoom","C · Think and explain")+'<h2>What does each person mean?</h2><p class="lead">Explain it to a partner in your own words. Then tap to see one possible answer.</p><div class="mq">'+TAE.map(function(t,i){return '<div class="rv"><div class="q"><span class="n" style="--c:var(--coral)">'+(i+1)+'</span><span>'+esc(t[0])+'</span><button class="btn soft tog" type="button">Show</button></div><div class="a">💡 '+esc(t[1])+'</div></div>'}).join("")+'</div>');
-add("zoom",kick("zoom","Speaking · Pair work")+'<h2>Which kind of accommodation do you prefer?</h2><p class="lead">Use the vocabulary from the survey: facilities and amenities.</p><div class="bubbles"><div class="bub"><span class="em">👩</span><span>I prefer large hotels. They usually have a fitness center, and that’s important to me.</span></div><div class="bub"><span class="em">🧔</span><span>Personally, I prefer youth hostels. I like to meet people my age.</span></div></div>'+
- '<div class="cols"><div class="box" style="--c:var(--lime-d)"><h3>🏨 Places</h3><div class="lines"><div>a hotel · a youth hostel</div><div>a bed and breakfast · a campground</div><div>a short-term vacation rental</div></div></div><div class="box" style="--c:var(--sky)"><h3>🗣️ Useful language</h3><div class="lines"><div>I prefer … because …</div><div>Personally, I’d rather stay in …</div><div>The upside / downside is …</div><div>It costs an arm and a leg!</div></div></div></div>');
 /* ---- listening ---- */
 add("listen",'<div class="divider" style="--c:var(--sky)"><span class="no">03</span><span style="font-size:2.6rem">🎧</span><h2>Listening</h2><p>Phone calls, phone messages and hotel guests with problems. Use “Jump to” to play one conversation again.</p><div class="chips"><span>Lesson 1 · B &amp; F</span><span>Lesson 3 · C, D &amp; E</span></div></div>');
 add("listen",kick("listen","Lesson 1 · B · Listen to activate vocabulary")+'<h2>Four phone calls</h2><div class="two"><div class="sticky">'+player("l102","Lesson 1 · Exercise B")+'<p class="lead">Listen to the phone calls. Complete the statements with words or phrases from the vocabulary.</p></div><div class="mq">'+L1B.map(function(r,i){
@@ -504,12 +496,17 @@ function confetti(x,y){var em=["🎉","⭐","✨","🎊"];for(var k=0;k<10;k++){
 var voice=null;
 function pickVoice(){try{var v=speechSynthesis.getVoices();voice=v.filter(function(x){return /en-US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Natural/i.test(x.name)})[0]||v.filter(function(x){return /en-US/i.test(x.lang)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null}catch(e){}}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+var curU=null;
 function say(t,btn){
   if(!("speechSynthesis" in window)){toast("This browser can’t read words aloud.");return}
-  stopAudio();speechSynthesis.cancel();$$(".say.on").forEach(function(b){b.classList.remove("on")});
-  var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;if(voice)u.voice=voice;
+  try{stopAudio()}catch(e){}
+  $$(".say.on").forEach(function(b){b.classList.remove("on")});
+  try{speechSynthesis.cancel()}catch(e){}
+  if(!voice)pickVoice();
+  var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;u.volume=1;if(voice)u.voice=voice;
   if(btn){btn.classList.add("on");u.onend=u.onerror=function(){btn.classList.remove("on")}}
-  speechSynthesis.speak(u);
+  curU=u;
+  setTimeout(function(){try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)},120);
 }
 
 /* ---- audio players ---- */
@@ -544,7 +541,8 @@ var ftBtn=$("#ftBtn");if(ftBtn)ftBtn.onclick=function(){var on=ftBtn.getAttribut
 
 /* ---- generic clicks ---- */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-say]");if(t){say(t.getAttribute("data-say"),t);return}
+  var t=e.target.closest("[data-say]");if(t){if(t.classList.contains("hp"))t.classList.add("show");say(t.getAttribute("data-say"),t);return}
+  t=e.target.closest(".vc");if(t&&!e.target.closest(".rate")){var sb=$(".say",t);if(sb){say(sb.getAttribute("data-say"),sb);return}}
   t=e.target.closest("[data-goto-sec]");if(t){goSec(t.getAttribute("data-goto-sec"));return}
   t=e.target.closest("[data-goto]");if(t){go(+t.getAttribute("data-goto"));return}
   t=e.target.closest(".rate button");if(t){var g=t.parentNode;$$("button",g).forEach(function(b){b.setAttribute("aria-pressed",String(b===t&&b.getAttribute("aria-pressed")!=="true"))});return}
