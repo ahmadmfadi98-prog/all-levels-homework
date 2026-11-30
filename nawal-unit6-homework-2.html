@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 6 Homework 2: Rules, Interviews and National Day</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<style>
+:root{color-scheme:light;--ink:#1d2b36;--mute:#5d6b76;--bg:#f6f8fa;--card:#fff;--line:#d9e1e7;--teal:#1f6f5c;--teal2:#e3f1ed;--coral:#e0553d;--coral2:#fdece8;--violet:#6a4fb3;--violet2:#efeaf9;--sky:#2b86c5;--sky2:#e6f2fa;--gold:#c98a0b;--gold2:#fbf3dc;--ok:#1b8a4b;--okbg:#e5f6ec;--bad:#c0392b;--badbg:#fdeceb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+header{background:#14493c;color:#fff;padding:18px 0 12px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:#cfe8e0;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#14493c}
+.tabs{top:env(safe-area-inset-top,0px)}
+.repview{font-size:14px;line-height:1.45}.repview .r{margin:1px 0;white-space:pre-wrap}
+.who input{min-width:0;flex:1 1 200px;max-width:320px}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.who input{padding:8px 10px;border-radius:8px;border:0;font-size:15px;min-width:200px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tab{flex:1;min-width:110px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;font-size:14px;color:var(--ink)}
+.tab b{display:block;font-size:15px}
+.tab.on{border-color:var(--teal);background:var(--teal2)}
+.bar{height:6px;background:#e5ebef;border-radius:4px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0}
+.panel{display:none;padding-bottom:50px}.panel.on{display:block}
+h2{font-size:19px;margin:22px 0 6px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.sec>h3{margin:0 0 4px;font-size:17px}
+.sec>p.i{margin:0 0 10px;color:var(--mute);font-size:14px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff}
+.q .t{font-weight:600;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;margin:5px 0;font-size:15px;cursor:pointer;color:var(--ink)}
+.opt:hover{background:#f1f5f8}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:6px;font-size:14px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+input.txt,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:90px}
+.btn{border:0;background:var(--teal);color:#fff;border-radius:9px;padding:8px 14px;font-size:14px;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.pdf{background:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid var(--teal);background:var(--teal2);color:var(--teal);border-radius:8px;padding:5px 10px;font-weight:600;cursor:pointer;font-size:15px}
+.chip.used{opacity:.3;pointer-events:none}
+.chip.pick{background:var(--coral2);border-color:var(--coral);color:var(--coral)}
+.line{min-height:38px;border-bottom:2px dashed var(--line);padding:4px 0;margin:6px 0;font-weight:600}
+details{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fafcfd}
+summary{cursor:pointer;font-weight:600;color:var(--sky)}
+audio{width:100%;margin:6px 0}
+.sc{margin:6px 0;font-size:14px;color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sent{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff}
+.sent .n{width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.sent .s{flex:1}.sent.done{background:var(--okbg);border-color:var(--ok)}
+.play{border:0;background:var(--sky);color:#fff;border-radius:50%;width:36px;height:36px;font-size:15px;cursor:pointer;flex:none}
+.reading p{margin:0 0 12px}
+.w{border-bottom:2px dotted var(--sky);cursor:pointer;color:#0d4f7c}
+.tip{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14493c;color:#fff;padding:10px 14px;border-radius:10px;max-width:90%;display:none;z-index:9;font-size:15px}
+table.pt{border-collapse:collapse;width:100%;font-size:14px}table.pt td,table.pt th{border:1px solid var(--line);padding:5px 8px;text-align:left}table.pt th{background:var(--teal2)}
+.done-row{margin-top:18px;padding:12px;background:var(--gold2);border-radius:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credit{font-size:13px;color:var(--mute);margin:8px 0 0}
+.pic{max-width:100%;height:auto;display:block;margin:6px 0;border:1px solid var(--line);border-radius:8px}
+.fc{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}.fc.seen{background:var(--teal2)}
+.fw{font-size:17px;flex:1;min-width:120px}.fm{margin-top:6px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.bank span,.w2{background:var(--gold2);border:1px solid #e6d3a0;border-radius:8px;padding:3px 9px;font-weight:600;display:inline-block;margin:2px}
+@media(max-width:520px){h1{font-size:19px}.tab{min-width:90px}}
+</style>
+<header><div class="wrap">
+<h1>Unit 6 Homework 2: Rules, Interviews and National Day</h1>
+<p>Five days of homework, Tuesday to Saturday. Each day is about 20 to 30 minutes. Friday is speaking: you send voice notes to your teacher. Write your name first. Your answers are saved automatically on this device.</p>
+<div class="who"><input id="nm" placeholder="Your name" aria-label="Your name"></div>
+</div></header>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<div id="panels"></div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D={"G_MCQ": [["I ___ wear my ID card at work. It's a rule.", ["don't have to", "have to", "shouldn't"], 1], ["You ___ bring food. Lunch is free today.", ["don't have to", "must", "can't"], 0], ["You ___ park here. It's for ambulances only.", ["should", "have to", "can't"], 2], ["I have a headache. I ___ drink more water.", ["don't have to", "should", "mustn't"], 1], ["You ___ tell anyone your bank PIN.", ["mustn't", "should", "have to"], 0], ["I ___ get up early tomorrow. It's a holiday.", ["can't", "must", "don't have to"], 2], ["You look tired. You ___ work so late.", ["shouldn't", "must", "have to"], 0], ["I ___ finish this report today. My manager needs it.", ["don't have to", "have to", "can't"], 1], ["You ___ use your phone during the exam.", ["should", "have to", "can't"], 2], ["You ___ wear a suit to the interview, but it's a good idea.", ["don't have to", "can't", "mustn't"], 0]], "G_MIS": [[["I", "have", "to", "goes", "to", "the", "bank", "today."], 3, "I have to go to the bank today."], [["You", "must", "to", "wear", "a", "seatbelt."], 2, "You must wear a seatbelt."], [["I", "don't", "must", "work", "on", "Saturdays."], 2, "I don't have to work on Saturdays."], [["You", "should", "to", "call", "your", "mother."], 2, "You should call your mother."], [["I", "has", "to", "leave", "at", "five."], 1, "I have to leave at five."], [["You", "can't", "smoking", "in", "the", "building."], 2, "You can't smoke in the building."], [["I", "not", "have", "to", "wear", "a", "uniform."], 1, "I don't have to wear a uniform."], [["You", "mustn't", "are", "late", "for", "the", "interview."], 2, "You mustn't be late for the interview."]], "G_BUILD": [[["finish", "to", "today.", "this", "have", "I", "report"], "I have to finish this report today."], [["have", "anything.", "to", "You", "don't", "bring"], "You don't have to bring anything."], [["drink", "water.", "You", "more", "should"], "You should drink more water."], [["passport.", "mustn't", "forget", "I", "my"], "I mustn't forget my passport."], [["can't", "You", "here.", "phone", "use", "your"], "You can't use your phone here."], [["Fridays.", "on", "work", "don't", "to", "have", "I"], "I don't have to work on Fridays."]], "G_RULE": [["Sign: NO SMOKING. (You ...)", "\\b(can't|cannot|can not|mustn't|must not)\\b"], ["Sign: SEATBELTS ON. (You ...)", "\\b(have to|must)\\b"], ["Sign: NO PHONES IN THE MEETING ROOM. (You ...)", "\\b(can't|cannot|can not|mustn't|must not)\\b"], ["Sign: SIGN IN AT RECEPTION. (You ...)", "\\b(have to|must)\\b"], ["Sign: FREE PARKING ON FRIDAYS. (You ... pay)", "\\bdon't have to\\b|\\bdo not have to\\b"], ["Sign: PLEASE DRINK WATER IN HOT WEATHER. (You ...)", "\\bshould\\b"]], "G_MINE": [["Write one thing you have to do at work. (I have to ...)", "\\bI have to\\b"], ["Write one thing you don't have to do at the weekend. (I don't have to ...)", "\\bI (don't|do not) have to\\b"], ["Write one piece of advice for a new colleague. (You should ... / You shouldn't ...)", "\\bYou should(n't| not)?\\b"]], "READ": [["", "On 2 December, the UAE celebrates Eid Al Etihad, its National Day. On this day in 1971, six emirates joined together to make one country, and Ras Al Khaimah joined in early 1972. This year is the 55th National Day. People decorate their homes, offices and cars in red, green, white and black, and families go out to watch fireworks and shows."], ["", "Celebrations are fun, but every year the Ministry of Interior also publishes rules to keep everybody safe. Here are the most important rules for this year."], ["Your car", "You can decorate your car, but you have to use approved stickers, and the UAE flag is the only flag you can show. You can't cover your windscreen or side windows with stickers, because you have to see the road clearly. You mustn't cover your number plates, and you can't change the colour of your car."], ["On the road", "You have to follow the traffic rules and the police instructions. You mustn't block the road or stop the traffic. You can't join a car parade if it is not an approved event. Passengers have to stay inside the car: they mustn't lean out of the windows or the sunroof. And you mustn't put more people in your car than the law allows. If a police officer stops you, you should stay calm and listen."], ["Noise and sprays", "You can play National Day songs and music, but you shouldn't play it so loudly that it disturbs other people. You mustn't use spray cans, inside or outside the car. This rule is for people on foot too. In past years, police in some emirates fined people for spraying foam on the roads."], ["What you don't have to do", "You don't have to decorate your car to celebrate! There are many events in special places, such as fireworks shows, concerts and heritage festivals. You don't have to drive there either. On busy evenings, you should use public transport, or park and walk."], ["After the holiday", "When the celebrations finish, you have to remove the stickers from your car. Last year, Sharjah Police asked drivers to remove them by 6 December. After that date, drivers with stickers could get a fine."], ["", "\"I love National Day,\" says Mariam, a teacher from Sharjah. \"Every year I put a small flag on my car, but I don't put stickers on the windows, because I have to see the road. I drive my children everywhere. On the evening of 2 December, we go to the fireworks. We don't have to go far, because there is a show near our home.\""], ["", "So, celebrate, have fun, and follow the rules. Happy National Day!"]], "READ_N": 426, "WORDS": {"emirates": "the seven parts of the UAE, like Sharjah and Dubai", "decorate": "make something look nice for a celebration", "fireworks": "colourful lights that explode in the sky", "Ministry of Interior": "the part of the government that looks after police and safety", "approved": "officially allowed", "stickers": "pictures or words that stick on a surface", "windscreen": "the big front window of a car", "number plates": "the signs with the car's number on the front and back", "parade": "a group of people or cars that move together to celebrate", "passengers": "people in a car who are not driving", "sunroof": "a window in the roof of a car", "disturbs": "annoys or stops someone from resting", "spray cans": "small metal cans that spray paint or foam", "fined": "made someone pay money because they broke a rule", "heritage": "the traditions and history of a country"}, "S_MCQ": [["What happened on 2 December 1971?", ["The first fireworks show took place", "Six emirates joined together to make one country", "Ras Al Khaimah joined the UAE"], 1], ["Which National Day is it this year?", ["The 71st", "The 55th", "The 50th"], 1], ["Who publishes the National Day rules?", ["The car shops", "Sharjah Police only", "The Ministry of Interior"], 2], ["Which flag can you show on your car?", ["Only the UAE flag", "No flags at all", "Any flag you like"], 0], ["Why can't you cover your windows with stickers?", ["The windows get too hot", "You have to see the road clearly", "Stickers are too expensive"], 1], ["What should you do on busy evenings?", ["Use public transport, or park and walk", "Drive faster", "Stay at home"], 0], ["What did Sharjah Police ask drivers to do last year?", ["Remove the stickers by 6 December", "Wash their cars", "Buy new stickers"], 0], ["Why doesn't Mariam's family have to go far for the fireworks?", ["They don't like fireworks", "They watch them on TV", "There is a show near their home"], 2]], "S_TF": [["You can change the colour of your car for National Day.", false], ["Passengers mustn't lean out of the sunroof.", true], ["You can play music very loudly.", false], ["The spray can rule is only for drivers.", false], ["You have to decorate your car to celebrate.", false], ["Mariam puts stickers on her car windows.", false], ["You have to follow the police instructions.", true], ["There are fireworks shows and concerts for National Day.", true]], "S_OK": [["Putting a UAE flag on your car", true], ["Covering your number plates", false], ["Playing music quietly", true], ["Using a spray can on the road", false], ["Going to an approved fireworks show", true], ["Putting stickers on the windscreen", false], ["Joining a car parade that is not approved", false], ["Walking to a heritage festival", true]], "S_VOC": [["The big front window of a car is the ______.", ["windscreen"], "windscreen"], ["People in a car who are not driving are ______.", ["passengers"], "passengers"], ["Colourful lights that explode in the sky are ______.", ["fireworks"], "fireworks"], ["The window in the roof of a car is the ______.", ["sunroof"], "sunroof"], ["Officially allowed means ______.", ["approved"], "approved"], ["The UAE is made of seven ______.", ["emirates"], "emirates"]], "S_KW": [["Rule 1: something they have to do. (You have to ...)", "\\byou (have to|must)\\b"], ["Rule 2: something they mustn't or can't do. (You mustn't ... / You can't ...)", "\\b(can't|cannot|can not|mustn't|must not)\\b"]], "VQ": [["m", "Did Rachel have trouble finding the office?", ["No, the directions on the website were great", "Yes, she called the office", "Yes, she was late"], 0], ["m", "What did Rachel study?", ["Graphic design", "Toy design", "Business"], 1], ["m", "What is her job now?", ["Vice President", "Director of Toy Production", "Team leader"], 1], ["m", "Why is she looking for a new job?", ["She has run out of room to grow at her company", "She doesn't like her team", "Her company is closing"], 0], ["m", "What attracted Rachel to the company?", ["Its focus on growth", "Its high salaries", "Its big offices"], 0], ["m", "What happened to the competitor's toy in Rachel's story?", ["It closed their project", "It was better than their toy", "It became the key to their success"], 2], ["m", "What job would Rachel like in five years?", ["Director of Toy Production", "A public speaking teacher", "Vice President, with a focus on development"], 2], ["m", "What does Rachel ask the interviewer first?", ["How much is the salary?", "When can I start?", "What did the person you hired do that impressed you most?"], 2], ["t", "Rachel graduated from the University of Florida in 2010.", true], ["t", "A friend saw the job on LinkedIn and sent it to her.", true], ["t", "Rachel's greatest strength is public speaking.", false], ["t", "Rachel's team launched a better toy six months later.", true], ["t", "The team members are new to the company.", false], ["t", "The interviewer will call Rachel in the next three days.", true], ["f", "Rachel: \"My greatest strength is a combination of enthusiasm and ______.\"", ["persistence"], "persistence"], ["f", "Rachel read an article about the company in Business ______.", ["weekly"], "Weekly"], ["f", "Rachel's real weakness is public ______.", ["speaking"], "speaking"], ["f", "Interviewer: \"This will be the ______ time we've brought in a new team leader in four years.\"", ["third", "3rd"], "third"]], "VN": [["Tell me a little about yourself.", "I studied ... / I have been working at ... for ... years. / I have a lot of experience in ..."], ["Tell me about a time when something went wrong at work.", "We were ... when ... / So I decided to ... / In the end, ..."], ["What is your greatest strength?", "My greatest strength is ... I find that this is very important when I ..."], ["What is your greatest weakness?", "My greatest weakness is ... It shows up when ... I have worked on it by ..."], ["Where do you see yourself in five years?", "In five years, I would like to be ..."]], "SENT": ["I have to wear my ID card at work.", "I have to start at eight o'clock.", "I don't have to work on Fridays.", "I don't have to wear a uniform.", "I must finish this report today.", "I mustn't be late for the meeting.", "I mustn't forget my passport.", "I should drink more water.", "I shouldn't drink so much coffee.", "I can't use my phone in meetings.", "I have to call my manager.", "I don't have to get up early tomorrow.", "You have to sign in at reception.", "You don't have to bring anything.", "You must wear a seatbelt.", "You mustn't share your password.", "You should ask questions.", "You shouldn't work so late.", "You can't park here.", "You can't smoke in the building.", "You don't have to wear a suit.", "You should take a break.", "You have to follow the rules.", "You mustn't be late.", "You should call your mother.", "I studied at the University of Sharjah.", "I've been working there for many years.", "I have a lot of experience in social work.", "My greatest strength is patience.", "My greatest weakness is public speaking.", "I've worked hard to improve it.", "In five years, I'd like to be a manager.", "I heard about the job from a friend.", "I was really impressed with your work.", "Can you tell me about the team?", "Thank you for meeting with me.", "I look forward to hearing from you.", "It was great to meet you.", "You have to use approved stickers.", "You can't cover your windows.", "You mustn't cover your number plates.", "You have to follow the police.", "You mustn't block the road.", "You shouldn't play music too loudly.", "You mustn't use spray cans.", "You don't have to decorate your car.", "You should use public transport.", "You have to remove the stickers after the holiday.", "Happy National Day!", "I love the fireworks on National Day."], "SENTH": ["I <b>have</b> to <b>wear</b> my <b>ID</b> <b>card</b> at <b>work</b>.", "I <b>have</b> to <b>start</b> at <b>eight</b> o'clock.", "I <b>don't</b> have to <b>work</b> on <b>Fridays</b>.", "I <b>don't</b> have to <b>wear</b> a <b>uniform</b>.", "I <b>must</b> <b>finish</b> this <b>report</b> <b>today</b>.", "I <b>mustn't</b> be <b>late</b> for the <b>meeting</b>.", "I <b>mustn't</b> <b>forget</b> my <b>passport</b>.", "I <b>should</b> <b>drink</b> more <b>water</b>.", "I <b>shouldn't</b> <b>drink</b> so much <b>coffee</b>.", "I <b>can't</b> <b>use</b> my <b>phone</b> in <b>meetings</b>.", "I <b>have</b> to <b>call</b> my <b>manager</b>.", "I <b>don't</b> have to <b>get</b> up <b>early</b> <b>tomorrow</b>.", "You <b>have</b> to <b>sign</b> in at <b>reception</b>.", "You <b>don't</b> have to <b>bring</b> <b>anything</b>.", "You <b>must</b> <b>wear</b> a <b>seatbelt</b>.", "You <b>mustn't</b> <b>share</b> your <b>password</b>.", "You <b>should</b> <b>ask</b> <b>questions</b>.", "You <b>shouldn't</b> <b>work</b> so <b>late</b>.", "You <b>can't</b> <b>park</b> <b>here</b>.", "You <b>can't</b> <b>smoke</b> in the <b>building</b>.", "You <b>don't</b> have to <b>wear</b> a <b>suit</b>.", "You <b>should</b> <b>take</b> a <b>break</b>.", "You <b>have</b> to <b>follow</b> the <b>rules</b>.", "You <b>mustn't</b> <b>be</b> <b>late</b>.", "You <b>should</b> <b>call</b> your <b>mother</b>.", "I <b>studied</b> at the <b>University</b> of <b>Sharjah</b>.", "I've been <b>working</b> there for <b>many</b> <b>years</b>.", "I have a <b>lot</b> of <b>experience</b> in <b>social</b> <b>work</b>.", "My <b>greatest</b> <b>strength</b> is <b>patience</b>.", "My <b>greatest</b> <b>weakness</b> is <b>public</b> <b>speaking</b>.", "I've <b>worked</b> hard to <b>improve</b> it.", "In <b>five</b> <b>years</b>, I'd <b>like</b> to be a <b>manager</b>.", "I <b>heard</b> about the <b>job</b> from a <b>friend</b>.", "I was <b>really</b> <b>impressed</b> with your <b>work</b>.", "Can you <b>tell</b> me about the <b>team</b>?", "<b>Thank</b> you for <b>meeting</b> with <b>me</b>.", "I <b>look</b> <b>forward</b> to <b>hearing</b> from you.", "It was <b>great</b> to <b>meet</b> you.", "You <b>have</b> to use <b>approved</b> <b>stickers</b>.", "You <b>can't</b> <b>cover</b> your <b>windows</b>.", "You <b>mustn't</b> <b>cover</b> your <b>number</b> <b>plates</b>.", "You <b>have</b> to <b>follow</b> the <b>police</b>.", "You <b>mustn't</b> <b>block</b> the <b>road</b>.", "You <b>shouldn't</b> play <b>music</b> too <b>loudly</b>.", "You <b>mustn't</b> use <b>spray</b> <b>cans</b>.", "You <b>don't</b> have to <b>decorate</b> your <b>car</b>.", "You <b>should</b> use <b>public</b> <b>transport</b>.", "You <b>have</b> to <b>remove</b> the <b>stickers</b> after the <b>holiday</b>.", "<b>Happy</b> <b>National</b> <b>Day</b>!", "I <b>love</b> the <b>fireworks</b> on <b>National</b> <b>Day</b>."], "GROUPS": [["Set A: Rules with I (1-12)", 0, 12], ["Set B: Rules with You (13-25)", 12, 25], ["Set C: Job interview answers (26-39)", 25, 39], ["Set D: National Day rules (40-50)", 39, 50]], "YTID": "-JNjsOX0N0c", "YT": [1715, 2093]};
+const KEY='u6hw2_v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+['a','c','m','rep','rv','o','done'].forEach(k=>S[k]=S[k]||{});S.name=S.name||'';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const DAYS=[['tue','Tuesday','Grammar'],['wed','Wednesday','Reading'],['thu','Thursday','Video'],['fri','Friday','Speaking'],['sat','Saturday','Repeat after me']];
+const Q={}; // id -> {day,label,html(),res()} ; res returns {user,correct,ok} (ok null = not scored)
+let cur=(function(){try{return localStorage.getItem(KEY+'_tab')||'tue'}catch(e){return'tue'}})();
+
+function reg(id,day,label,html,res){Q[id]={day,label,html,res};return '<div id="q-'+id+'">'+html()+'</div>'}
+function refresh(id){const e=document.getElementById('q-'+id);if(e)e.innerHTML=Q[id].html();updateBars()}
+
+// ---------- widgets ----------
+function mcq(id,day,text,opts,ans,n,pic){
+  return reg(id,day,text,()=>{
+    const a=S.a[id];let h='<div class="q"><div class="t">'+(n?n+'. ':'')+esc(text)+'</div>'+(pic?'<img class="pic" alt="" src="'+D.IMG[pic]+'">':'');
+    opts.forEach((o,i)=>{let c='opt';if(a!==undefined){if(i===ans)c+=' ok';else if(i===a)c+=' bad'}
+      h+='<button class="'+c+'" onclick="pickMcq(\''+id+'\','+i+')">'+(pic?'':String.fromCharCode(97+i)+') ')+esc(o)+'</button>'});
+    if(a!==undefined)h+='<div class="fb '+(a===ans?'ok':'bad')+'">'+(a===ans?'Correct!':'Correct answer: '+esc(opts[ans]))+'</div>';
+    return h+'</div>'},
+    ()=>{const a=S.a[id];return{user:a===undefined?'':opts[a],correct:opts[ans],ok:a===undefined?false:a===ans}});
+}
+function pickMcq(id,i){if(S.a[id]!==undefined)return;S.a[id]=i;save();refresh(id)}
+function tf(id,day,text,ans,n){
+  return reg(id,day,text,()=>{
+    const a=S.a[id];let h='<div class="q"><div class="t">'+(n?n+'. ':'')+esc(text)+'</div><div class="row">';
+    [true,false].forEach(v=>{let c='opt';if(a!==undefined){if(v===ans)c+=' ok';else if(v===a)c+=' bad'}
+      h+='<button class="'+c+'" style="width:auto;min-width:110px" onclick="pickTf(\''+id+'\','+v+')">'+(v?'True':'False')+'</button>'});
+    h+='</div>';if(a!==undefined)h+='<div class="fb '+(a===ans?'ok':'bad')+'">'+(a===ans?'Correct!':'Correct answer: '+(ans?'True':'False'))+'</div>';
+    return h+'</div>'},
+    ()=>{const a=S.a[id];return{user:a===undefined?'':(a?'True':'False'),correct:ans?'True':'False',ok:a===undefined?false:a===ans}});
+}
+function pickTf(id,v){if(S.a[id]!==undefined)return;S.a[id]=v;save();refresh(id)}
+function fill(id,day,text,accept,show,n){
+  return reg(id,day,text,()=>{
+    const a=S.a[id]||'';const c=S.c[id];
+    let h='<div class="q"><div class="t">'+(n?n+'. ':'')+esc(text)+'</div><input class="txt" id="in-'+id+'" value="'+esc(a)+'" placeholder="Type your answer" oninput="S.a[\''+id+'\']=this.value;save()" '+(c?'readonly':'')+'>';
+    if(!c)h+='<button class="btn" onclick="chkFill(\''+id+'\')">Check</button>';
+    else{const ok=accept.includes(norm(a));h+='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'Correct!':'Correct answer: '+esc(show))+'</div>'}
+    return h+'</div>'},
+    ()=>{const a=S.a[id]||'';return{user:a,correct:show,ok:accept.includes(norm(a))}});
+}
+function chkFill(id){S.c[id]=1;save();refresh(id)}
+function mistake(id,day,words,wrong,correct,n){
+  return reg(id,day,words.join(' '),()=>{
+    const a=S.a[id];const c=S.c[id];
+    let h='<div class="q"><div class="t">'+(n?n+'. ':'')+'Tap the wrong word.</div><div class="chips">';
+    words.forEach((w,i)=>{let k='chip';if(c){if(i===wrong)k+=' pick';}else if(a===i)k+=' pick';
+      h+='<span class="'+k+'" onclick="pickMis(\''+id+'\','+i+')">'+esc(w)+'</span>'});
+    h+='</div>';
+    if(!c)h+='<button class="btn" onclick="chkMis(\''+id+'\')">Check</button>';
+    else h+='<div class="fb '+(a===wrong?'ok':'bad')+'">'+(a===wrong?'Correct! ':'The mistake is "'+esc(words[wrong])+'". ')+'Correct sentence: <b>'+esc(correct)+'</b></div>';
+    return h+'</div>'},
+    ()=>({user:S.a[id]===undefined?'':words[S.a[id]],correct:words[wrong]+' -> '+correct,ok:S.a[id]===wrong}));
+}
+function pickMis(id,i){if(S.c[id])return;S.a[id]=i;save();refresh(id)}
+function chkMis(id){if(S.a[id]===undefined)return;S.c[id]=1;save();refresh(id)}
+function build(id,day,words,answer,n){
+  return reg(id,day,'Build: '+words.join(' / '),()=>{
+    const a=S.a[id]||[];const c=S.c[id];
+    let h='<div class="q"><div class="t">'+(n?n+'. ':'')+'Tap the words in the correct order.</div><div class="chips">';
+    words.forEach((w,i)=>h+='<span class="chip'+(a.includes(i)?' used':'')+'" onclick="addW(\''+id+'\','+i+')">'+esc(w)+'</span>');
+    h+='</div><div class="line">'+esc(a.map(i=>words[i]).join(' '))+'</div>';
+    if(!c)h+='<button class="btn" onclick="chkB(\''+id+'\')">Check</button><button class="btn alt" onclick="clrB(\''+id+'\')">Clear</button>';
+    else{const ok=norm(a.map(i=>words[i]).join(' '))===norm(answer);h+='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'Correct!':'Correct sentence: <b>'+esc(answer)+'</b>')+'</div>'}
+    return h+'</div>'},
+    ()=>{const a=S.a[id]||[];const u=a.map(i=>words[i]).join(' ');return{user:u,correct:answer,ok:norm(u)===norm(answer)}});
+}
+function addW(id,i){if(S.c[id])return;S.a[id]=(S.a[id]||[]).concat(i);save();refresh(id)}
+function clrB(id){S.a[id]=[];save();refresh(id)}
+function chkB(id){if(!(S.a[id]||[]).length)return;S.c[id]=1;save();refresh(id)}
+function writeBox(id,day,text,n){
+  return reg(id,day,text,()=>{
+    const a=S.a[id]||'';const wc=a.trim()?a.trim().split(/\s+/).length:0;
+    return '<div class="q"><div class="t">'+(n?n+'. ':'')+esc(text)+'</div><textarea oninput="S.a[\''+id+'\']=this.value;save();wcount(\''+id+'\');updateBars()">'+esc(a)+'</textarea><div class="sc" id="wc-'+id+'">'+wc+' words</div></div>'},
+    ()=>({user:S.a[id]||'',correct:'',ok:null,teacher:true}));
+}
+function wcount(id){const a=S.a[id]||'';const e=document.getElementById('wc-'+id);if(e)e.textContent=(a.trim()?a.trim().split(/\s+/).length:0)+' words'}
+function selfCheck(id,day,q,model,n){
+  return reg(id,day,q,()=>{
+    const a=S.a[id]||'';const c=S.c[id];const m=S.m[id];
+    let h='<div class="q"><div class="t">'+(n?n+'. ':'')+esc(q)+'</div><textarea oninput="S.a[\''+id+'\']=this.value;save()" placeholder="Write a complete sentence">'+esc(a)+'</textarea>';
+    if(!c)h+='<button class="btn" onclick="showModel(\''+id+'\')">Show model answer</button>';
+    else{h+='<div class="fb ok">Model answer: <b>'+esc(model)+'</b></div><div class="row"><span>Was your answer correct?</span>'
+      +'<button class="btn'+(m===1?'':' alt')+'" onclick="selfMark(\''+id+'\',1)">Yes</button><button class="btn'+(m===0?'':' alt')+'" onclick="selfMark(\''+id+'\',0)">Not yet</button></div>'}
+    return h+'</div>'},
+    ()=>({user:S.a[id]||'',correct:model,ok:S.m[id]===undefined?false:S.m[id]===1}));
+}
+function showModel(id){S.c[id]=1;save();refresh(id)}
+function selfMark(id,v){S.m[id]=v;save();refresh(id)}
+function audioBlock(key,title){
+  return '<div class="q"><div class="t">'+esc(title)+'</div><audio controls preload="metadata" src="'+D.AUD[key]+'"></audio>'
+   +'<details><summary>Show the script (read after you listen)</summary>'+D.SCRIPTS[key].map(l=>'<p style="margin:6px 0">'+esc(l)+'</p>').join('')+'</details></div>';
+}
+function sec(title,instr,body){return '<div class="sec"><h3>'+title+'</h3><p class="i">'+instr+'</p>'+body+'</div>'}
+
+const VIDEO_HTML='<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/'+D.YTID+'?start='+D.YT[0]+'&end='+D.YT[1]+'&rel=0&playsinline=1" title="The full mock interview" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>'+'<div class="sc">Video not playing? <a href="https://www.youtube.com/watch?v='+D.YTID+'&t='+D.YT[0]+'s" target="_blank" rel="noopener">Open it on YouTube</a> and watch from 28:35 to 34:52.</div>';
+// ---------- DAY PANELS ----------
+function tue(){
+  let h='<div class="sec"><h3>Remember</h3><p class="i">Rules with I and you. Positive and negative sentences.</p>'
+    +'<div class="sc" style="line-height:1.7"><b>have to / must</b>: it is necessary. &nbsp;I <b>have to</b> work. You <b>must</b> sign in.<br>'
+    +'<b>don\'t have to</b>: it is not necessary, you can choose. &nbsp;You <b>don\'t have to</b> come.<br>'
+    +'<b>should / shouldn\'t</b>: a good idea / a bad idea. &nbsp;You <b>should</b> rest. You <b>shouldn\'t</b> work late.<br>'
+    +'<b>mustn\'t / can\'t</b>: it is not allowed. &nbsp;I <b>mustn\'t</b> be late. You <b>can\'t</b> park here.<br>'
+    +'No <b>to</b> after must, should and can\'t: You <b>must sign</b>, not <i>You must to sign</i>.</div></div>';
+  h+=sec('1. Choose the correct answer','Choose a, b or c.',D.G_MCQ.map((q,i)=>mcq('g1_'+i,'tue',q[0],q[1],q[2],i+1)).join(''));
+  h+=sec('2. Find the mistake','Each sentence has one mistake. Tap the wrong word, then check.',D.G_MIS.map((m,i)=>mistake('g2_'+i,'tue',m[0],m[1],m[2],i+1)).join(''));
+  h+=sec('3. Build the sentence','Tap the words in the correct order.',D.G_BUILD.map((b,i)=>build('g3_'+i,'tue',b[0],b[1],i+1)).join(''));
+  h+=sec('4. Write the rule','Read the sign. Write the rule with You. The page checks the key words. Your teacher will check the grammar.',D.G_RULE.map((q,i)=>writeKw('g4_'+i,'tue',q[0],q[1],i+1)).join(''));
+  h+=sec('5. My rules','Write true sentences about you. Start with I or You.',D.G_MINE.map((q,i)=>writeKw('g5_'+i,'tue',q[0],q[1],i+1)).join(''));
+  return h;
+}
+function wed(){
+  let text='';D.READ.forEach(p=>{text+=(p[0]?'<h4 style="margin:12px 0 4px">'+esc(p[0])+'</h4>':'')+'<p>'+markWords(esc(p[1]))+'</p>'});
+  let h=sec('Reading: Celebrating National Day Safely','Read the text. Tap a dotted word to see its meaning. Then do the exercises. (About '+D.READ_N+' words)','<div class="reading">'+text+'</div>');
+  h+=sec('1. Multiple choice','Choose the best answer.',D.S_MCQ.map((q,i)=>mcq('s1_'+i,'wed',q[0],q[1],q[2],i+1)).join(''));
+  h+=sec('2. True or false','Choose True or False.',D.S_TF.map((q,i)=>tf('s2_'+i,'wed',q[0],q[1],i+1)).join(''));
+  h+=sec('3. Allowed or not allowed?','Read the text again. Is each action allowed?',D.S_OK.map((q,i)=>mcq('s3_'+i,'wed',q[0],['Allowed','Not allowed'],q[1]?0:1,i+1)).join(''));
+  h+=sec('4. Vocabulary','Complete each sentence with a word from the text.',D.S_VOC.map((q,i)=>fill('s4_'+i,'wed',q[0],q[1],q[2],i+1)).join(''));
+  h+=sec('5. Your rules for a visitor','A friend is visiting the UAE for National Day. Write two rules for them. The page checks the key words.',D.S_KW.map((q,i)=>writeKw('s5_'+i,'wed',q[0],q[1],i+1)).join(''));
+  return h;
+}
+function thu(){
+  let b='<div class="q">'+VIDEO_HTML+'</div>';
+  let n=0;
+  D.VQ.forEach((q,i)=>{if(q[0]==='m')b+=mcq('v'+i,'thu',q[1],q[2],q[3],++n);else if(q[0]==='t')b+=tf('v'+i,'thu',q[1],q[2],++n);else b+=fill('v'+i,'thu',q[1],q[2],q[3],++n)});
+  let h=sec('Video: The Full Mock Interview','Watch Rachel\'s full job interview (about 6 minutes) in one go. Then answer the questions. Watch again to check.',
+    '<p class="credit">Video: "English Job Interview Dos &amp; Don\'ts" by Rachel\'s English.</p>');
+  h+=sec('Rachel\'s answers','Listen and choose or write the answer.',b);
+  h+=sec('Your opinion','Which of Rachel\'s answers do you like best? Why? Write 3 sentences. Your teacher will check them.',writeBox('v_op','thu','Your opinion',1));
+  return h;
+}
+function vnote(id,i,q,help){
+  return reg(id,'fri','Voice note '+i+': '+q,()=>{
+    const on=!!S.a[id];
+    return '<div class="q"><div class="t">'+i+'. '+esc(q)+'</div><div class="sc"><i>'+esc(help)+'</i></div>'
+      +'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:600"><input type="checkbox" '+(on?'checked':'')+' onchange="S.a[\''+id+'\']=this.checked?\'sent\':\'\';save();updateBars()" style="width:22px;height:22px"> I recorded my answer and sent it to my teacher</label></div>'},
+    ()=>({user:S.a[id]?'Voice note sent':'',correct:'',ok:null,teacher:true}));
+}
+function fri(){
+  let h=sec('Speaking: Voice Notes','Answer each interview question in a WhatsApp voice note to your teacher. Speak for about one minute each. Don\'t read from paper: look at your notes, then speak. Tick each one when you send it.',
+    '<div class="sc"><b>Remember Rachel:</b> short small talk, examples from your work, one joke at most, and a smile in your voice.</div>');
+  h+=sec('Your five questions','Plan with a few words, then record.',D.VN.map((q,i)=>vnote('vn'+i,i+1,q[0],q[1])).join(''));
+  h+=sec('Notes (optional)','Write a few key words for each answer before you record.',writeBox('vn_notes','fri','My notes',1));
+  return h;
+}
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+function sayT(txt,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';if(voice)u.voice=voice;u.rate=slow?0.7:0.95;speechSynthesis.speak(u)}catch(e){tip('Audio is not available on this device.')}}
+function say(i,slow){sayT(D.SENT[i],slow)}
+function sat(){
+  let h='<div class="sec"><h3>Listen and repeat</h3><p class="i">Press the blue button to hear the sentence. Say it aloud 2 times. Say the <b>bold</b> words louder and longer: this is sentence stress. Then tick the box. Press the turtle for slow speed.</p><div class="sc" id="repc"></div></div>';
+  D.GROUPS.forEach(g=>{
+    h+='<div class="sec"><h3>'+g[0]+'</h3>';
+    for(let i=g[1];i<g[2];i++)h+='<div class="sent'+(S.rep[i]?' done':'')+'" id="s-'+i+'"><div class="n">'+(i+1)+'</div><div class="s">'+D.SENTH[i]+'</div><button class="play" title="Play" onclick="say('+i+',false)">&#9654;</button><button class="play" style="background:var(--gold)" title="Slow" onclick="say('+i+',true)">&#128034;</button><input type="checkbox" '+(S.rep[i]?'checked':'')+' onchange="tickRep('+i+',this.checked)" style="width:22px;height:22px" aria-label="Repeated"></div>';
+    h+='</div>';
+  });
+  return h;
+}
+function tickRv(i,v){S.rv[i]=v?1:0;save();const e=document.getElementById('v-'+i);if(e)e.classList.toggle('done',!!v);updateBars()}
+function tickRep(i,v){S.rep[i]=v?1:0;save();const e=document.getElementById('s-'+i);if(e)e.classList.toggle('done',!!v);updateBars()}
+function writeKw(id,day,text,re,n){
+  const R=new RegExp(re,'i');
+  setTimeout(()=>{if(Q[id])Q[id].re=R},0);
+  return reg(id,day,text,()=>{
+    const a=S.a[id]||'';const ok=R.test(a)&&a.trim().split(/\s+/).length>=5;
+    return '<div class="q"><div class="t">'+(n?n+'. ':'')+esc(text)+'</div><textarea style="min-height:60px" oninput="S.a[\''+id+'\']=this.value;save();kwFb(\''+id+'\');updateBars()">'+esc(a)+'</textarea><div class="fb" id="kw-'+id+'">'+(a.trim()?(ok?'<span class="ok">Key words found.</span>':'<span class="bad">Use the key words and write a full sentence.</span>'):'')+'</div></div>'},
+    ()=>{const a=S.a[id]||'';return{user:a,correct:'',ok:null,teacher:true}});
+}
+function kwFb(id){const a=S.a[id]||'';const R=Q[id].re;const r={user:a,ok:R?(R.test(a)&&a.trim().split(/\s+/).length>=5):true};const e=document.getElementById('kw-'+id);if(e)e.innerHTML=(r.user.trim()?(r.ok?'<span style="color:var(--ok)">Key words found.</span>':'<span style="color:var(--bad)">Use the key words and write a full sentence.</span>'):'')}
+function markWords(t){Object.keys(D.WORDS).sort((a,b)=>b.length-a.length).forEach(w=>{const re=new RegExp('\\b('+w+')\\b','gi');t=t.replace(re,m=>'<span class="w" onclick="meaning(\''+w+'\')">'+m+'</span>')});return t}
+function meaning(w){tip('<b>'+w+'</b>: '+D.WORDS[w])}
+let tipT;function tip(h){const e=document.getElementById('tip');e.innerHTML=h;e.style.display='block';clearTimeout(tipT);tipT=setTimeout(()=>e.style.display='none',4000)}
+
+// ---------- progress ----------
+function dayProg(d){
+  const SKIP={vn_notes:1};
+  if(d==='sat'){const n=Object.values(S.rep).filter(Boolean).length;return{done:n,total:50,pts:n,max:50}}
+  let done=0,total=0,pts=0,max=0;
+  Object.keys(Q).forEach(id=>{const q=Q[id];if(q.day!==d||SKIP[id])return;const r=q.res();
+    total++;
+    if(r.ok===null){if(String(S.a[id]||'').trim())done++;}
+    else{max++;const answered=(S.a[id]!==undefined&&S.a[id]!==''&&!(Array.isArray(S.a[id])&&!S.a[id].length));if(answered)done++;if(r.ok)pts++}});
+  return{done,total,pts,max};
+}
+function updateBars(){
+  DAYS.forEach(d=>{const p=dayProg(d[0]);const e=document.getElementById('bar-'+d[0]);if(e)e.style.width=(p.total?Math.round(100*p.done/p.total):0)+'%';
+    const s=document.getElementById('sum-'+d[0]);if(s)s.textContent=p.done+' / '+p.total+(p.max?'   Score: '+p.pts+' / '+p.max:'');
+    const r=document.getElementById('repc');if(r&&d[0]==='sat')r.textContent=p.done+' of 50 sentences repeated'});
+}
+
+// ---------- report ----------
+function reportText(d){
+  const dn=DAYS.find(x=>x[0]===d);const p=dayProg(d);const L=[];
+  L.push('Unit 6 Homework 2: '+dn[1]+' ('+dn[2]+')');
+  L.push('Name: '+(S.name||'(not written)')+'   Date: '+new Date().toLocaleDateString('en-GB'));
+  L.push(p.max?('Score: '+p.pts+' / '+p.max+' | Completed: '+p.done+' / '+p.total):('Completed: '+p.done+' / '+p.total));L.push('');
+  const rows=[];
+  if(d==='sat'){D.SENT.forEach((s,i)=>rows.push({t:(i+1)+'. ['+(S.rep[i]?'x':' ')+'] '+s,c:S.rep[i]?'ok':''}))}
+  else{let n=0;Object.keys(Q).forEach(id=>{const q=Q[id];if(q.day!==d)return;n++;const r=q.res();
+    rows.push({t:n+'. '+q.label,b:1});
+    const mark=r.ok===null?(r.teacher?'  [teacher to check]':''):(r.ok?'  [correct]':'  [check]');
+    rows.push({t:'   Your answer: '+(r.user===''?'(no answer)':r.user)+mark,c:r.ok===null?'':(r.ok?'ok':'bad')});
+    if(r.ok===false&&r.correct)rows.push({t:'   Correct: '+r.correct,c:'ok'});rows.push({t:''})})}
+  return {head:L,rows:rows,text:L.join('\n')+'\n'+rows.map(r=>r.t).join('\n')};
+}
+function pdfReport(d){
+  if(!S.name||!S.name.trim()){tip('Please write your name at the top first.');window.scrollTo(0,0);const e=document.getElementById('nm');if(e){e.focus();e.style.outline='3px solid #e0553d'}return}
+  const R=reportText(d);let e=document.getElementById('rep-'+d);
+  if(!e){e=document.createElement('div');e.className='sec repview';e.id='rep-'+d;document.getElementById('p-'+d).appendChild(e)}
+  e.innerHTML='<h3>Your report</h3><p class="i">Press <b>Copy report</b> and paste it into WhatsApp, or press <b>Download PDF</b> and send the file to your teacher.</p>'
+    +'<button class="btn" onclick="copyRep(\''+d+'\')">Copy report</button><button class="btn pdf" onclick="pdfDl(\''+d+'\')">Download PDF</button>'
+    +'<div style="margin-top:10px">'+R.head.map(x=>'<div class="r"><b>'+esc(x)+'</b></div>').join('')+R.rows.map(r=>'<div class="r" style="'+(r.b?'font-weight:600;':'')+(r.c==='ok'?'color:var(--ok)':r.c==='bad'?'color:var(--bad)':'')+'">'+(esc(r.t)||'&nbsp;')+'</div>').join('')+'</div>'
+    +'<textarea id="rt-'+d+'" readonly hidden style="min-height:160px;margin-top:10px"></textarea>';
+  e.scrollIntoView({behavior:'smooth'});
+}
+function pdfDl(d){
+  if(!window.jspdf){tip('The PDF tool is still loading. Check your internet and try again, or use Copy report.');return}
+  const R=reportText(d);const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let y=18;
+  const clean=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x20-\x7E]/g,'');
+  const put=(t,sz,bold,col)=>{doc.setFontSize(sz);doc.setFont('helvetica',bold?'bold':'normal');doc.setTextColor.apply(doc,col);
+    doc.splitTextToSize(clean(t)||' ',180).forEach(l=>{if(y>282){doc.addPage();y=18}doc.text(l,15,y);y+=sz*0.5+1.4})};
+  R.head.forEach((h,i)=>put(h,i===0?15:10.5,i!==1,i===0?[20,73,60]:[30,40,50]));
+  R.rows.forEach(r=>put(r.t,10,!!r.b,r.c==='ok'?[27,138,75]:r.c==='bad'?[192,57,43]:[30,40,50]));
+  doc.save('Unit6_HW2_'+DAYS.find(x=>x[0]===d)[1]+'_Report_'+clean(S.name).replace(/\s+/g,'_')+'.pdf');
+}
+function copyRep(d){
+  const txt=reportText(d).text;const ta=document.getElementById('rt-'+d);
+  const fallback=()=>{ta.value=txt;ta.hidden=false;ta.focus();ta.select();tip('Select all the text in the box and copy it.')};
+  try{navigator.clipboard.writeText(txt).then(()=>tip('Report copied. Now paste it to your teacher.')).catch(fallback)}catch(e){fallback()}
+}
+
+// ---------- render ----------
+function setTab(t){cur=t;try{localStorage.setItem(KEY+'_tab',t)}catch(e){}
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));window.scrollTo(0,0)}
+function init(){
+  const nm=document.getElementById('nm');nm.value=S.name;nm.oninput=()=>{S.name=nm.value;save()};
+  const fns={tue,wed,thu,fri,sat};
+  let tabs='',panels='';
+  DAYS.forEach(d=>{
+    tabs+='<button class="tab" data-t="'+d[0]+'" onclick="setTab(\''+d[0]+'\')"><b>'+d[1]+'</b>'+d[2]+'<div class="bar"><i id="bar-'+d[0]+'"></i></div></button>';
+    panels+='<div class="panel" id="p-'+d[0]+'"><h2>'+d[1]+': '+d[2]+'</h2><div class="sc" id="sum-'+d[0]+'"></div>'+fns[d[0]]()
+      +'<div class="done-row"><label><input type="checkbox" id="dn-'+d[0]+'" '+(S.done[d[0]]?'checked':'')+' onchange="S.done[\''+d[0]+'\']=this.checked?1:0;save()"> I finished '+d[1]+'</label><button class="btn pdf" onclick="pdfReport(\''+d[0]+'\')">My report</button></div></div>';
+  });
+  document.getElementById('tabs').innerHTML=tabs;document.getElementById('panels').innerHTML=panels;
+  pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+  setTab(DAYS.some(d=>d[0]===cur)?cur:'tue');updateBars();
+}
+init();
+</script>
+
+</body>
+</html>
