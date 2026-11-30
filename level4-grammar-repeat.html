@@ -524,16 +524,16 @@ function lrDay(day,kick,title,desc,D){
   return h+finCard(day);
 }
 /* ---------- THURSDAY: was / were ---------- */
-var D1={tab:"was / were",count:15,
+var D1={tab:"was / were",count:25,
  rules:[{unit:"الماضي البسيط · 1",title:"was / were",forms:[
   {h:"الإثبات",f:"I / he / she / it + was\nyou / we / they + were",e:["I was at home yesterday.","They were tired."]},
   {h:"النفي",f:"was not = wasn’t\nwere not = weren’t",e:["She wasn’t at work.","We weren’t hungry."]},
   {h:"السؤال",f:"Was / Were + subject …?",e:["Were you at the party?","Yes, I was. / No, I wasn’t."]}],
   note:"نستخدم "+E("was")+" مع "+E("I / he / she / it")+"، ونستخدم "+E("were")+" مع "+E("you / we / they")+"."}],
  rep:[
-  {id:"r1",title:"was / were",s:["I was at home last night.","My parents were in Dubai last week.","The film was really funny.","We were at the beach on Friday.","It was very hot yesterday."]},
-  {id:"r2",title:"wasn’t / weren’t",s:["I wasn’t at school yesterday.","The shops weren’t open.","She wasn’t happy with her test.","They weren’t at the meeting."]},
-  {id:"r3",title:"Questions",s:["Were you at home last night?","Yes, I was.","Was the food good?","No, it wasn’t.","Where were you on Saturday?","Who was your first teacher?"]}],
+  {id:"r1",title:"was / were",s:["I was at home last night.","My parents were in Dubai last week.","The film was really funny.","We were at the beach on Friday.","It was very hot yesterday.","We were very busy last week.","He was my best friend at school.","The tickets were cheap."]},
+  {id:"r2",title:"wasn’t / weren’t",s:["I wasn’t at school yesterday.","The shops weren’t open.","She wasn’t happy with her test.","They weren’t at the meeting.","The questions weren’t difficult.","My phone wasn’t in my bag.","We weren’t ready for the test."]},
+  {id:"r3",title:"Questions",s:["Were you at home last night?","Yes, I was.","Was the food good?","No, it wasn’t.","Where were you on Saturday?","Who was your first teacher?","Were they happy with the hotel?","Yes, they were.","Was it cold in the desert?","How was your weekend?"]}],
  tasks:[{id:"q1",title:"was أم were",instr:"اختر الكلمة الصحيحة.",items:[
   {q:"I ____ very tired last night.",o:["was","were"],a:0},
   {q:"My brothers ____ at the football match.",o:["was","were"],a:1},
@@ -544,16 +544,16 @@ var D1={tab:"was / were",count:15,
   {q:"“Was it expensive?” “No, it ____.”",o:["wasn’t","weren’t"],a:0},
   {q:"Where ____ your keys? In the car?",o:["was","were"],a:1}]}]};
 /* ---------- FRIDAY: regular and irregular verbs ---------- */
-var D2={tab:"Past simple +",count:15,
+var D2={tab:"Past simple +",count:25,
  rules:[{unit:"الماضي البسيط · 2",title:"Past simple: positive",forms:[
   {h:"أفعال منتظمة",f:"verb + -ed\nwork → worked · live → lived\nstudy → studied · stop → stopped",e:["I worked late yesterday.","She studied for the test."]},
   {h:"أفعال غير منتظمة",f:"go → went · have → had · eat → ate\nsee → saw · buy → bought · get → got\nmake → made · take → took · come → came",e:["We went to the mall.","He bought a new phone."]},
   {h:"كلمات الزمن",f:"yesterday · last night · last week\ntwo days ago · in 2020",e:["I saw her two days ago.","They came last week."]}],
   note:"في الجملة المثبتة يكون الفعل في صيغة الماضي مع كل الضمائر: "+E("I went / she went / they went")+"."}],
  rep:[
-  {id:"r4",title:"Regular verbs",s:["I watched a film last night.","She studied English for two hours.","We played football on Friday.","He stopped the car near the school.","They lived in Abu Dhabi for five years."]},
-  {id:"r5",title:"Irregular verbs",s:["I went to the beach yesterday.","We had dinner at a nice restaurant.","She bought a new dress.","He got up at six o’clock.","My friend came to my house.","I saw a great film last week."]},
-  {id:"r6",title:"Time expressions",s:["I visited my grandmother two days ago.","We moved to Sharjah in 2021.","They took a taxi last night.","She made a cake for my birthday."]}],
+  {id:"r4",title:"Regular verbs",s:["I watched a film last night.","She studied English for two hours.","We played football on Friday.","He stopped the car near the school.","They lived in Abu Dhabi for five years.","I cleaned my room on Saturday.","We waited for the bus for an hour.","She called me after work.","My brother travelled to Oman last year."]},
+  {id:"r5",title:"Irregular verbs",s:["I went to the beach yesterday.","We had dinner at a nice restaurant.","She bought a new dress.","He got up at six o’clock.","My friend came to my house.","I saw a great film last week.","She wrote a long email to her manager.","They ate breakfast at nine.","I took a lot of photos.","He drove to work this morning.","We met our new teacher on Monday."]},
+  {id:"r6",title:"Time expressions",s:["I visited my grandmother two days ago.","We moved to Sharjah in 2021.","They took a taxi last night.","She made a cake for my birthday.","I finished school ten years ago."]}],
  tasks:[
   {id:"q2",title:"اختر صيغة الماضي",instr:"اختر الإجابة الصحيحة.",items:[
    {q:"Yesterday I ____ to the gym.",o:["go","went","goed"],a:1},
@@ -572,16 +572,16 @@ var D2={tab:"Past simple +",count:15,
    ["They ____ (play) tennis last weekend.","played"],
    ["I ____ (stop) at the shop on the way home.","stopped"]]}]};
 /* ---------- SATURDAY: negatives and questions ---------- */
-var D3={tab:"didn’t / Did …?",count:15,
+var D3={tab:"didn’t / Did …?",count:25,
  rules:[{unit:"الماضي البسيط · 3",title:"Past simple: negatives and questions",forms:[
   {h:"النفي",f:"subject + didn’t + base verb",e:["I didn’t go to work.","She didn’t eat breakfast."]},
   {h:"السؤال",f:"Did + subject + base verb …?",e:["Did you see the match?","Yes, I did. / No, I didn’t."]},
   {h:"أسئلة Wh-",f:"Wh- + did + subject + base verb …?",e:["Where did you go?","What did you buy?"]}],
   note:"بعد "+E("didn’t")+" و "+E("Did")+" نستخدم الفعل في صيغته الأساسية: "+E("I didn’t go ✓ · I didn’t went ✗")}],
  rep:[
-  {id:"r7",title:"didn’t",s:["I didn’t go out last night.","She didn’t like the film.","We didn’t have time for lunch.","He didn’t call me yesterday.","They didn’t come to class."]},
-  {id:"r8",title:"Yes / No questions",s:["Did you watch the match?","Yes, I did.","Did she pass the test?","No, she didn’t.","Did they enjoy the trip?"]},
-  {id:"r9",title:"Wh- questions",s:["What did you do last weekend?","Where did you go on holiday?","When did you arrive?","Who did you meet at the party?","Why did you leave early?"]}],
+  {id:"r7",title:"didn’t",s:["I didn’t go out last night.","She didn’t like the film.","We didn’t have time for lunch.","He didn’t call me yesterday.","They didn’t come to class.","I didn’t sleep well last night.","We didn’t see the fireworks.","She didn’t buy anything at the mall."]},
+  {id:"r8",title:"Yes / No questions",s:["Did you watch the match?","Yes, I did.","Did she pass the test?","No, she didn’t.","Did they enjoy the trip?","Did he finish his homework?","Yes, he did.","Did you eat breakfast this morning?","No, I didn’t."]},
+  {id:"r9",title:"Wh- questions",s:["What did you do last weekend?","Where did you go on holiday?","When did you arrive?","Who did you meet at the party?","Why did you leave early?","How did you get to work?","What time did the film start?","Where did you buy that bag?"]}],
  tasks:[
   {id:"q3",title:"اختيار من متعدد",instr:"اختر الإجابة الصحيحة.",items:[
    {q:"I ____ go to the party. I was sick.",o:["didn’t","wasn’t","don’t"],a:0},
@@ -597,7 +597,7 @@ var D3={tab:"didn’t / Did …?",count:15,
    {q:"She didn’t liked the food.",o:["She don’t liked the food.","She didn’t like the food.","She not like the food."],a:1},
    {q:"“Did they win?” “Yes, they won.”",o:["“Did they win?” “Yes, they did.”","“Did they win?” “Yes, they do.”","“Did they win?” “Yes, they were.”"],a:0}]}]};
 /* ---------- SUNDAY: present, can, there is / are ---------- */
-var D4={tab:"Present",count:15,
+var D4={tab:"Present",count:25,
  rules:[
   {unit:"مراجعة",title:"Present simple and present continuous",forms:[
    {h:"المضارع البسيط",f:"I / you / we / they + verb\nhe / she / it + verb + -s",e:["I work in a bank.","She lives in Ajman."]},
@@ -608,10 +608,10 @@ var D4={tab:"Present",count:15,
    {h:"there is",f:"there is + a / an + singular noun",e:["There’s a park near my house."]},
    {h:"there are",f:"there are + plural noun",e:["There are two cafés in the mall.","Are there any shops? Yes, there are."]}]}],
  rep:[
-  {id:"r10",title:"Present simple",s:["I get up at seven every day.","She works in a hospital.","We don’t eat meat.","Does he play football?"]},
-  {id:"r11",title:"Present continuous",s:["I’m reading a book right now.","They’re waiting for the bus.","She isn’t sleeping. She’s working.","What are you doing?"]},
-  {id:"r12",title:"can / can’t",s:["I can speak three languages.","My son can’t ride a bike.","Can you help me, please?"]},
-  {id:"r13",title:"there is / there are",s:["There’s a big mall near my house.","There are twenty students in my class.","Is there a pharmacy near here?","There aren’t any eggs in the fridge."]}],
+  {id:"r10",title:"Present simple",s:["I get up at seven every day.","She works in a hospital.","We don’t eat meat.","Does he play football?","My sister doesn’t like coffee.","We usually go to the beach on Fridays.","Do you live near here?"]},
+  {id:"r11",title:"Present continuous",s:["I’m reading a book right now.","They’re waiting for the bus.","She isn’t sleeping. She’s working.","What are you doing?","It’s raining outside.","We aren’t working today.","Is he talking on the phone?"]},
+  {id:"r12",title:"can / can’t",s:["I can speak three languages.","My son can’t ride a bike.","Can you help me, please?","She can cook very well.","We can’t park here.","Can I sit here?"]},
+  {id:"r13",title:"there is / there are",s:["There’s a big mall near my house.","There are twenty students in my class.","Is there a pharmacy near here?","There aren’t any eggs in the fridge.","There isn’t a cinema in my village."]}],
  tasks:[{id:"q4",title:"اختيار من متعدد",instr:"اختر الإجابة الصحيحة.",items:[
   {q:"My father ____ in an office.",o:["work","works","working"],a:1},
   {q:"Shh! The baby ____.",o:["sleeps","is sleeping","sleep"],a:1},
@@ -622,7 +622,7 @@ var D4={tab:"Present",count:15,
   {q:"There ____ a hospital in my town.",o:["is","are","be"],a:0},
   {q:"There ____ many people at the beach today.",o:["is","are","am"],a:1}]}]};
 /* ---------- MONDAY: obligation, advice, plans, wishes + past review ---------- */
-var D5={tab:"Review",count:15,
+var D5={tab:"Review",count:25,
  rules:[
   {unit:"مراجعة",title:"have to · should · could",forms:[
    {h:"have to / don’t have to",f:"have to = ضروري\ndon’t have to = غير ضروري",e:["I have to work on Saturday.","You don’t have to pay."]},
@@ -632,9 +632,9 @@ var D5={tab:"Review",count:15,
    {h:"gonna",f:"am / is / are + gonna + verb\n(we write: going to)",e:["I’m gonna visit my family.","She’s not gonna come."]},
    {h:"would like to",f:"I’d like to / I wouldn’t like to + verb",e:["I’d like to travel to Japan.","Would you like to have kids?"]}]}],
  rep:[
-  {id:"r14",title:"have to / should / could",s:["I have to finish my homework tonight.","We don’t have to wear a uniform.","You should go to bed early.","You shouldn’t drink coffee at night.","You could take a taxi."]},
-  {id:"r15",title:"gonna / would like to",s:["I’m gonna watch the fireworks this weekend.","We’re not gonna cook tonight.","Are you gonna visit your family?","I’d like to learn to drive.","I wouldn’t like to live alone."]},
-  {id:"r16",title:"Past simple review",s:["Last weekend, I visited my uncle.","We didn’t go to the beach. It was too windy.","What did you do on National Day?","I watched the fireworks with my family.","It was a great day!"]}],
+  {id:"r14",title:"have to / should / could",s:["I have to finish my homework tonight.","We don’t have to wear a uniform.","You should go to bed early.","You shouldn’t drink coffee at night.","You could take a taxi.","Do you have to work on Friday?","You should see a doctor.","You could ask your teacher."]},
+  {id:"r15",title:"gonna / would like to",s:["I’m gonna watch the fireworks this weekend.","We’re not gonna cook tonight.","Are you gonna visit your family?","I’d like to learn to drive.","I wouldn’t like to live alone.","She’s gonna start a new job next month.","What are you gonna do after the course?","Would you like to come to my house?","Yes, I would. Thank you!"]},
+  {id:"r16",title:"Past simple review",s:["Last weekend, I visited my uncle.","We didn’t go to the beach. It was too windy.","What did you do on National Day?","I watched the fireworks with my family.","It was a great day!","Yesterday I got up late.","Did you have a good weekend?","We went to the mall and ate pizza."]}],
  tasks:[{id:"q5",title:"مراجعة شاملة",instr:"اختر الإجابة الصحيحة.",items:[
   {q:"You ____ wear a seatbelt. It’s the law.",o:["have to","don’t have to","could"],a:0},
   {q:"You look tired. You ____ go to bed.",o:["should","shouldn’t","don’t have to"],a:0},
