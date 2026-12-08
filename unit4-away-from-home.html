@@ -286,6 +286,22 @@ details.script[open] summary{border-bottom:1px solid var(--line)}
   .hero-art{grid-template-columns:repeat(3,1fr)}.qq{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* tap-to-reveal words, 5-photo title, word box */
+.rvw{border:0;background:none;padding:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font:inherit;color:inherit}
+.rvw .w{min-height:1.6em;display:flex;align-items:center;justify-content:center}
+.rvw .wq{font:700 .92rem var(--body);color:var(--muted);background:#f1efe9;border:2px dashed #d6d1c4;border-radius:999px;padding:3px 12px}
+.rvw .wa{display:none}
+.rvw.show .wq{display:none}.rvw.show .wa{display:inline;animation:pop .35s}
+.rvw:focus-visible{outline:3px solid var(--c,var(--lime));outline-offset:4px;border-radius:12px}
+.showrow{display:flex;justify-content:flex-end;margin-top:-4px}
+.hero-art{grid-template-columns:repeat(6,1fr)}
+.hero-art span{grid-column:span 2}
+.hero-art span:nth-child(4){grid-column:2/span 2}
+.wbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sky-l);border:2px dashed var(--sky);border-radius:16px;padding:10px 12px}
+.wbox .t{font:800 .8rem var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--sky);margin-right:4px}
+.wbox .w{background:#fff;border:2px solid var(--sky);color:var(--navy);border-radius:999px;padding:5px 14px;font:700 clamp(.95rem,1.4vw,1.1rem) var(--head)}
+@media (max-width:900px){.hero-art{grid-template-columns:repeat(5,1fr)}.hero-art span,.hero-art span:nth-child(4){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -406,8 +422,8 @@ function IM(k,alt){return '<img src="u4img/'+k+'.jpg" alt="'+esc(alt||"")+'" dec
 function sayBtn(t,c){return '<button class="say" type="button" data-say="'+esc(t)+'" aria-label="Listen: '+esc(t)+'"'+(c?' style="--c:'+c+';--c-l:'+c+'22"':'')+'>🔊</button>'}
 function vcards(list,rate,c){
   return '<div class="grid" style="--c:'+c+'">'+list.map(function(v,i){
-    return '<div class="vc" style="animation-delay:'+(i*60)+'ms">'+sayBtn(v[1].replace(/^an? /,""),c)+'<span class="pic">'+IM(v[0],v[1])+'</span><span class="w">'+esc(v[1])+'</span>'+(v[2]?'<span class="d">'+esc(v[2])+'</span>':'')+
-      (rate?'<div class="rate" role="group" aria-label="Rate '+esc(v[1])+'"><button type="button" data-r="1" aria-pressed="false">1</button><button type="button" data-r="2" aria-pressed="false">2</button><button type="button" data-r="3" aria-pressed="false">3</button></div>':'')+'</div>'}).join("")+'</div>';
+    return '<div class="vc" style="animation-delay:'+(i*60)+'ms"><button class="rvw" type="button" data-say="'+esc(v[1].replace(/^an? /,""))+'" aria-label="Show the word"><span class="pic">'+IM(v[0],"")+'</span><span class="w"><span class="wq">❓ Tap to show</span><span class="wa">🔊 '+esc(v[1])+'</span></span></button>'+(v[2]?'<span class="d">'+esc(v[2])+'</span>':'')+
+      (rate?'<div class="rate" role="group" aria-label="Rate '+esc(v[1])+'"><button type="button" data-r="1" aria-pressed="false">1</button><button type="button" data-r="2" aria-pressed="false">2</button><button type="button" data-r="3" aria-pressed="false">3</button></div>':'')+'</div>'}).join("")+'</div><div class="showrow"><button class="btn soft showall" type="button">Show all words</button></div>';
 }
 function player(id,title){
   var ch=CHAP[id]||[];
@@ -427,9 +443,9 @@ function mcqList(id,items,c){
 add("vocab",'<div class="hero"><div><span class="unit">UNIT 4</span><h1>Away from Home</h1><p>Hotels, rooms, phone messages and asking for help when you travel.</p>'+
  '<div class="goals"><div class="goal"><b>1</b>Leave and take telephone messages</div><div class="goal"><b>2</b>Check in to and out of a hotel</div><div class="goal"><b>3</b>Request services in a hotel</div></div>'+
  '<p style="margin:14px 0 8px;font-weight:800;color:var(--ink)">Today’s plan</p><div class="road">'+SECTIONS.map(function(s){return '<button type="button" data-goto-sec="'+s.id+'" style="--c:'+s.c+'"><span class="big">'+s.ic+'</span>'+s.name+'</button>'}).join("")+'</div></div>'+
- '<div class="hero-art">'+[["hotel","a hotel"],["hostel","a youth hostel"],["pool","a pool"],["bnb","a bed and breakfast"],["rental","a short-term vacation rental"],["camp","a campground"]].map(function(k){return '<span class="hp" role="button" tabindex="0" data-say="'+k[1].replace(/^an? /,"")+'">'+IM(k[0],k[1])+'<b class="cap">🔊 '+k[1]+'</b></span>'}).join("")+'</div></div>',{title:true});
+ '<div class="hero-art">'+[["hotel","a hotel"],["hostel","a youth hostel"],["bnb","a bed and breakfast"],["rental","a short-term vacation rental"],["camp","a campground"]].map(function(k){return '<span class="hp" role="button" tabindex="0" data-say="'+k[1].replace(/^an? /,"")+'">'+IM(k[0],k[1])+'<b class="cap">🔊 '+k[1]+'</b></span>'}).join("")+'</div></div>',{title:true});
 /* ---- vocab ---- */
-add("vocab",'<div class="divider" style="--c:var(--lime-d)"><span class="no">01</span><span style="font-size:2.6rem">🛎️</span><h2>Hotel vocabulary</h2><p>Places to stay, hotel facilities and amenities, rooms and beds, phone messages, and how to ask for services.</p><div class="chips"><span>Tap 🔊 to hear a word</span><span>Rate · Flip · Play</span></div></div>');
+add("vocab",'<div class="divider" style="--c:var(--lime-d)"><span class="no">01</span><span style="font-size:2.6rem">🛎️</span><h2>Hotel vocabulary</h2><p>Places to stay, hotel facilities and amenities, rooms and beds, phone messages, and how to ask for services.</p><div class="chips"><span>Guess the word, then tap the picture</span><span>Rate · Flip · Play</span></div></div>');
 add("vocab",kick("vocab","Survey")+'<h2>Hotel facilities</h2><div class="legend"><span><i style="background:var(--lime-d)">1</i>essential</span><span><i style="background:var(--gold)">2</i>desirable</span><span><i style="background:#9aa0ad">3</i>unnecessary</span></div><p class="lead">Rate each facility: how important is it to <b>you</b>?</p>'+vcards(FACIL,true,"var(--sky)").replace('<div class="grid"','<div class="grid" style="--min:140px;--ar:1/1"'));
 add("vocab",kick("vocab","Survey")+'<h2>Amenities</h2><div class="legend"><span><i style="background:var(--lime-d)">1</i>essential</span><span><i style="background:var(--gold)">2</i>desirable</span><span><i style="background:#9aa0ad">3</i>unnecessary</span></div><p class="lead">The small things in your room. Which ones do you really need?</p>'+vcards(AMEN,true,"var(--teal)").replace('<div class="grid"','<div class="grid" style="--min:124px;--ar:4/3"')+
  '<div class="ask" style="--c:var(--teal);--c-l:var(--teal-l)"><span class="em">🗣️</span><span>Pair work: Talk about a time you stayed in a hotel or other accommodation. What facilities and amenities were there?</span></div>');
@@ -437,7 +453,6 @@ add("vocab",kick("vocab","Lesson 2")+'<h2>Kinds of hotel rooms and beds</h2>'+vc
  '<div class="ask" style="--c:var(--grape);--c-l:var(--grape-l)"><span class="em">💬</span><span>What kind of room and bed is best for a traveler who’s traveling alone? For a family on vacation?</span></div>');
 add("vocab",kick("vocab","Lesson 1")+'<h2>Telephone messages</h2><p class="lead">Read the word. Can you explain it? Tap the card to check.</p><div class="grid" style="--min:210px">'+PHONE.map(function(p,i){
  return '<button class="flip" type="button" aria-pressed="false" style="animation:pop .45s '+(i*70)+'ms backwards"><span class="fi"><span class="fa"><span class="em">'+p[0]+'</span><span class="w">'+esc(p[1])+'</span><small>tap to flip</small></span><span class="fb">'+esc(p[2])+'</span></span></button>'}).join("")+'</div>');
-add("vocab",kick("vocab","Lesson 3")+'<h2>Ways to request services in a hotel</h2><p class="lead">Listen and repeat. Say each request politely.</p><div class="phr">'+REQ.map(function(r,i){return '<div class="pc" style="animation-delay:'+(i*70)+'ms"><span class="pic">'+IM(r[0])+'</span><span class="t">'+esc(r[1])+'</span>'+sayBtn(r[1].replace(" / towels / hangers",""),"var(--coral)")+'</div>'}).join("")+'</div>');
 add("vocab",kick("vocab","Quick game")+'<h2>Which word is it?</h2><div class="qbox" id="game"></div>');
 /* ---- zoom ---- */
 add("zoom",'<div class="divider" style="--c:var(--coral)"><span class="no">02</span><span style="font-size:2.6rem">🔍</span><h2>Zoom-In</h2><p>Paula and Brad are planning a vacation. Hotel, B&amp;B or vacation rental? Listen and notice the featured words and phrases.</p><div class="chips"><span>Listen</span><span>Understand from context</span><span>Think and explain</span><span>Speak</span></div></div>');
@@ -445,7 +460,7 @@ add("zoom",kick("zoom","A · Read and listen")+'<h2>Planning a vacation</h2><div
  '<div class="convo" id="convo">'+[[0,4,"zi1"],[4,9,"zi2"],[9,13,"zi3"]].map(function(g){return '<div class="panel"><div class="ph">'+IM(g[2],"Paula and Brad")+'</div>'+ZOOM.slice(g[0],g[1]).map(function(l){return '<div class="ln '+l[0]+'" data-t="'+l[1]+'"><span class="who">'+(l[0]==="p"?"Paula":"Brad")+'</span><span>'+l[2]+'</span></div>'}).join("")+'</div>'}).join("")+'</div><p class="lead" style="font-size:.95rem">Tip: tap any line to play it from there.</p>');
 /* ---- listening ---- */
 add("listen",'<div class="divider" style="--c:var(--sky)"><span class="no">03</span><span style="font-size:2.6rem">🎧</span><h2>Listening</h2><p>Phone calls, phone messages and hotel guests with problems. Use “Jump to” to play one conversation again.</p><div class="chips"><span>Lesson 1 · B &amp; F</span><span>Lesson 3 · C, D &amp; E</span></div></div>');
-add("listen",kick("listen","Lesson 1 · B · Listen to activate vocabulary")+'<h2>Four phone calls</h2><div class="two"><div class="sticky">'+player("l102","Lesson 1 · Exercise B")+'<p class="lead">Listen to the phone calls. Complete the statements with words or phrases from the vocabulary.</p></div><div class="mq">'+L1B.map(function(r,i){
+add("listen",kick("listen","Lesson 1 · B · Listen to activate vocabulary")+'<h2>Four phone calls</h2><div class="two"><div class="sticky">'+player("l102","Lesson 1 · Exercise B")+'<p class="lead">Listen to the phone calls. Complete the statements with words or phrases from the box.</p></div><div class="mq"><div class="wbox"><span class="t">Word box</span>'+["a greeting","an answering machine","an answering service","an operator","a voicemail"].map(function(w){return '<span class="w">'+w+'</span>'}).join("")+'</div>'+L1B.map(function(r,i){
  return '<div class="rv"><div class="q"><span class="n" style="--c:var(--sky)">'+(i+1)+'</span><span>'+esc(r[0])+' <span class="gap" data-a="'+esc(r[1])+'"></span>'+(r[2]?' '+r[2]+' <span class="gap" data-a="'+esc(r[3])+'"></span>':'')+"."+'</span><button class="btn soft tog" type="button" data-fill>Show</button></div></div>'}).join("")+'</div></div>'+scriptBox("l102"));
 add("listen",kick("listen","Lesson 1 · F · Listen for details")+'<h2>While you were out …</h2><p class="lead">Listen to the phone messages and complete each message slip. Use the future with <b>will</b> in each message.</p>'+player("l104","Lesson 1 · Exercise F")+
  '<div class="slips">'+SLIPS.map(function(s,i){return '<div class="slip" style="--sl:'+s.c+';--rot:'+s.r+'"><div class="hd"><span>'+(i+1)+' · WHILE YOU WERE OUT …</span><span>📝</span></div><div class="row"><b>FOR:</b><span class="hw given">'+esc(s.for_)+'</span></div><div class="row"><b>FROM:</b><span class="hw">'+esc(s.from)+'</span></div><div class="ticks">'+TICKS.map(function(t,k){return '<span><i class="'+(s.t[k]?"t":"")+'"></i>'+t+'</span>'}).join("")+'</div><div class="row"><b>MESSAGE:</b><span class="hw">'+esc(s.msg)+'</span></div><div class="ft2"><button class="btn soft" type="button" data-slip>Show answer</button></div></div>'}).join("")+'</div>'+scriptBox("l104"));
@@ -541,8 +556,8 @@ var ftBtn=$("#ftBtn");if(ftBtn)ftBtn.onclick=function(){var on=ftBtn.getAttribut
 
 /* ---- generic clicks ---- */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-say]");if(t){if(t.classList.contains("hp"))t.classList.add("show");say(t.getAttribute("data-say"),t);return}
-  t=e.target.closest(".vc");if(t&&!e.target.closest(".rate")){var sb=$(".say",t);if(sb){say(sb.getAttribute("data-say"),sb);return}}
+  var t=e.target.closest("[data-say]");if(t){if(t.classList.contains("hp")||t.classList.contains("rvw"))t.classList.add("show");say(t.getAttribute("data-say"),t);return}
+  t=e.target.closest(".showall");if(t){var sl=t.closest(".slide"),all=$$(".rvw",sl),open=all.some(function(b){return !b.classList.contains("show")});all.forEach(function(b){b.classList.toggle("show",open)});t.textContent=open?"Hide all words":"Show all words";return}
   t=e.target.closest("[data-goto-sec]");if(t){goSec(t.getAttribute("data-goto-sec"));return}
   t=e.target.closest("[data-goto]");if(t){go(+t.getAttribute("data-goto"));return}
   t=e.target.closest(".rate button");if(t){var g=t.parentNode;$$("button",g).forEach(function(b){b.setAttribute("aria-pressed",String(b===t&&b.getAttribute("aria-pressed")!=="true"))});return}
