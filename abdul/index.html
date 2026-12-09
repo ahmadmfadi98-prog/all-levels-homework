@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abdul's English</title>
+<style>
+:root{--bg:#F3F5F8;--card:#fff;--ink:#1B2733;--muted:#5C6B7A;--navy:#1F3A5F;--coral:#E8694A;--teal:#2A9D8F;--line:#D5DCE3;--pale:#EEF2F6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+.ar{direction:rtl;unicode-bidi:isolate;font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:4px solid var(--coral);padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;min-height:60px}
+header .t{flex:1;font-weight:800;font-size:1.1rem;line-height:1.2}
+header .t .ar{display:block;font-weight:600;font-size:.9rem;opacity:.85}
+.back{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font-size:1.55rem;line-height:1.2;color:var(--navy);margin:4px 0 2px}
+.sub{color:var(--muted);margin:0 0 18px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:460px){.big{grid-template-columns:1fr}}
+.btile{display:flex;flex-direction:column;justify-content:space-between;min-height:190px;border-radius:18px;padding:20px;color:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(20,40,60,.12)}
+.btile.c{background:var(--navy)}
+.btile.h{background:var(--teal)}
+.btile .n{font-size:1.6rem;font-weight:800;line-height:1.15}
+.btile .n .ar{display:block;font-size:1.2rem;font-weight:700;margin-top:4px}
+.btile .m{font-weight:600;opacity:.9}
+.btile svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.list{display:grid;gap:12px}
+.tile{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--navy);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(20,40,60,.06);min-height:84px}
+.tile.hw{border-inline-start-color:var(--teal)}
+.tile .num{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--navy);font-weight:800;font-size:1.1rem}
+.tile.hw .num{color:var(--teal)}
+.tile .x{flex:1;min-width:0}
+.tile .d{font-size:.82rem;font-weight:800;color:var(--coral);letter-spacing:.02em}
+.tile .tt{font-weight:800;font-size:1.08rem;color:var(--navy)}
+.tile .ar{color:var(--muted);font-size:.95rem}
+.tile .go{flex:0 0 auto;color:var(--muted);font-size:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card h2{font-size:1.05rem;color:var(--navy);margin:0 0 10px}
+.pdf{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:12px;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;padding:0 18px}
+.track{padding:10px 0;border-top:1px solid var(--line)}
+.track:first-of-type{border-top:0;padding-top:0}
+.track .tn{font-weight:700;margin-bottom:6px}
+audio{width:100%}
+.dl{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--teal);color:#1E7C71;font-weight:800;text-decoration:none}
+.note{color:var(--muted);font-size:.92rem;margin:6px 0 0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header><button class="back" id="back" hidden aria-label="Back">&larr;</button><div class="t" id="ht">Abdul's English<span class="ar">إنجليزي عبد المعطي</span></div></header>
+<main id="app"></main>
+<script>
+{
+const DRIVE = id => 'https://drive.google.com/file/d/' + id + '/view';
+const CLASSES = [
+  { id: 'c1', date: 'Tuesday 17 November', date_ar: 'الثلاثاء 17 نوفمبر', title: 'Site Conversations', ar: 'محادثات في الموقع',
+    about: 'Three conversations on the site: a broken mixer, an inspection and a late delivery.', about_ar: 'ثلاث محادثات في الموقع: خلاطة معطّلة، تفتيش، وتوصيلة متأخرة.',
+    tracks: [['The Mixer Is Broken', { drive: '1GYnLI6sLWjGdVVtbvneU8F_EbH4SxzWh' }], ['Site Inspection', { drive: '1LcAsbFlKGF-krF3k_HlfS9X63vBds0ge' }], ['Late Delivery', { drive: '1Tr8hkE362zcXdK7aqpXYi27SPr9qba5p' }]] },
+  { id: 'c2', date: 'Tuesday 24 November', date_ar: 'الثلاثاء 24 نوفمبر', title: 'Site Role Plays', ar: 'حوارات في الموقع',
+    about: 'Three role plays: a small accident, working late and a visitor on site.', about_ar: 'ثلاثة حوارات: حادث صغير، العمل لوقت متأخر، وزائر في الموقع.',
+    tracks: [['A Small Accident', { drive: '1h-fXC9mBEfpRROcwrmo5JfhfawQXui-g' }], ['Working Late', { drive: '1_TofTrOJqxLR9Fs2f2hhcXNAgDrRNBKw' }], ['A Visitor on Site', { drive: '1C6Fj0tN9y5M9b1FYc9LM41uWcZ9Lt3ZI' }]] },
+  { id: 'c3', date: 'Tuesday 1 December', date_ar: 'الثلاثاء 1 ديسمبر', title: 'Work Sentences', ar: 'جمل العمل',
+    about: 'Grammar for work: every day (I start at seven), instructions (Bring the ladder) and now (I am checking the wall).', about_ar: 'قواعد للعمل: كل يوم، الأمر، والآن.',
+    pdf: 'pdf/work-sentences-1-dec.pdf',
+    tracks: [['Track 1: Circle the sentence you hear', { src: 'audio/Work_Sentences_Listening_1.mp3' }], ['Track 2: Instruction, every day, or now?', { src: 'audio/Work_Sentences_Listening_2.mp3' }], ['Track 3: Listen and write the missing words', { src: 'audio/Work_Sentences_Listening_3.mp3' }]] },
+  { id: 'c4', date: 'Tuesday 8 December', date_ar: 'الثلاثاء 8 ديسمبر', title: 'Every Day and Now', ar: 'كل يوم والآن',
+    about: 'My life: I usually ... but today I am ... Listening: a friend calls on Friday.', about_ar: 'حياتي: عادةً ... لكن اليوم ... الاستماع: صديق يتصل يوم الجمعة.',
+    pdf: 'pdf/every-day-and-now-8-dec.pdf',
+    tracks: [['Track 1: A friend calling', { src: 'audio/Track_1_A_Friend_Calling.mp3' }], ['Track 2: Every day or now?', { src: 'audio/Track_2_Every_Day_or_Now.mp3' }], ['Track 3: Listen and complete', { src: 'audio/Track_3_Listen_and_Complete.mp3' }]] },
+];
+const HOMEWORK = [
+  { href: 'homework/site-listening.html', date: 'November · Friday to Monday', date_ar: 'نوفمبر · من الجمعة إلى الاثنين', title: 'Site Listening', ar: 'الاستماع في الموقع', about: 'Conversations and voice messages', about_ar: 'محادثات ورسائل صوتية' },
+  { href: 'homework/listen-and-repeat-100.html', date: '27 to 30 November', date_ar: '27 إلى 30 نوفمبر', title: 'Listen and Repeat 100', ar: 'استمع وكرر 100 جملة', about: '100 sentences with your site words', about_ar: '100 جملة بكلمات الموقع' },
+  { href: 'homework/work-sentences.html', date: 'December · Wednesday to Saturday', date_ar: 'ديسمبر · من الأربعاء إلى السبت', title: 'Work Sentences', ar: 'جمل العمل', about: 'Every day, instructions and now', about_ar: 'كل يوم، الأمر، والآن' },
+  { href: 'homework/role-play-week.html', date: '2 to 7 December', date_ar: '2 إلى 7 ديسمبر', title: 'Role Play Week', ar: 'أسبوع الحوارات', about: 'Taxi, new neighbour, video call with your brother', about_ar: 'التاكسي، جار جديد، مكالمة مع أخيك' },
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const app = document.getElementById('app'), back = document.getElementById('back'), ht = document.getElementById('ht');
+const ICON_C = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h6M7 12h10"/></svg>';
+const ICON_H = '<svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M18 19v2H6M9 8h6M9 11h4"/></svg>';
+function setHead(en, ar, showBack) { ht.innerHTML = esc(en) + '<span class="ar">' + esc(ar) + '</span>'; back.hidden = !showBack; }
+function home() {
+  setHead("Abdul's English", 'إنجليزي عبد المعطي', false);
+  app.innerHTML = '<h1>Hello Abdul</h1><p class="sub">Choose class work or homework. <span class="ar">اختر شغل الحصة أو الواجب.</span></p>' +
+    '<div class="big"><a class="btile c" href="#classes">' + ICON_C + '<div><div class="n">Class Work<span class="ar">شغل الحصة</span></div><div class="m">' + CLASSES.length + ' classes</div></div></a>' +
+    '<a class="btile h" href="#homework">' + ICON_H + '<div><div class="n">Homework<span class="ar">الواجبات</span></div><div class="m">' + HOMEWORK.length + ' weeks</div></div></a></div>';
+}
+function classes() {
+  setHead('Class Work', 'شغل الحصة', true);
+  app.innerHTML = '<div class="list">' + CLASSES.map((c, i) => '<a class="tile" href="#' + c.id + '"><div class="num">' + (i + 1) + '</div><div class="x"><div class="d">' + esc(c.date) +
+    '</div><div class="tt">' + esc(c.title) + '</div><div class="ar">' + esc(c.ar) + '</div></div><div class="go" aria-hidden="true">&rsaquo;</div></a>').join('') + '</div>';
+}
+function homework() {
+  setHead('Homework', 'الواجبات', true);
+  app.innerHTML = '<div class="list">' + HOMEWORK.map((h, i) => '<a class="tile hw" href="' + esc(h.href) + '"><div class="num">' + (i + 1) + '</div><div class="x"><div class="d">' + esc(h.date) +
+    '</div><div class="tt">' + esc(h.title) + '</div><div class="ar">' + esc(h.ar) + ' · ' + esc(h.about_ar) + '</div></div><div class="go" aria-hidden="true">&rsaquo;</div></a>').join('') + '</div>' +
+    '<p class="note">Your answers are saved on your phone. <span class="ar">إجاباتك محفوظة على هاتفك.</span></p>';
+}
+function oneClass(c) {
+  setHead(c.title, c.ar, true);
+  let h = '<div class="card"><div class="d" style="color:var(--coral);font-weight:800;font-size:.85rem">' + esc(c.date) + ' · <span class="ar">' + esc(c.date_ar) + '</span></div>' +
+    '<p style="margin:6px 0 0">' + esc(c.about) + '</p><p class="ar" style="margin:4px 0 0;color:var(--muted)">' + esc(c.about_ar) + '</p></div>';
+  if (c.pdf) h += '<div class="card"><h2>Class paper <span class="ar">ورقة الحصة</span></h2><a class="pdf" href="' + esc(c.pdf) + '" target="_blank" rel="noopener">Open the PDF <span class="ar">افتح الملف</span></a></div>';
+  h += '<div class="card"><h2>Listening <span class="ar">الاستماع</span></h2>' + c.tracks.map(([name, t]) => '<div class="track"><div class="tn">' + esc(name) + '</div>' +
+    (t.src ? '<audio controls preload="none" src="' + esc(t.src) + '"></audio>' : '<a class="dl" href="' + esc(DRIVE(t.drive)) + '" target="_blank" rel="noopener">&#9654; Play <span class="ar">&nbsp;تشغيل</span></a>') + '</div>').join('') + '</div>';
+  app.innerHTML = h;
+}
+function route() {
+  document.querySelectorAll('audio').forEach(a => { try { a.pause(); } catch (e) { } });
+  const k = location.hash.slice(1);
+  const c = CLASSES.find(x => x.id === k);
+  if (k === 'classes') classes(); else if (k === 'homework') homework(); else if (c) oneClass(c); else home();
+  window.scrollTo(0, 0);
+}
+back.addEventListener('click', () => { const k = location.hash.slice(1); location.hash = CLASSES.some(x => x.id === k) ? 'classes' : ''; });
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body></html>
