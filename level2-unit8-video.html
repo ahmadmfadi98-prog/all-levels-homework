@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prisha Needs an Apartment</title>
+<style>
+:root{--g:#14584A;--coral:#E0553D;--yel:#F2C14E;--ink:#1F2A33;--bg:#EEF2F1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+header{background:var(--g);color:#fff;padding:22px 16px 18px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-40px;top:-50px;width:140px;height:140px;border-radius:50%;background:var(--coral);opacity:.9}
+.w{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.k{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--yel)}
+h1{margin:6px 0 4px;font-size:26px;line-height:1.15}p{margin:0;opacity:.9}
+main{padding:16px}video{width:100%;border-radius:14px;background:#000;display:block;aspect-ratio:16/9;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.tips{background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.55;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tips b{color:var(--g)}.sp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sp button{border:2px solid var(--g);background:#fff;color:var(--g);border-radius:20px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}.sp button.on{background:var(--g);color:#fff}
+</style></head><body>
+<header><div class="w"><div class="k">LEVEL 2 · UNIT 8 · CONNECT TV</div><h1>Prisha needs a new apartment</h1><p>Watch with English subtitles. Then answer the questions on your handout.</p></div></header>
+<main class="w"><video controls playsinline preload="metadata" poster="videos/level2-unit8-prisha-apartment.jpg" src="videos/level2-unit8-prisha-apartment.mp4"></video>
+<div class="tips"><b>Speed:</b><div class="sp"><button data-r="0.75">0.75×</button><button data-r="1" class="on">1×</button></div>
+<p style="margin-top:10px">Watch two times. The first time, watch for the main idea. The second time, listen for the details: the addresses, the rooms and the places near each apartment.</p></div></main>
+<script>const v=document.querySelector('video');document.querySelectorAll('.sp button').forEach(b=>b.onclick=()=>{v.playbackRate=+b.dataset.r;document.querySelectorAll('.sp button').forEach(x=>x.classList.toggle('on',x===b));});</script>
+</body></html>
