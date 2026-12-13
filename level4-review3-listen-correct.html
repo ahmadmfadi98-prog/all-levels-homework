@@ -1,126 +1,112 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Level 4 Review Part 3 · Listen and Correct</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Nunito+Sans:wght@400;700;800&family=Cairo:wght@600;700&display=swap">
+<title>Level 4 Review Part 3 · Beep Drill</title>
 <style>
-:root{--ink:#1d2433;--muted:#6b7180;--bg:#f4f1ea;--line:#e6e2d8;--navy:#1d2a57;--ok:#2e9e5b;--okl:#e3f4ea;--bad:#e5484d;--badl:#fde7e8;--gold:#f4b400;--goldl:#fff4cc}
+:root{--navy:#1E2A4A;--navy2:#2E3E63;--coral:#D8482F;--coral-l:#FBE1DE;--gold:#C98A1F;--gold-l:#FBF0D9;--sun:#F5B841;--green:#3F8F52;--green-l:#E6F4E9;--blue:#294F8B;--blue-l:#EFF3FB;--purple:#6B3A8B;--purple-l:#F0E3F5;--ink:#1d2433;--muted:#6b7180;--line:#e4dfd3;--cream:#FAF7F0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.45}
-.wrap{max-width:900px;margin:0 auto;padding:16px 16px 120px}
-.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;padding:24px 24px 20px}
-.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,213,79,.18)}
-.hero .k{font:800 .8rem Outfit,sans-serif;letter-spacing:.08em;color:#ffd54f}
-.hero h1{margin:6px 0 6px;font:800 clamp(1.8rem,6vw,2.6rem)/1.05 Outfit,sans-serif}
-.hero p{margin:0;max-width:56ch;opacity:.92}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0;position:relative;z-index:1}
-.step{background:rgba(255,255,255,.1);border-radius:16px;padding:10px 12px;font-weight:700;font-size:.92rem}
-.step b{display:block;font:800 1.5rem Outfit,sans-serif;margin-bottom:2px}
-.ar{font-family:Cairo,sans-serif;direction:rtl;text-align:right;font-weight:700;margin:12px 0 0;opacity:.9;position:relative;z-index:1}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;position:relative;z-index:1}
-.links a{color:var(--navy);background:#fff;border-radius:12px;padding:8px 14px;font:800 .95rem Outfit,sans-serif;text-decoration:none}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
-.tools .lab{font:800 .85rem Outfit,sans-serif;color:var(--muted);margin-right:2px}
-.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;background:none;padding:6px 12px;font:800 .88rem Outfit,sans-serif;color:var(--muted);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:800 .88rem Outfit,sans-serif;color:var(--ink);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
-.part{display:flex;align-items:center;gap:12px;margin:26px 0 10px}
-.part .pb{background:var(--c);color:#fff;font:800 .85rem Outfit,sans-serif;border-radius:10px;padding:5px 12px}
-.part h2{margin:0;font:800 1.35rem Outfit,sans-serif}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:9px;transition:box-shadow .2s,border-color .2s}
-.item.playing{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
-.item.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
-.top{display:flex;align-items:center;gap:8px}
-.n{background:var(--c);color:#fff;border-radius:10px;min-width:32px;height:32px;display:grid;place-items:center;font:800 .95rem Outfit,sans-serif;padding:0 6px}
-.tag{font:800 .76rem Outfit,sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border-radius:999px;padding:3px 10px}
-.play{margin-left:auto;border:0;background:var(--c);color:#fff;border-radius:999px;width:46px;height:46px;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 60%,#000)}
-.play:active{transform:translateY(2px);box-shadow:none}
-.bub{border-radius:16px;padding:9px 12px;font-size:1.04rem;display:flex;gap:8px;align-items:flex-start}
-.bub .ic{flex:none;font-size:.95rem;margin-top:2px}
-.bq{background:#eef0f7;border-top-left-radius:4px;font-weight:700}
-.bw{background:var(--badl);margin-left:22px;border-top-right-radius:4px;color:#5a3a3c}
-.bw .t{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
-.turn{display:none;align-items:center;gap:10px;background:var(--goldl);border-radius:16px;padding:9px 12px;font:800 1rem Outfit,sans-serif;color:#7a5800}
-.turn.on{display:flex}
-.ring{margin-left:auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 1.2rem Outfit,sans-serif;color:var(--ink);background:conic-gradient(var(--gold) var(--p,100%),#fff 0)}
-.ring span{background:var(--goldl);width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
-.bc{background:var(--okl);margin-left:22px;border-top-right-radius:4px;color:var(--ok);font-weight:800}
-.bc.hid{background:#f3f3f1;color:var(--muted);font-weight:700;font-style:italic}
-.self{display:none;gap:6px;align-items:center;flex-wrap:wrap;font-weight:700;color:var(--muted);font-size:.92rem}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 50px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.1;margin:0 0 8px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 4px;color:var(--navy)}
+.kick{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--coral));margin:0 0 6px}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:28px 26px;margin-bottom:18px}
+.hero .kick{color:var(--sun)}.hero p{color:#C9D2E8;font-style:italic;margin:6px 0 0;font-size:1.05rem}
+.hero a{display:inline-block;margin-top:14px;background:#fff;color:var(--navy);border-radius:999px;padding:7px 16px;font-weight:800;text-decoration:none;font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.step{border-radius:12px;padding:14px 10px;text-align:center;border:1.5px solid var(--line)}
+.step b{display:block;font-size:1.7rem}.step strong{display:block;font-size:1.1rem}.step span{color:var(--muted);font-size:.9rem;font-style:italic}
+.note{background:#FFF6F4;border-left:8px solid var(--coral);border-radius:0 12px 12px 0;padding:12px 18px;margin-bottom:16px;font-size:1.02rem;line-height:1.55}
+.note .ar{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;display:block;color:var(--muted);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--cl);border:2px solid var(--c);border-radius:14px;padding:14px 16px;text-align:left}
+.tile b{display:block;font-size:1.1rem;color:var(--c)}.tile span{color:var(--muted);font-size:.9rem}
+.tile[aria-pressed="true"]{background:var(--c)}.tile[aria-pressed="true"] b,.tile[aria-pressed="true"] span{color:#fff}
+.drill{--c:var(--coral);--cl:var(--coral-l);background:#fff;border:1.5px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:18px;text-align:center}
+.drill .n{font-weight:800;color:var(--c);letter-spacing:.08em;font-size:.9rem;text-transform:uppercase}
+.drill .tag{display:inline-block;margin-top:6px;background:var(--cl);color:var(--c);border-radius:999px;padding:3px 12px;font-weight:800;font-size:.82rem}
+.qline{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:700;color:var(--navy);margin:12px auto 4px;max-width:760px}
+.qline small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.big{width:100%;max-width:340px;margin:12px auto;display:block;background:var(--c);color:#fff;border:0;border-radius:14px;padding:16px;font-size:1.3rem;font-weight:800}
+.phase{font-size:1.25rem;font-weight:800;min-height:1.6em;margin:6px 0}
+.cd{height:12px;background:var(--cl);border-radius:99px;overflow:hidden;max-width:460px;margin:6px auto 14px}.cd i{display:block;height:100%;width:0;background:var(--coral);transition:width .25s linear}
+.sent{font-size:clamp(1.15rem,3vw,1.6rem);font-weight:700;border-radius:12px;padding:14px;margin:8px auto;max-width:760px;min-height:2.6em;display:grid;place-items:center}
+.sent.wrong{background:var(--coral-l);color:#8A3324}.sent.right{background:var(--green-l);color:#24532f}
+.sent.hid{color:transparent;background:repeating-linear-gradient(45deg,#f3efe4,#f3efe4 10px,#ece6d6 10px,#ece6d6 20px);user-select:none}
+.sent small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.7}
+.sent.hid small{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;justify-content:center}
+.btn{background:var(--cl);border:1.5px solid var(--c);color:var(--c);border-radius:999px;padding:7px 15px;font-weight:700;font-size:.92rem}
+.btn.on{background:var(--c);color:#fff}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px auto 0;max-width:760px}
+.dots button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.85rem;color:var(--muted)}
+.dots button.cur{border-color:var(--c);color:var(--c)}
+.dots button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.dots button.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.self{display:none;gap:8px;justify-content:center;margin-top:6px;font-weight:700;color:var(--muted);align-items:center;flex-wrap:wrap}
 .self.on{display:flex}
-.self button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font:800 .88rem Outfit,sans-serif;cursor:pointer;color:var(--ink)}
-.self .y[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
-.self .x[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
-.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:2px solid var(--line);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));z-index:20}
-.dock .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.dock .big{border:0;border-radius:14px;padding:11px 18px;font:800 1rem Outfit,sans-serif;cursor:pointer;background:var(--navy);color:#fff;white-space:nowrap}
-.dock .now{flex:1;min-width:0;font-weight:700;color:var(--muted);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
-.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
-.score{font:800 1rem Outfit,sans-serif;white-space:nowrap}
-@media (max-width:700px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.self button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800}
+.score{font-weight:800;color:var(--green);margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+@media (max-width:640px){.hero{padding:22px 18px}.drill{padding:14px 12px}}
 </style></head><body><div class="wrap">
-<section class="hero"><span class="k">LEVEL 4 · UNITS 6–10 · REVIEW PART 3 · ONLINE PRACTICE</span><h1>Listen and correct</h1>
-<p>40 questions: Units 6–10 and the past simple. Hear a wrong answer, then fix it yourself before you hear the right one.</p>
-<div class="steps"><div class="step"><b>1</b>Listen to the question</div><div class="step"><b>2</b>Hear the ❌ wrong answer</div><div class="step"><b>3</b>🔔 Beep! Say the correct answer</div><div class="step"><b>4</b>Listen and check ✅</div></div>
-<p class="ar">اسمع السؤال والإجابة الخاطئة. بعد صوت التنبيه قل الإجابة الصحيحة بصوت عالٍ، ثم استمع وتأكد.</p>
-<div class="links"><a href="handouts/Level4_Review_Part3_Listen_and_Correct.pdf" target="_blank" rel="noopener">📄 Questions and answers (PDF)</a></div></section>
-<div class="tools"><span class="lab">Thinking time</span><div class="seg" id="segWait"><button data-w="5" aria-pressed="true">5 s</button><button data-w="8" aria-pressed="false">8 s</button><button data-w="12" aria-pressed="false">12 s</button></div>
-<span class="lab" style="margin-left:8px">Speed</span><div class="seg" id="segRate"><button data-rate=".85" aria-pressed="false">Slow</button><button data-rate="1" aria-pressed="true">Normal</button></div></div>
-<div class="chips" id="chips"></div>
-<div id="list"></div>
+<section class="hero"><p class="kick">Level 4 · Units 6–10 · Review Part 3 · Online</p><h1>Beep Drill: Fix the answer</h1><p>30 questions and answers. Every answer has ONE mistake. After the beep, say it right.</p>
+<a href="handouts/Level4_Review_Part3_Listen_and_Correct.pdf" target="_blank" rel="noopener">📄 The 30 questions (PDF)</a></section>
+<div class="steps"><div class="step" style="background:var(--blue-l)"><b style="color:var(--blue)">1</b><strong>Listen</strong><span>a question and an answer with ONE mistake</span></div><div class="step" style="background:var(--coral-l)"><b style="color:var(--coral)">2</b><strong>BEEP</strong><span>now it is your turn</span></div><div class="step" style="background:var(--gold-l)"><b style="color:var(--gold)">3</b><strong>Say it right</strong><span>you have <b id="secs" style="display:inline;font-size:1em">6</b> seconds</span></div><div class="step" style="background:var(--green-l)"><b style="color:var(--green)">4</b><strong>Check</strong><span>listen to the right answer</span></div></div>
+<div class="note"><b>Before you speak, ask:</b> Is it the past? → <b>went, saw, bought</b> · <b>didn’t + verb</b>. Is it <b>he / she</b>? → verb + <b>s</b>. After <b>should, could, have to</b> → base verb.<span class="ar">اسمع السؤال والإجابة الخاطئة. بعد صوت التنبيه قل الإجابة الصحيحة بصوت عالٍ، ثم استمع وتأكد.</span></div>
+<div class="tiles" id="tiles"></div>
+<div class="drill" id="drill">
+ <div class="n" id="num"></div><span class="tag" id="tag"></span>
+ <div class="qline" id="qline"></div>
+ <button class="big" id="play">▶ Play</button>
+ <div class="phase" id="phase"></div><div class="cd"><i id="cd"></i></div>
+ <div class="sent wrong hid" id="wrong"></div><div class="sent right hid" id="right"></div>
+ <div class="self" id="self"><span>Did you say it right?</span><button id="yes">✅ Yes</button><button id="notyet">🔁 Not yet</button></div>
+ <div class="row"><button class="btn" id="prev">← Back</button><button class="btn" id="showw">Show the wrong answer</button><button class="btn" id="showr">Show the answer</button><button class="btn" id="mix">Mix the order</button><button class="btn" id="auto">Auto-play: off</button><button class="btn" id="slow">Slower</button><button class="btn" id="next">Next →</button></div>
+ <div class="dots" id="dots"></div><div class="score" id="score"></div>
 </div>
-<div class="dock"><div class="in"><button class="big" id="allBtn" type="button">▶ Play all</button><div class="now"><span id="now">Tap ▶ on any card, or Play all.</span><div class="prog"><i id="bar"></i></div></div><span class="score" id="score">✅ 0/40</span></div></div>
+<footer>iEnglish · Level 4 · Units 6–10 · Review Part 3 · Beep Drill</footer>
+</div>
 <script>
-var U={u6:{n:"Unit 6 · Present",c:"#1e88e5"},u7:{n:"Unit 7 · Past",c:"#e8603c"},u8:{n:"Unit 8 · Shopping",c:"#7e57c2"},u9:{n:"Unit 9 · Fitness",c:"#00897b"},u10:{n:"Unit 10 · Future",c:"#558b2f"},ps:{n:"Past simple",c:"#d81b60"}};
-var D=[["u6", "How often do you check your phone?", "I check always my phone.", "I always check my phone."], ["u6", "What are you doing right now?", "I study English right now.", "I'm studying English right now."], ["u6", "Does your brother play video games?", "Yes, he play every day.", "Yes, he plays every day."], ["u6", "Is the Wi-Fi working?", "No, it don't working.", "No, it isn't working."], ["u7", "Where did you go on vacation?", "I goed to Oman.", "I went to Oman."], ["u7", "How was the flight?", "It were very bumpy.", "It was very bumpy."], ["u7", "What did you buy at the airport?", "I didn't bought anything.", "I didn't buy anything."], ["u7", "Did you take a tour?", "Yes, I took.", "Yes, I did."], ["u8", "Do you like these shoes?", "Yes! Can I try on them?", "Yes! Can I try them on?"], ["u8", "Who is this gift for?", "It's for she. It's my sister's birthday.", "It's for her. It's my sister's birthday."], ["u8", "What's the biggest mall in the UAE?", "Dubai Mall is the most big mall.", "Dubai Mall is the biggest mall."], ["u8", "What's the best restaurant in your city?", "The goodest restaurant is near my house.", "The best restaurant is near my house."], ["u9", "Do you have to wear a uniform?", "Yes, I have to wearing a uniform.", "Yes, I have to wear a uniform."], ["u9", "I'm always tired. What should I do?", "You should to sleep early.", "You should sleep early."], ["u9", "Is the gym free?", "Yes, you don't must pay.", "Yes, you don't have to pay."], ["u9", "What could we do this weekend?", "We could going to the beach.", "We could go to the beach."], ["u10", "What are you gonna do tonight?", "I gonna watch a movie.", "I'm gonna watch a movie."], ["u10", "Are you gonna study tomorrow?", "No, I not gonna study.", "No, I'm not gonna study."], ["u10", "What would you like to do in the future?", "I would like travel to Japan.", "I'd like to travel to Japan."], ["u10", "Would you like to start a business?", "Yes, I like to.", "Yes, I would."], ["ps", "What did you do yesterday?", "I watch TV yesterday.", "I watched TV yesterday."], ["ps", "Where did you go last weekend?", "I go to the mall.", "I went to the mall."], ["ps", "Did you eat breakfast this morning?", "Yes, I eat.", "Yes, I did."], ["ps", "What time did you wake up today?", "I waked up at seven.", "I woke up at seven."], ["ps", "Who did you see at the party?", "I seed my cousins.", "I saw my cousins."], ["ps", "Did you like the movie?", "No, I didn't liked it.", "No, I didn't like it."], ["ps", "Where were you last night?", "I were at home.", "I was at home."], ["ps", "Were your friends at the beach?", "Yes, they was.", "Yes, they were."], ["ps", "How did you get to school?", "I taked a taxi.", "I took a taxi."], ["ps", "What did you buy last week?", "I buyed a new phone.", "I bought a new phone."], ["ps", "Did you study for the test?", "Yes, I studyed a lot.", "Yes, I studied a lot."], ["ps", "When did you start learning English?", "I start last year.", "I started last year."], ["ps", "Did your sister call you?", "No, she didn't called me.", "No, she didn't call me."], ["ps", "What did you have for dinner?", "I haved chicken and rice.", "I had chicken and rice."], ["ps", "Where did you meet your best friend?", "I meeted him at school.", "I met him at school."], ["ps", "Was the test easy?", "No, it not was easy.", "No, it wasn't easy."], ["ps", "Did you go out on Friday?", "No, I didn't went out.", "No, I didn't go out."], ["ps", "What did your teacher say?", "She sayed, \"Good job!\"", "She said, \"Good job!\""], ["ps", "How long did you stay in Dubai?", "We stay there for a week.", "We stayed there for a week."], ["ps", "Did you write the email?", "Yes, I writed it yesterday.", "Yes, I wrote it yesterday."]];
-var AUD={};
-var WAIT=5,RATE=1,filt="all";
-function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var D=[["u6", "How often do you check your phone?", "I check always my phone.", "I always check my phone."], ["u6", "What are you doing right now?", "I study English right now.", "I'm studying English right now."], ["u6", "Does your brother play video games?", "Yes, he play every day.", "Yes, he plays every day."], ["u7", "Where did you go on vacation?", "I goed to Oman.", "I went to Oman."], ["u7", "How was the flight?", "It were very bumpy.", "It was very bumpy."], ["u7", "What did you buy at the airport?", "I didn't bought anything.", "I didn't buy anything."], ["u8", "Do you like these shoes?", "Yes! Can I try on them?", "Yes! Can I try them on?"], ["u8", "Who is this gift for?", "It's for she. It's my sister's birthday.", "It's for her. It's my sister's birthday."], ["u8", "What's the biggest mall in the UAE?", "Dubai Mall is the most big mall.", "Dubai Mall is the biggest mall."], ["u9", "Do you have to wear a uniform?", "Yes, I have to wearing a uniform.", "Yes, I have to wear a uniform."], ["u9", "I'm always tired. What should I do?", "You should to sleep early.", "You should sleep early."], ["u9", "Is the gym free?", "Yes, you don't must pay.", "Yes, you don't have to pay."], ["u10", "What are you gonna do tonight?", "I gonna watch a movie.", "I'm gonna watch a movie."], ["u10", "Are you gonna study tomorrow?", "No, I not gonna study.", "No, I'm not gonna study."], ["u10", "What would you like to do in the future?", "I would like travel to Japan.", "I'd like to travel to Japan."], ["ps", "What did you do yesterday?", "I watch TV yesterday.", "I watched TV yesterday."], ["ps", "Where did you go last weekend?", "I go to the mall.", "I went to the mall."], ["ps", "Did you eat breakfast this morning?", "Yes, I eat.", "Yes, I did."], ["ps", "What time did you wake up today?", "I waked up at seven.", "I woke up at seven."], ["ps", "Who did you see at the party?", "I seed my cousins.", "I saw my cousins."], ["ps", "Did you like the movie?", "No, I didn't liked it.", "No, I didn't like it."], ["ps", "Where were you last night?", "I were at home.", "I was at home."], ["ps", "Were your friends at the beach?", "Yes, they was.", "Yes, they were."], ["ps", "How did you get to school?", "I taked a taxi.", "I took a taxi."], ["ps", "What did you buy last week?", "I buyed a new phone.", "I bought a new phone."], ["ps", "Did you study for the test?", "Yes, I studyed a lot.", "Yes, I studied a lot."], ["ps", "Did your sister call you?", "No, she didn't called me.", "No, she didn't call me."], ["ps", "What did you have for dinner?", "I haved chicken and rice.", "I had chicken and rice."], ["ps", "Was the test easy?", "No, it not was easy.", "No, it wasn't easy."], ["ps", "Did you go out on Friday?", "No, I didn't went out.", "No, I didn't go out."]];var AUD={};
+var U={u6:"Unit 6 · Present",u7:"Unit 7 · Past",u8:"Unit 8 · Shopping",u9:"Unit 9 · Fitness",u10:"Unit 10 · Future",ps:"Past simple"};
+var TR=[{id:"a",name:"Track 1 · Units 6–10",c:"var(--blue)",cl:"var(--blue-l)",f:function(d){return d[0]!=="ps"}},{id:"b",name:"Track 2 · Past simple",c:"var(--coral)",cl:"var(--coral-l)",f:function(d){return d[0]==="ps"}},{id:"all",name:"Track 3 · All 30",c:"var(--purple)",cl:"var(--purple-l)",f:function(){return true}}];
+var WAIT=6,RATE=1,AUTO=false,tr=0,order=[],pos=0,res={},token=0;
+function $(i){return document.getElementById(i)}
+function h(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var VQ=null,VA=null;
-function pickVoices(){try{var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en(-|_)(US|GB)/i.test(x.lang)});if(!v.length)v=all.filter(function(x){return /^en/i.test(x.lang)});
- function f(re){for(var i=0;i<v.length;i++)if(re.test(v[i].name))return v[i];return null}
+function pick(){try{var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en(-|_)(US|GB)/i.test(x.lang)});if(!v.length)v=all.filter(function(x){return /^en/i.test(x.lang)});function f(re){for(var i=0;i<v.length;i++)if(re.test(v[i].name))return v[i];return null}
  VQ=f(/Samantha|Google US English|Jenny|Aria|Zira|Karen|Moira|female/i)||v[0]||null;VA=f(/Daniel|Google UK English Male|Guy|David|Alex|Fred|male/i);if(!VA||VA===VQ)VA=v.filter(function(x){return x!==VQ})[0]||VQ}catch(e){}}
-try{pickVoices();speechSynthesis.onvoiceschanged=pickVoices}catch(e){}
-function speak(t,voice,pitch){return new Promise(function(res){try{var u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(voice)u.voice=voice;u.rate=.9*RATE;u.pitch=pitch||1;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}
-var cur=null;function playFile(src){return new Promise(function(res){try{if(cur)cur.pause();var a=new Audio(src);cur=a;a.playbackRate=RATE;a.onended=res;a.onerror=res;a.play().catch(res)}catch(e){res()}})}
-var AC=null;function beep(){return new Promise(function(res){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.35,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.45);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.5);setTimeout(res,550)}catch(e){setTimeout(res,300)}})}
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+function speak(t,v,p){return new Promise(function(r){try{var u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(v)u.voice=v;u.rate=.9*RATE;u.pitch=p||1;u.onend=r;u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}})}
+var cur=null;function file(src){return new Promise(function(r){try{if(cur)cur.pause();var a=new Audio(src);cur=a;a.playbackRate=RATE;a.onended=r;a.onerror=r;a.play().catch(r)}catch(e){r()}})}
+var AC=null;function beep(){return new Promise(function(r){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.4,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.5);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.55);setTimeout(r,600)}catch(e){setTimeout(r,300)}})}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
-function say(i,part){var a=AUD[i];if(a&&a[part])return playFile(a[part]);var d=D[i];return part==="q"?speak(d[1],VQ,1.05):speak(part==="w"?d[2]:d[3],VA,VA===VQ?.85:1)}
-var token=0;
-function stopAll(){token++;try{speechSynthesis.cancel()}catch(e){}if(cur)cur.pause();$$(".item").forEach(function(x){x.classList.remove("playing")});$$(".turn").forEach(function(x){x.classList.remove("on")});$("#allBtn").textContent="▶ Play all"}
-async function run(i,auto){var my=++token;try{speechSynthesis.cancel()}catch(e){}if(cur)cur.pause();
- $$(".item").forEach(function(x){x.classList.remove("playing")});$$(".turn").forEach(function(x){x.classList.remove("on")});
- var el=$("#it"+i);el.classList.add("playing");el.scrollIntoView({block:"center",behavior:"smooth"});$("#now").textContent=(i+1)+". "+D[i][1];
- var c=$(".bc",el),turn=$(".turn",el),ring=$(".ring",el);c.classList.add("hid");$(".t",c).textContent="Your turn after the beep…";$(".self",el).classList.remove("on");
+function say(i,p){var a=AUD[i];if(a&&a[p])return file(a[p]);var d=D[i];return p==="q"?speak(d[1],VQ,1.05):speak(p==="w"?d[2]:d[3],VA,VA===VQ?.85:1)}
+function stop(){token++;try{speechSynthesis.cancel()}catch(e){}if(cur)cur.pause()}
+function setTrack(k){stop();tr=k;order=[];D.forEach(function(d,i){if(TR[k].f(d))order.push(i)});pos=0;var c=TR[k];var dr=$("drill");dr.style.setProperty("--c",c.c);dr.style.setProperty("--cl",c.cl);
+ [].forEach.call(document.querySelectorAll(".tile"),function(t,j){t.setAttribute("aria-pressed",String(j===k))});draw()}
+function draw(){var i=order[pos],d=D[i];$("num").textContent="Question "+(pos+1)+" of "+order.length;$("tag").textContent=U[d[0]];
+ $("qline").innerHTML="<small>Question</small>"+h(d[1]);$("wrong").innerHTML="<span><small>You hear</small>"+h(d[2])+"</span>";$("right").innerHTML="<span><small>Say</small>"+h(d[3])+"</span>";
+ $("wrong").classList.add("hid");$("right").classList.add("hid");$("phase").textContent="";$("cd").style.width="0";$("self").classList.remove("on");
+ $("dots").innerHTML=order.map(function(x,j){return '<button data-j="'+j+'" class="'+(j===pos?"cur ":"")+(res[x]===1?"ok":res[x]===0?"no":"")+'">'+(j+1)+'</button>'}).join("");
+ var y=order.filter(function(x){return res[x]===1}).length;$("score").textContent="✅ "+y+" / "+order.length}
+async function play(){var my=++token;try{speechSynthesis.cancel()}catch(e){}if(cur)cur.pause();var i=order[pos];
+ $("right").classList.add("hid");$("self").classList.remove("on");$("cd").style.width="0";$("phase").textContent="🎧 Listen…";
  await say(i,"q");if(my!==token)return;await sleep(300);await say(i,"w");if(my!==token)return;await sleep(250);await beep();if(my!==token)return;
- turn.classList.add("on");for(var s=WAIT;s>0;s--){$("span",ring).textContent=s;ring.style.setProperty("--p",(s/WAIT*100)+"%");await sleep(1000);if(my!==token)return}
- turn.classList.remove("on");c.classList.remove("hid");$(".t",c).textContent=D[i][3];await say(i,"c");if(my!==token)return;
- $(".self",el).classList.add("on");el.classList.remove("playing");
- if(auto){await sleep(1100);if(my!==token)return;var nx=next(i);if(nx>=0)run(nx,true);else stopAll()}}
-function vis(k){return filt==="all"||D[k][0]===filt||(filt==="a"&&D[k][0]!=="ps")}
-function next(i){for(var k=i+1;k<D.length;k++)if(vis(k))return k;return -1}
-function card(d,i){var u=U[d[0]];return '<div class="item" id="it'+i+'" data-u="'+d[0]+'" style="--c:'+u.c+'"><div class="top"><span class="n">'+(i+1)+'</span><span class="tag">'+u.n+'</span><button class="play" type="button" data-i="'+i+'" aria-label="Play question '+(i+1)+'">▶</button></div>'+
- '<div class="bub bq"><span class="ic">❓</span><span class="t">'+esc(d[1])+'</span></div><div class="bub bw"><span class="ic">❌</span><span class="t">'+esc(d[2])+'</span></div>'+
- '<div class="turn"><span>🔔 Your turn! Say the correct answer.</span><span class="ring"><span>5</span></span></div>'+
- '<div class="bub bc hid"><span class="ic">✅</span><span class="t">Tap ▶ and say it after the beep.</span></div>'+
- '<div class="self"><span>Did you say it right?</span><button type="button" class="y" data-r="1" aria-pressed="false">✅ Yes</button><button type="button" class="x" data-r="0" aria-pressed="false">🔁 Not yet</button></div></div>'}
-function render(){var h='<div class="part" style="--c:#1d2a57"><span class="pb">Part A</span><h2>Units 6–10 · Questions 1–20</h2></div><div class="grid">';
- D.forEach(function(d,i){if(i===20)h+='</div><div class="part" style="--c:#d81b60"><span class="pb">Part B</span><h2>Past simple · Questions 21–40</h2></div><div class="grid">';h+=card(d,i)});$("#list").innerHTML=h+'</div>';
- var b='<button class="chip" data-f="all" aria-pressed="true">All 40</button><button class="chip" data-f="a" aria-pressed="false">Part A</button>';Object.keys(U).forEach(function(k){b+='<button class="chip" data-f="'+k+'" style="--c:'+U[k].c+'" aria-pressed="false">'+U[k].n+'</button>'});$("#chips").innerHTML=b;score()}
-function score(){var items=$$(".item").filter(function(x){return x.style.display!=="none"}),y=items.filter(function(x){return $('.y[aria-pressed="true"]',x)}).length,dn=items.filter(function(x){return $('[data-r][aria-pressed="true"]',x)}).length;
- $("#score").textContent="✅ "+y+"/"+items.length;$("#bar").style.width=(items.length?dn/items.length*100:0)+"%"}
-render();
-document.addEventListener("click",function(e){var t=e.target.closest("[data-i]");if(t){$("#allBtn").textContent="▶ Play all";run(+t.getAttribute("data-i"),false);return}
- t=e.target.closest("#allBtn");if(t){if(t.textContent.indexOf("Stop")>=0){stopAll();return}t.textContent="⏹ Stop";var f=next(-1);if(f>=0)run(f,true);return}
- t=e.target.closest("[data-f]");if(t){filt=t.getAttribute("data-f");$$("[data-f]").forEach(function(b){b.setAttribute("aria-pressed",String(b===t))});$$(".item").forEach(function(x,k){x.style.display=vis(k)?"":"none"});
-   $$(".part").forEach(function(p,k){var g=p.nextElementSibling;var any=$$(".item",g).some(function(x){return x.style.display!=="none"});p.style.display=any?"":"none";g.style.display=any?"":"none"});score();return}
- t=e.target.closest("[data-r]");if(t){var it=t.closest(".item");$$("[data-r]",it).forEach(function(b){b.setAttribute("aria-pressed","false")});t.setAttribute("aria-pressed","true");it.classList.toggle("done",t.classList.contains("y"));score();return}
- t=e.target.closest("[data-w]");if(t){WAIT=+t.getAttribute("data-w");$$("[data-w]").forEach(function(b){b.setAttribute("aria-pressed",String(b===t))});return}
+ $("phase").textContent="🗣 Your turn! Say it right.";for(var s=0;s<WAIT*4;s++){$("cd").style.width=((s+1)/(WAIT*4)*100)+"%";await sleep(250);if(my!==token)return}
+ $("phase").textContent="✅ Check";$("right").classList.remove("hid");await say(i,"c");if(my!==token)return;$("self").classList.add("on");
+ if(AUTO){await sleep(1500);if(my!==token)return;if(pos<order.length-1){pos++;draw();play()}else{$("phase").textContent="🎉 Finished!"}}}
+$("tiles").innerHTML=TR.map(function(t,k){var n=D.filter(t.f).length;return '<button class="tile" data-k="'+k+'" style="--c:'+t.c+';--cl:'+t.cl+'" aria-pressed="false"><b>'+t.name+'</b><span>'+n+' questions</span></button>'}).join("");
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+ if(t.dataset.k!==undefined)return setTrack(+t.dataset.k);
+ if(t.dataset.j!==undefined){stop();pos=+t.dataset.j;return draw()}
+ switch(t.id){case"play":return play();case"next":stop();pos=(pos+1)%order.length;return draw();case"prev":stop();pos=(pos-1+order.length)%order.length;return draw();
+ case"showw":return $("wrong").classList.toggle("hid");case"showr":return $("right").classList.toggle("hid");
+ case"mix":stop();for(var k=order.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=order[k];order[k]=order[j];order[j]=x}pos=0;return draw();
+ case"auto":AUTO=!AUTO;t.classList.toggle("on",AUTO);t.textContent="Auto-play: "+(AUTO?"on":"off");return;
+ case"slow":RATE=RATE===1?.85:1;t.classList.toggle("on",RATE<1);t.textContent=RATE<1?"Slower: on":"Slower";return;
+ case"yes":res[order[pos]]=1;draw();$("right").classList.remove("hid");return;case"notyet":res[order[pos]]=0;draw();$("right").classList.remove("hid");return}
 });
-$$("#segRate button").forEach(function(b){b.addEventListener("click",function(){RATE=+b.getAttribute("data-rate");$$("#segRate button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))})})});
+setTrack(0);
 </script></body></html>
