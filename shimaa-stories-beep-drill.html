@@ -109,16 +109,17 @@ h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.3rem,3vw,1.9rem
 <script>
 /* ---------- audio: the files sit in the folder next to this page; the second link is only a temporary backup ---------- */
 var DIR = 'shimaa-dec13-audio/';
+var LOCAL = false; /* set to true once the seven MP3 files are in shimaa-dec13-audio/ */
 var EL = 'https://elevenlabsusercontent.com/database/workspace/e044b8aafd2a4ea29ac87bc6ecb72ac6/content_generation/content_asset/';
-var Q = '/asset_preview.mp3?Expires=1797166800&KeyName=assets-cdn-key-1&Signature=';
+var Q = '/asset_preview.mp3?Expires=1797177600&KeyName=assets-cdn-key-1&Signature=';
 var BACKUP = {
-  story1: EL + 'ChEF9o3hAZC0jbbihqCL' + Q + '3OoRccTZB_VSmLeDEQdC81fQThQ=',
-  story2: EL + 'k3kgKoldFm8qP7TRKT9q' + Q + '4TgN2pRpa8mPxSDiqu3QNtUCIlw=',
-  story3: EL + 'JclNqFBhBz3lMTVUYSy7' + Q + 'Og4RGSYW0yCnYoR7559KmC_B9OY=',
-  drill1: EL + 'Uuqqfu1iknio6uPwTwGW' + Q + 'NgyshgpE5FEYUg5x3V-n1TDb6JE=',
-  drill2: EL + 'kmHGAxI6L81wpv29AAHq' + Q + 'vtthBk0Xp7UvTnTPUEtuY0tbTrE=',
-  drill3: EL + '2un8aoO2WVofnU0EaeNX' + Q + 'NQlj-3lGie4TqAD-EY1Ft71kG18=',
-  drill4: EL + 'Sfh5Z81QRSsTEVjFLeCI' + Q + 'PGQ1278Vyx-iybuyx0kyBunnOKk='
+  story1: EL + 'ChEF9o3hAZC0jbbihqCL' + Q + 'MWxVx827-RYU4NN_RP7CVlOgpvY=',
+  story2: EL + 'k3kgKoldFm8qP7TRKT9q' + Q + 'eG71FZGQUZZ238rMIAmhRkmGmS4=',
+  story3: EL + 'JclNqFBhBz3lMTVUYSy7' + Q + '9ULG8suUQd4LPpS6ocbsmiKBPc4=',
+  drill1: EL + 'Uuqqfu1iknio6uPwTwGW' + Q + 'TY_bFNrzmPK6F7qjqwWxGRTeVWQ=',
+  drill2: EL + 'kmHGAxI6L81wpv29AAHq' + Q + '7yLxCPFNote8f-2CTsZR028Sbdc=',
+  drill3: EL + '2un8aoO2WVofnU0EaeNX' + Q + 'i8lvzvyxcMLWnk4G02yc9MiJEHA=',
+  drill4: EL + 'Sfh5Z81QRSsTEVjFLeCI' + Q + 'uQOHuKhURatnFsVejktX8wc6pGQ='
 };
 
 var COL = {navy:['#2E3E63','#EAEDF5'],blue:['#294F8B','#EFF3FB'],coral:['#D8482F','#FBE1DE'],purple:['#6B3A8B','#F0E3F5'],green:['#3F8F52','#E6F4E9'],gold:['#C98A1F','#FBF0D9']};
@@ -262,11 +263,11 @@ function initAudio(slide){
     var a=p.querySelector('audio'); if(a.dataset.ready) return; a.dataset.ready=1;
     var key=p.dataset.key, msg=p.querySelector('.pmsg');
     a.addEventListener('error',function(){
-      if(!a.dataset.backup){a.dataset.backup=1; var want=a.dataset.want; a.src=BACKUP[key]; a.load(); if(want){var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){})}}
+      if(LOCAL && !a.dataset.backup){a.dataset.backup=1; var want=a.dataset.want; a.src=BACKUP[key]; a.load(); if(want){var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){})}}
       else msg.textContent='The audio is not here yet. Ask your teacher.';
     });
     a.addEventListener('play',function(){a.dataset.want=1; [].forEach.call(document.querySelectorAll('audio'),function(o){if(o!==a) o.pause()})});
-    a.preload='metadata'; a.src=DIR+key+'.mp3';
+    a.preload='metadata'; a.src=LOCAL ? DIR+key+'.mp3' : BACKUP[key];
   });
 }
 function seg(a,s,e,onTick,onEnd){
