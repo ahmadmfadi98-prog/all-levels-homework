@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shimaa · Homework · 14–18 December</title>
+<style>
+:root{--navy:#1E2A4A;--navy2:#2E3E63;--coral:#D8482F;--coral-l:#FBE1DE;--gold:#C98A1F;--gold-l:#FBF0D9;--sun:#F5B841;
+--green:#3F8F52;--green-l:#E6F4E9;--blue:#294F8B;--blue-l:#EFF3FB;--purple:#6B3A8B;--purple-l:#F0E3F5;--teal:#1F7A80;--teal-l:#E2F3F4;
+--ink:#1E2A4A;--muted:#6B7280;--cream:#FAF6EC;--line:#E3DCC9;--c:var(--navy2);--cl:#EAEDF5}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+[lang=ar]{font-family:Tahoma,"Segoe UI",Arial,sans-serif;direction:rtl;text-align:right}
+.top{background:var(--navy);color:#fff;padding:18px 16px 14px}
+.top .k{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);font-weight:800}
+.top h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,4.5vw,2.2rem);margin:4px 0 2px}
+.top p{margin:0;color:#C9D2E8;font-size:.95rem}
+.top p[lang=ar]{margin-top:4px}
+.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:6px;padding:8px 10px}
+.tab{flex:1 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;text-align:center;min-width:88px}
+.tab b{display:block;font-size:.95rem}.tab small{display:block;color:var(--muted);font-size:.75rem}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}.tab.on small{color:#C9D2E8}
+.tab .tick{color:var(--green);font-weight:800}
+.tab.on .tick{color:#9fe0ad}
+main{max-width:900px;margin:0 auto;padding:14px 14px 110px}
+.day{display:none}.day.on{display:block}
+.dayhead{margin:6px 0 12px}
+.dayhead h2{font-family:Georgia,"Times New Roman",serif;margin:0;font-size:1.5rem}
+.dayhead p{margin:2px 0 0;color:var(--muted)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.card>.h{background:var(--cl);border-bottom:3px solid var(--c);padding:10px 14px;display:flex;gap:10px;align-items:center}
+.card>.h .n{background:var(--c);color:#fff;border-radius:8px;min-width:30px;height:30px;display:grid;place-items:center;font-weight:800;flex:none}
+.card>.h h3{margin:0;font-size:1.08rem;flex:1}
+.card>.h .tag{font-size:.75rem;font-weight:800;color:var(--c);white-space:nowrap}
+.card>.b{padding:12px 14px}
+.ins{background:#FFFBF1;border-right:5px solid var(--gold);border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:.98rem;color:#5a4a1e}
+.gram{display:grid;gap:10px;min-width:0}.gram>*{min-width:0}
+.gram .use{font-size:1.02rem}
+.gtab{width:100%;border-collapse:collapse;font-size:.95rem;table-layout:fixed;overflow-wrap:anywhere}
+.gtab th,.gtab td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.gtab th{background:var(--cl);color:var(--c);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.gtab td:first-child{font-weight:700;color:var(--c)}
+.tip{background:var(--cl);border-radius:10px;padding:8px 12px;font-weight:700}
+.fix{display:grid;gap:6px}
+.fix div{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:1rem}
+.fix s{color:#a3432f;background:var(--coral-l);padding:2px 8px;border-radius:6px}
+.fix b{color:#24532f;background:var(--green-l);padding:2px 8px;border-radius:6px}
+.btn{border:1.5px solid var(--c);background:var(--cl);color:var(--c);border-radius:999px;padding:8px 16px;font-weight:700}
+.btn.solid{background:var(--c);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.count{font-weight:800;color:var(--c);margin-left:auto}
+.lr{list-style:none;margin:8px 0 0;padding:0}
+.lr li{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:7px 8px;margin-bottom:7px;background:#fff;transition:background .2s}
+.lr li.cur{border-color:var(--coral);background:#FFF6F4}
+.lr li.done{background:var(--green-l);border-color:#b9dcc1}
+.lr .no{font-weight:800;color:var(--c);min-width:1.7em;text-align:right}
+.lr .tx{flex:1;font-size:1.06rem}
+.lr .tx small{display:block;font-size:.85rem;color:var(--muted)}
+.lr .tx small .ok{color:var(--green);font-weight:700}.lr .tx small .miss{color:var(--coral);font-weight:700;text-decoration:underline}
+.hidetext .lr .tx .s{filter:blur(6px);user-select:none}
+.ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;font-size:1rem}
+.ic.play{border-color:var(--c);color:var(--c)}
+.ic.mic.rec{background:var(--coral);border-color:var(--coral);color:#fff;animation:pulse 1s infinite}
+.ic.chk.on{background:var(--green);border-color:var(--green);color:#fff}
+@keyframes pulse{50%{opacity:.6}}
+.wt li .opts{display:flex;gap:6px;flex-wrap:wrap}
+.wt li .tx .s{display:none}.wt li.answered .tx .s{display:inline}
+.wt .o{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.88rem}
+.wt .o.ok{background:var(--green);border-color:var(--green);color:#fff}.wt .o.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{border:1.5px solid var(--line);border-bottom:4px solid var(--c);background:#fff;border-radius:10px;padding:8px 12px;text-align:center;min-width:110px}
+.word b{display:block}.word span{display:block;color:var(--c);visibility:hidden;font-family:Tahoma,Arial,sans-serif}
+.word.open span{visibility:visible}.word.open{background:var(--cl)}
+.player{background:var(--cl);border-radius:12px;padding:10px}
+.player audio{width:100%;display:block}
+.pmsg{color:var(--coral);font-weight:700;font-size:.9rem}
+.q{margin:12px 0}
+.q p{margin:0 0 6px;font-weight:700;font-size:1.04rem}
+.opts3{display:grid;gap:6px}
+.op{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:1rem}
+.op.ok{background:var(--green-l);border-color:var(--green);font-weight:800}
+.op.no{background:var(--coral-l);border-color:var(--coral);animation:shake .3s}
+.op.show{border-color:var(--green);border-style:dashed}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tf{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:7px 8px 7px 12px;margin-bottom:7px}
+.tf span{flex:1}.tf i{font-style:normal;font-weight:800;color:var(--c)}
+.tf button{width:44px;height:38px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--c)}
+.tf button.ok{background:var(--green);border-color:var(--green);color:#fff}.tf button.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.tf.ok{background:var(--green-l)}.tf.bad{background:#FFF6F4}
+.ord{list-style:none;padding:0;margin:0}
+.ord li{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px;margin-bottom:7px;background:#fff;touch-action:none;user-select:none}
+.ord li .grip{color:var(--muted);font-size:1.2rem;cursor:grab;padding:0 4px}
+.ord li span{flex:1}
+.ord li .mv{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:#fff}
+.ord li.ok{background:var(--green-l);border-color:var(--green)}.ord li.no{background:var(--coral-l);border-color:var(--coral)}
+.ord li.ghost{opacity:.4}.ord li.chosen{box-shadow:0 6px 18px rgba(30,42,74,.18)}
+.sp{border:1.5px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.sp p{margin:0 0 8px;font-weight:700}
+.sp.done{background:var(--green-l);border-color:#b9dcc1}
+.script{display:none;border-top:1px dashed var(--line);margin-top:10px;padding-top:4px}
+.script.open{display:block}
+.script p{margin:10px 0;font-size:1.04rem}
+.score{font-weight:800;color:var(--c)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px;z-index:6;justify-content:center}
+.bar .btn{flex:1;max-width:260px;padding:11px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:7}
+.toast.on{opacity:1}
+.note{font-size:.9rem;color:var(--muted)}
+.prog{height:8px;background:#eee8d8;border-radius:99px;overflow:hidden;margin:6px 0 0}.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+@media (max-width:560px){.lr .tx{font-size:1rem}.ic{width:36px;height:36px}.gtab{font-size:.8rem}.gtab th,.gtab td{padding:5px}.gtab th{font-size:.68rem;letter-spacing:0}.tab{min-width:74px;padding:6px 8px}}
+</style></head>
+<body>
+<div class="top">
+  <div class="k">Shimaa · Homework · 14–18 December</div>
+  <h1>Listen, repeat, laugh</h1>
+  <p>Every day: grammar listen-and-repeat, then a funny story.</p>
+  <p lang="ar">كل يوم: استمعي وكرّري جمل القواعد، ثم استمعي إلى قصة مضحكة وأجيبي عن الأسئلة.</p>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<div class="bar"><button class="btn solid" id="saveBtn">💾 Save · حفظ</button><button class="btn" id="pdfBtn">📄 PDF report · تقرير</button></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var DATA = {"lr":{"ps":["I live in Sharjah with my family.","I wake up at seven o'clock every day.","We drink tea after lunch.","My children go to school by bus.","They watch TV in the evening.","I cook Iraqi food on Fridays.","We visit my husband's family every weekend.","I like old Egyptian films.","My husband works in Dubai.","He drives to work every morning.","She speaks Arabic and English.","My sister lives in Baghdad.","She calls me every Sunday.","He watches the news at nine o'clock.","My son plays football on Saturdays.","It gets very hot in Sharjah in summer.","My daughter loves chocolate cake.","He goes to the gym three times a week.","She teaches history at a school.","The shop opens at ten o'clock.","My mother makes the best dolma.","He reads the newspaper with his coffee.","My friend has two cats.","She does the shopping on Thursday.","My brother studies at university.","I don't drink coffee at night.","We don't watch TV in the morning.","They don't live near us.","My husband doesn't like fish.","She doesn't work on Saturday.","He doesn't speak French.","My son doesn't like vegetables.","It doesn't rain much in the UAE.","I don't understand this word.","The children don't go to school on Saturday.","Do you like Turkish series?","Do you live in a house or a flat?","Does your husband cook?","Does she work in a bank?","Where do you buy your vegetables?","What time do you have dinner?","What does your son do after school?","How often do you visit your family in Iraq?","Does your sister have children?","Why do you like history?","I usually go to bed at eleven.","My husband never forgets my birthday.","She always drinks her tea with cardamom.","We sometimes eat at a restaurant on Friday night.","Every morning, my husband makes the coffee."],"pc":["I am cooking dinner right now.","My husband is watching the football match.","The children are playing in the garden.","She is talking on the phone.","We are waiting for the bus.","It is raining outside.","I am reading a book about history.","He is driving to work at the moment.","My daughter is doing her homework.","They are having lunch now.","I am listening to an English story.","My sister is visiting us this week.","He is working from home today.","We are watching a new Turkish series these days.","She is wearing a beautiful black abaya.","The baby is sleeping, so please be quiet.","My son is learning to swim this month.","I am learning English this year.","My mother is making tea in the kitchen.","They are building a new mall near my house.","My husband is washing the car.","The phone is ringing!","I am thinking about my family in Iraq.","She is looking for her keys.","We are planning a trip to Oman.","I am not working today.","He isn't listening to me.","They aren't watching TV now.","She isn't wearing her glasses.","We aren't going out tonight.","My son isn't sleeping. He's playing on his phone.","It isn't raining now.","I'm not eating sugar this month.","The children aren't doing their homework.","My husband isn't feeling well today.","What are you doing?","Are you listening to me?","Is your husband working today?","Where are you going?","Why are you laughing?","What is she cooking?","Are the children sleeping?","Who are you talking to?","What are you watching these days?","Is your sister staying with you this week?","Look! The cat is sitting on my chair.","Listen! Someone is knocking on the door.","Right now, I am drinking a cup of tea.","These days, my husband is coming home late.","At the moment, my brother is staying with us."],"past":["I cooked dolma last Friday.","We visited my sister yesterday.","My husband watched the match last night.","She called me two hours ago.","They played football in the park.","I cleaned the whole house on Saturday.","He worked late yesterday.","We walked on the beach last weekend.","My son finished his homework early.","I listened to the story three times.","I went to the mall yesterday.","My husband bought a new car last month.","We ate fish for lunch.","She saw a good film on Friday.","I had a headache this morning.","He came home at ten o'clock.","They took a taxi to the airport.","I made a big cake for my daughter.","We drank tea with my neighbour.","She wrote a message to her mother.","My brother flew to Baghdad last week.","I got up late this morning.","He gave me flowers on my birthday.","We met our friends at a restaurant.","I forgot my phone at home.","She found her keys in the car.","My husband left the house early.","I slept for ten hours last night.","They spent the weekend in Ras Al Khaimah.","We had a lovely dinner last night.","I was tired yesterday.","The film was very funny.","We were at home last night.","My parents were in Iraq last month.","The shops were very busy on Friday.","I didn't go to work yesterday.","She didn't like the food.","We didn't watch TV last night.","He didn't call me back.","The children weren't at school yesterday.","I wasn't hungry this morning.","Did you see the news yesterday?","Did your husband cook dinner?","Where did you go last weekend?","What did you eat for breakfast?","When did you come to the UAE?","Was the film good?","Were you at home on Sunday?","Who did you meet at the mall?","What did you do last night?"]},"times":{"ps":{"intro":[0.4,48.89],"s":[[51.4,53.52],[58.12,60.63],[65.73,67.52],[71.62,73.72],[78.22,80.2],[84.6,86.91],[91.71,94.54],[100.04,102.13],[106.63,108.52],[112.82,114.81],[119.21,121.41],[126.11,127.91],[132.01,133.93],[138.23,140.38],[144.98,147.47],[152.47,155.31],[160.81,163.2],[168.1,170.45],[175.35,177.34],[181.74,183.82],[188.32,190.78],[195.78,198.0],[202.7,204.52],[208.72,210.63],[214.93,217.05],[221.65,223.36],[227.36,229.46],[233.96,235.31],[238.91,240.81],[245.11,246.87],[250.97,252.43],[256.13,258.22],[262.72,264.94],[269.64,271.39],[275.49,278.07],[283.27,285.03],[289.13,291.25],[295.85,297.15],[300.65,302.04],[305.64,307.45],[311.65,313.11],[316.81,318.86],[323.36,326.01],[331.21,332.88],[336.88,338.38],[342.18,344.25],[348.75,351.33],[356.53,359.08],[364.18,366.91],[372.21,375.07]],"dur":381.6},"pc":{"intro":[0.4,46.36],"s":[[48.87,50.64],[54.74,56.99],[61.69,63.7],[68.1,69.74],[73.64,75.21],[79.01,80.47],[84.17,86.16],[90.56,92.47],[96.77,98.81],[103.31,104.77],[108.47,110.62],[115.22,117.4],[122.0,123.74],[127.84,130.73],[136.33,139.22],[144.82,147.75],[153.35,155.8],[160.8,162.68],[166.88,169.21],[174.01,176.56],[181.66,183.67],[188.07,189.49],[193.09,195.53],[200.53,202.26],[206.26,208.26],[212.66,214.22],[218.02,219.53],[223.33,225.24],[229.54,231.35],[235.55,237.15],[241.05,244.52],[250.82,252.19],[255.79,257.62],[261.82,263.96],[268.56,270.79],[275.49,276.55],[279.75,281.04],[284.54,286.17],[290.07,291.22],[294.52,295.86],[299.36,300.52],[303.82,305.32],[309.12,310.47],[314.07,315.76],[319.76,321.9],[326.5,329.19],[334.49,337.2],[342.5,344.9],[349.8,352.39],[357.59,360.18]],"dur":366.5},"past":{"intro":[0.4,47.41],"s":[[49.92,51.87],[56.17,58.15],[62.55,64.8],[69.5,71.46],[75.76,77.5],[81.6,84.08],[89.08,90.61],[94.41,96.45],[100.95,103.15],[107.85,110.19],[114.99,116.59],[120.49,122.82],[127.62,129.17],[132.97,134.97],[139.37,141.0],[144.9,146.54],[150.44,152.35],[156.65,158.73],[163.23,164.93],[168.93,170.8],[175.0,177.33],[182.13,183.7],[187.5,189.59],[194.09,195.92],[200.12,201.88],[205.98,207.8],[212.0,213.99],[218.39,220.79],[225.69,228.17],[233.17,235.29],[239.89,241.6],[245.6,247.4],[251.5,253.01],[256.81,259.03],[263.73,266.16],[271.16,272.81],[276.71,278.15],[281.85,283.84],[288.24,289.56],[293.06,295.24],[299.84,301.5],[305.5,307.15],[311.05,312.63],[316.53,318.23],[322.23,323.88],[327.78,329.69],[333.99,335.12],[338.42,339.96],[343.76,345.23],[348.93,350.46]],"dur":355.3},"s1":{"dur":168.8},"s2":{"dur":146.7},"s3":{"dur":167.7},"s4":{"dur":173.9},"s5":{"dur":158.2}},"urls":{"ps":"wuTmfJb0Om8ybSOGG1Oe/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=HaQcOcY5sO2BEqblhz-l3iRlbhY=","pc":"aKVKOpXY9ipU4tUcd16k/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=RUzDh1ViGtvdqFZIxUosu0f8kmg=","past":"shwvjXbgvBBui1TT0Imx/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=_Mx8utACf6zka4B0qCigifKNmzY=","s1":"Zxbe4PtWFM7rT8nusifk/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=3Fd_kFMq7tiC5HVtxb-DGE8BafA=","s2":"s2x2wOh0sAqyVEGrjAzk/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=KS5_hsdQ6Ykgee6LvviaX2CDK8I=","s3":"KI8BzUoiXEjN9eRPZ1Cr/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=P2sWfrjRxoF99OpZHj0_w7UX7KE=","s4":"gwl0WUfNAAfU6Qg1uSsX/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=8O0FVNNL2NoOPUPDSjki-Wn8Dm8=","s5":"fC9u7DznNy7XYV4CkozP/asset_preview.mp3?Expires=1797195600&KeyName=assets-cdn-key-1&Signature=SBU4mTreBpV4CFbwW_cMi4hHeGI="},"stories":[{"key":"s1","title":"The Wrong Wedding","who":"Mona","voice":"Sia","words":[["hairdresser","مصفّف الشعر"],["earrings","أقراط"],["hall","قاعة"],["congratulate","يهنّئ"],["politely","بأدب"],["corridor","ممر"],["invitation","دعوة"],["full","شبعان"]],"gist":["What is the story about?",["A woman who goes into the wrong wedding","A woman who forgets her cousin's wedding","A bride who loses her dress"],0],"mcq":[["Why didn't Mona's husband go to the wedding?",["He was ill.","He had a business trip.","He doesn't like weddings."],1],["How late was Mona?",["ten minutes","forty minutes","two hours"],1],["What was the name of the bride in the first hall?",["Rana","Lubna","Mona"],1],["Where was her cousin's wedding?",["Hall A, on the ground floor","Hall C, on the second floor","Hall C, on the first floor"],1],["Why couldn't Mona eat at the second wedding?",["The food was finished.","She was still full.","She didn't like the food."],1]],"tf":[["Mona wore her mother's gold earrings.",1],["She drove to the wedding with her husband.",0],["There were two weddings in the hotel that night.",0],["Mona filled her plate twice.",1],["An old lady asked about Mona's family.",1],["The bride was angry with Mona.",0],["Mona's aunt called her.",1],["Her husband didn't laugh at the story.",0]],"order":["She went to the hairdresser.","She arrived forty minutes late.","She walked into the first hall.","She danced with a group of ladies.","She kissed the bride and called her Rana.","Her aunt called her.","She took photos with her cousin."],"speak":["Tell the story in six sentences. Use: first, then, after that, in the end.","Did you ever go to the wrong place or talk to the wrong person? What happened?","Tell me about a wedding you went to. Where was it? What did you eat?","Iraqi weddings and Emirati weddings: what is the same? What is different?"]},{"key":"s2","title":"The GPS and the Camel","who":"Tariq","voice":"Kevin","words":[["shortcut","طريق مختصر"],["flask","ترمس"],["sand dunes","كثبان رملية"],["wheels","عجلات"],["rope","حبل"],["pull","يسحب"],["goats","ماعز"],["passenger","راكب"]],"gist":["What is the main problem in the story?",["The car broke down on the motorway.","The GPS took the family into the desert.","The children got lost at the dam."],1],"mcq":[["What time did they leave Sharjah?",["at seven","at eight","at nine"],1],["How much time did the 'shortcut' save, Tariq said?",["ten minutes","twenty minutes","one hour"],1],["What did Salma do when the car stopped?",["She called the police.","She poured a cup of tea for herself.","She started to cry."],1],["How did the old man help them?",["He pulled the car out with a rope.","He pushed the car.","He called a tow truck."],0],["What did the teacher write?",["\"Please buy a new map.\"","\"Please drive carefully.\"","\"Please come to the school.\""],0]],"tf":[["The family wanted to visit Hatta.",1],["Salma agreed with the GPS.",0],["The son said the camel was laughing.",1],["The daughter took videos.",0],["The old man was very surprised.",0],["They had coffee and dates at the farm.",1],["They saw the dam and the lake.",0],["Now Salma drives when they travel.",1]],"order":["They left Sharjah with sandwiches and tea.","Salma said the GPS was wrong.","The road became sand.","The car stopped in the sand.","An old man came in a pickup truck.","They had coffee and dates at the farm.","The son showed his video to the class."],"speak":["Tell the story as Salma. Start: \"My husband never listens...\"","Do you use GPS? Did it ever take you to a strange place?","Tell me about your best family trip in the UAE.","Who drives in your family? Who is the better driver?"]},{"key":"s3","title":"The Parrot Who Knew Everything","who":"Laila","voice":"Chloe","words":[["parrot","ببغاء"],["cage","قفص"],["look after","يعتني بـ"],["whistle","يصفّر"],["silent","صامت"],["honest","صادق"],["secret","سرّ"],["medicine","دواء"]],"gist":["Why was the dinner embarrassing for Laila?",["The food was bad.","The parrot repeated her words about the uncle.","The parrot flew out of the window."],1],"mcq":[["Where did Mrs Huda go?",["Jordan","Egypt","Iraq"],0],["How long was she away?",["one week","two weeks","one month"],1],["How many people came to dinner?",["eight","ten","twelve"],2],["What does Abu Faisal love?",["tea","kunafa","dates"],1],["What did Captain tell Mrs Huda's doctor?",["that she doesn't take her medicine","that she eats too much sugar","that she goes to bed late"],0]],"tf":[["Captain was a present from Mrs Huda's son.",1],["Captain said \"Good morning\" only in the morning.",0],["Laila brought the parrot into her living room.",1],["The children were afraid of Captain.",0],["Abu Faisal was very angry.",0],["Abu Faisal gave Captain a piece of apple.",1],["After that evening, Laila only talked about the weather and the news near Captain.",1],["Mrs Huda was very surprised by the story.",0]],"order":["Mrs Huda's son gave her a parrot.","Mrs Huda went to visit her daughter.","Laila's husband's family came for dinner.","Captain said, \"Huda! The tea is ready!\"","Captain copied Laila's voice.","Abu Faisal laughed and took the biggest piece of kunafa.","Laila told Mrs Huda the whole story."],"speak":["What did Captain say at dinner? How did Laila feel?","Do you like pets? Did you have a pet when you were a child?","Did someone ever hear something you said about them? What happened?","What is your favourite dessert? Who makes the best one in your family?"]},{"key":"s4","title":"The Museum Mistake","who":"Nadia","voice":"Bella","words":[["exhibition","معرض"],["clay tablet","لوح طيني"],["jewellery","مجوهرات"],["statue","تمثال"],["bucket","دلو"],["mop","ممسحة"],["cleaner","عامل/ة نظافة"],["impressed","معجب / منبهر"]],"gist":["What did Nadia think the bucket was?",["rubbish","a piece of modern art","an ancient pot from Ur"],1],"mcq":[["What was the exhibition about?",["Ancient Egypt","Mesopotamia","Islamic art"],1],["Why did Reem go to the museum?",["She loves history.","She likes the café.","Her teacher asked her."],1],["How many people stood around the bucket?",["three","five","seven"],2],["What did the cleaner wear?",["a blue uniform","a yellow uniform","a black abaya"],0],["How many likes did the photo get?",["thirty","three hundred","three thousand"],1]],"tf":[["Nadia studied ancient civilisations at university.",1],["The gold jewellery came from the royal tombs of Ur.",1],["The bucket was behind glass.",0],["A teenager asked about the artist.",1],["Nadia knew the name of the artist.",0],["The cleaner was angry.",0],["Reem enjoyed a museum for the first time.",1],["Now Nadia doesn't read the signs in museums.",0]],"order":["Nadia bought tickets on the first day.","They looked at clay tablets and gold jewellery.","Nadia saw a bucket and a mop in the corner.","Seven people came to look at the bucket.","A cleaner picked up the bucket and the mop.","Reem said, \"Now the art is walking!\"","Reem posted the photo on Instagram."],"speak":["Explain Nadia's mistake in your own words.","Do you like museums? What was the last museum you visited?","You studied history. Tell me about one ancient object you love.","Do you like modern art? Tell me about a strange piece of art you saw."]},{"key":"s5","title":"The Cat on the Video Call","who":"Omar","voice":"Craig","words":[["in charge of","مسؤول عن"],["presentation","عرض تقديمي"],["ironed","كوى (الملابس)"],["filter","فلتر / مؤثر"],["covered","غطّى"],["memorable","لا يُنسى"],["contract","عقد"],["clapped","صفّق"]],"gist":["What was the problem in the meeting?",["The internet stopped.","Omar looked like a cat on the screen.","Omar was late."],1],"mcq":[["Where was the hotel's team?",["in Dubai","in London","in Paris"],1],["What time was the meeting?",["at nine","at ten","at eleven"],1],["How old is Maryam?",["six","eight","ten"],1],["How long did Omar talk before Mrs Clark stopped him?",["two minutes","five minutes","ten minutes"],2],["When did the hotel sign the contract?",["the same day","one week later","two weeks later"],2]],"tf":[["Omar prepared for two weeks.",1],["He joined the call five minutes late.",0],["Maryam used the laptop to call her grandmother.",1],["At first, the people in London laughed loudly.",0],["The cat on the screen was black.",0],["Omar found the right button quickly.",0],["The whole team clapped at the end.",1],["Omar's manager sent a picture of a cat.",1]],"order":["Omar ironed his best white shirt.","He joined the call five minutes early.","He talked for ten minutes.","Mrs Clark asked, \"Did you know that you are a cat?\"","After two minutes, the filter disappeared.","The whole team clapped.","Maryam asked, \"Did you like the filter?\""],"speak":["Tell the story as Maryam. Start: \"I love my father's laptop...\"","Do you use video calls? Who do you call, and what do you talk about?","Tell me about something embarrassing that happened to you at work or at school.","What do the children in your family do with phones and laptops?"]}],"grammar":{"ps":{"title":"Present simple","ar":"المضارع البسيط: للعادات والروتين والحقائق","use":"Habits, routines and facts: every day, usually, always, never.","rows":[["I / you / we / they","I live in Sharjah.","I don't drink coffee.","Do you like tea?"],["he / she / it","He drives to work.","She doesn't like fish.","Does he cook?"]],"tip":"With he / she / it, add -s: he works, she goes, it opens.","tip_ar":"مع he / she / it نضيف s للفعل.","wrong":[["I am go to work.","I go to work."],["She work in a bank.","She works in a bank."],["He don't like coffee.","He doesn't like coffee."]],"warn_ar":"لا نضع am / is / are قبل فعل الحركة."},"pc":{"title":"Present continuous","ar":"المضارع المستمر: لما يحدث الآن","use":"Actions happening now or these days: now, right now, at the moment, these days, Look! Listen!","rows":[["I","I am cooking.","I'm not working.","Am I late?"],["he / she / it","She is watching TV.","He isn't sleeping.","Is she cooking?"],["you / we / they","They are playing.","We aren't going out.","Are you listening?"]],"tip":"Two parts, always: am / is / are + verb-ing.","tip_ar":"نحتاج دائمًا جزأين: am / is / are + الفعل مع ing.","wrong":[["She cooking now.","She is cooking now."],["I am cook now.","I am cooking now."],["What you are doing?","What are you doing?"]],"warn_ar":"لا تنسي am / is / are، ولا تنسي ing."},"past":{"title":"Past simple","ar":"الماضي البسيط: لأحداث انتهت في الماضي","use":"Finished actions: yesterday, last week, last night, two years ago, in 2010.","rows":[["regular verbs","I cooked dolma.","I didn't cook.","Did you cook?"],["irregular verbs","We went to the mall.","We didn't go.","Where did you go?"],["was / were","I was tired. They were at home.","I wasn't hungry.","Were you at home?"]],"tip":"After didn't and did, use the base verb: didn't go, did you see.","tip_ar":"بعد didn't و did نستخدم الفعل الأساسي بدون ed.","wrong":[["I didn't went.","I didn't go."],["Did you saw the film?","Did you see the film?"],["We was at home.","We were at home."]],"warn_ar":"انتبهي: I / he / she was — you / we / they were."}},"scripts":{"s1":["Hello, I'm Mona. Last spring, my cousin Rana got married, and the wedding party was in a big hotel in Dubai. I love weddings, so I bought a new green dress, I went to the hairdresser, and I wore my mother's gold earrings. I felt like a film star.","My husband couldn't come because he had a business trip, so I drove alone. The traffic on Sheikh Zayed Road was terrible, and I arrived forty minutes late. The hotel was enormous. There were three wedding parties that night, in three different halls, but I didn't know that. I saw music, lights and a lot of women in beautiful dresses, so I walked straight into the first hall.","Nobody looked at me. Everyone was busy. The music was loud, and the food was amazing: lamb with rice, stuffed vine leaves, and at least ten kinds of dessert. I was hungry after the long drive, so I filled my plate twice. Then I danced with a group of ladies near the stage. One old lady held my hand and said, \"You dance beautifully, my dear. Are you from the bride's family or the groom's family?\" I smiled and said, \"The bride's family, of course!\"","After an hour, I went up to the stage to congratulate my cousin. I kissed the bride on both cheeks and said, \"Rana, habibti, you look wonderful!\" The bride looked at me with big, surprised eyes. Then she said, very politely, \"Thank you... but my name is Lubna.\"","I looked at her face again. She was beautiful, but she wasn't Rana. She wasn't my cousin. I didn't know her at all! My face turned red. I said, \"Oh! Congratulations, Lubna! I wish you a very happy life!\" and I almost ran out of the hall.","In the corridor, my phone rang. It was my aunt. \"Mona, where are you? Everybody is asking about you. The bride wants a photo with you!\" I asked, \"Which hall are you in?\" She said, \"Hall C, of course. On the second floor.\"","So I went upstairs to the right wedding. Rana was very happy to see me, and we took a lot of photos together. But there was one small problem. I couldn't eat anything. I was still full from the other wedding!","The next morning, I told the whole story to my husband on the phone. He laughed so much that he couldn't speak. Now, every time we receive a wedding invitation, he asks me, \"Are you sure you know the bride?\""],"s2":["My name is Tariq, and I want to tell you about our family trip to Hatta last winter. My wife, Salma, always says, \"Tariq, you never listen.\" She is right, but please don't tell her I said that.","We planned a perfect day: a drive to Hatta, a picnic near the dam, and a short boat ride on the lake. We left Sharjah at eight in the morning with our two children, a big bag of sandwiches, and a flask of hot tea.","After an hour, my wife looked at the map on her phone and said, \"Tariq, I think the GPS is wrong. This isn't the main road.\" I said, \"Don't worry. The GPS knows a shortcut. It saves twenty minutes.\" She said nothing, but she gave me that look. You know the look.","The road became smaller and smaller. Then the asphalt finished, and there was only sand. The GPS said, \"In two hundred metres, turn right.\" But there was no road on the right. There were only sand dunes and one very surprised camel. My son shouted, \"Baba, the camel is laughing at us!\"","I drove forward slowly, and then the car stopped. The back wheels were deep in the sand. I tried again and again, but the wheels only threw more sand into the air. My daughter started to cry, my son started to take videos, and my wife opened the flask and poured a cup of tea for herself. Only for herself.","Twenty minutes later, an old man in a white pickup truck appeared on top of a dune. He looked at our car, then he looked at me, and he smiled. \"The GPS?\" he asked. I nodded. \"Every week,\" he said. \"Every week someone comes here with the GPS.\"","He tied a rope to our car and pulled us out in two minutes. Then he invited us to his farm for coffee and dates. We sat under a palm tree, the children fed his goats, and he told us stories about the area forty years ago, before the new roads. To be honest, it was the best part of the day.","We never saw the dam or the lake. We arrived home at nine in the evening, tired, sandy and very happy. The next week, my son showed his video to the whole class, and his teacher sent me a message: \"Mr Tariq, please buy a new map.\"","Now, when we travel, my wife is the driver and I am the passenger. And the GPS? I still use it. But first, I listen to my wife."],"s3":["My neighbour, Mrs Huda, is a lovely woman in her seventies. Last year, her son gave her a present: a big grey parrot from Africa. She called him Captain. Captain was very clever. In one month, he learned to say \"Good morning,\" \"Where are my glasses?\" and \"Huda, the tea is ready!\" He even learned the sound of her phone.","In the summer, Mrs Huda went to Jordan for two weeks to visit her daughter, and she asked me to look after Captain. \"It's easy,\" she said. \"Give him fruit in the morning, clean his cage every two days, and talk to him a little. He loves conversation.\"","The first three days were fine. Captain ate his fruit, he whistled, and he said \"Good morning\" to me every day, even at night. Then, on the fourth day, my husband's family came to our flat for dinner. Twelve people! I thought the children could play with the parrot, so I brought Captain into our living room.","The children loved him. The adults loved him too, at first. Then my husband's uncle, Abu Faisal, sat down next to the cage. Captain looked at him, put his head on one side, and said in a loud, clear voice, \"Huda! The tea is ready!\" Everybody laughed. Then he said, \"Where are my glasses?\" More laughter.","And then, in a perfect copy of my voice, he said, \"Oh no, his uncle is coming again! He always eats all the kunafa!\"","The room went completely silent. I wanted to disappear. I remembered that I said those words on the phone to my sister two days before, right next to the cage. Abu Faisal looked at the parrot, and then he looked at me. I opened my mouth, but no words came out.","Then Abu Faisal started to laugh. He laughed so much that he had tears in his eyes. \"It's true!\" he said. \"I love kunafa, and I always eat it all! This bird is very honest.\" He took the biggest piece of kunafa from the table, and he gave a small piece of apple to Captain. \"For the truth,\" he said.","After that evening, I was very careful about what I said in front of Captain. I only talked about the weather and the news.","When Mrs Huda came back, I told her the whole story. She wasn't surprised at all. She said, \"Oh, my dear. Last year, he told my doctor that I don't take my medicine.\"","So here is my advice. If your neighbour has a parrot, be careful what you say. Parrots have very good ears, and they never keep a secret."],"s4":["I love history. When I was at university, I studied ancient civilisations, and I still read about them every week. So when a new exhibition about Mesopotamia opened at a museum in Abu Dhabi, I bought tickets on the first day. I took my best friend, Reem. Reem doesn't like history at all, but she likes coffee, and the museum has a very nice café.","The exhibition was wonderful. There were clay tablets with cuneiform writing, gold jewellery from the royal tombs of Ur, and a small stone statue of a man with big eyes and his hands together. I stood in front of every object, and I read every sign. Reem followed me and looked at her phone.","In the third room, I saw something strange in the corner. It was a simple bucket, a mop and a yellow sign. There was no glass around it and no information next to it. I thought, \"This is modern art. The artist wants to show the work of ordinary people, from ancient Sumer to today.\" I was very impressed. I walked around it slowly, and I took photos from every side. I explained my theory to Reem. \"Look at the colours. The yellow is like the sun over the desert, and the bucket is like an ancient pot.\" Reem said, \"Mmm,\" and looked at her phone.","Two other visitors heard me and came to look. Then three more. Soon there were seven people around the bucket. A man with a big camera took photos. A teenager asked me, \"Excuse me, who is the artist?\" I said, \"I'm not sure, but I think it's a very important work.\"","Then a cleaner in a blue uniform came into the room. She walked through the crowd, said \"Excuse me\" very politely, picked up the bucket and the mop, and went to clean the floor near the door.","Nobody said anything. The man with the camera looked at me. The teenager looked at me. I looked at the ceiling. Then Reem put her phone in her bag and said, very loudly, \"Wonderful! Now the art is walking!\"","Everyone laughed, even the cleaner. I laughed too, but my face was red for the rest of the visit.","Later, in the café, Reem said, \"You know, this is the first time I enjoyed a museum.\" She also posted my photo of the bucket on Instagram with the title \"Ancient Mesopotamian art\". It got three hundred likes, more than all her other photos.","I still love history, and I still read every sign in a museum. But now, when I see a bucket, I look for a cleaner first."],"s5":["Last month, I had a very important online meeting. My company wanted to sell our products to a big hotel group, and I was in charge of the presentation. The meeting was at ten in the morning, on a video call, with the hotel's director and her team in London.","I prepared for two weeks. I wrote the presentation, I practised it every evening, and I ironed my best white shirt. On the morning of the meeting, I sat at the desk in my small home office, checked my internet, and joined the call five minutes early. Everything was perfect.","There was only one problem: my daughter, Maryam. She is eight years old, and the night before, she used my laptop to call her grandmother. And she played with the video filters.","The meeting started. The director, Mrs Clark, said, \"Good morning, everyone.\" I said, \"Good morning! Thank you for your time.\" I couldn't see my own picture, because the presentation was on the screen. I started to talk about our products. I talked for ten minutes, and I used all my best sentences. But the people in London were very quiet. One young man covered his mouth with his hand. A woman looked down at her desk, and her shoulders moved up and down.","Then Mrs Clark said, very calmly, \"Excuse me, Mr Omar. I'm very sorry, but... did you know that you are a cat?\"","I stopped the presentation and looked at my picture. On the screen, there was a small, fluffy white cat with big blue eyes. It wore my white shirt. When I opened my mouth, the cat opened its mouth. When I moved my head, the cat moved its ears.","I wanted the floor to open. I clicked everywhere, but I couldn't find the right button. I said, \"I'm so sorry, one moment, please,\" and of course, the cat said it too. Finally, after two very long minutes, the filter disappeared, and I was a man again.","I was sure we lost the contract. But Mrs Clark smiled and said, \"Mr Omar, that was the most memorable presentation of the year. Please continue.\" When I finished, the whole team clapped. Two weeks later, they signed the contract.","My manager was very happy. He sent a message to the whole office: \"Congratulations to Omar on the new contract.\" And under the message, he added a picture of a white cat.","At home, Maryam asked me, \"Baba, did you like the filter? I chose it for you.\" I said, \"Yes, habibti, I loved it. But next time, please ask me first.\""]}};
+var DIR = 'shimaa-dec14-audio/';
+var LOCAL = false; /* true once the eight MP3 files are in shimaa-dec14-audio/ */
+var EL = 'https://elevenlabsusercontent.com/database/workspace/e044b8aafd2a4ea29ac87bc6ecb72ac6/content_generation/content_asset/';
+function src(k){return LOCAL ? DIR + k + '.mp3' : EL + DATA.urls[k]}
+
+var TENSE = {ps:'Present simple', pc:'Present continuous', past:'Past simple'};
+var COLS = {ps:['#294F8B','#EFF3FB'], pc:['#6B3A8B','#F0E3F5'], past:['#3F8F52','#E6F4E9'], mix:['#C98A1F','#FBF0D9'], story:['#D8482F','#FBE1DE']};
+var DAYS = [
+  {id:'mon', name:'Monday', ar:'الاثنين', date:'14 December', lr:'ps', story:0},
+  {id:'tue', name:'Tuesday', ar:'الثلاثاء', date:'15 December', lr:'pc', story:1},
+  {id:'wed', name:'Wednesday', ar:'الأربعاء', date:'16 December', lr:'past', story:2},
+  {id:'thu', name:'Thursday', ar:'الخميس', date:'17 December', mix:0, story:3},
+  {id:'fri', name:'Friday', ar:'الجمعة', date:'18 December', mix:1, story:4}
+];
+/* mixed days reuse the recorded sentences */
+function pick(rem, n){var out=[]; ['ps','pc','past'].forEach(function(t){var c=0; for(var i=0;i<50&&c<n;i++) if(i%5===rem){out.push([t,i]); c++}}); return out}
+function shuffle(a, seed){a=a.slice(); var s=seed; for(var i=a.length-1;i>0;i--){s=(s*9301+49297)%233280; var j=Math.floor(s/233280*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t} return a}
+var MIX = [
+  {lr: shuffle(pick(0,10), 11), wt: shuffle(pick(1,7), 23)},
+  {lr: shuffle(pick(2,10), 37), wt: shuffle(pick(3,7), 41)}
+];
+
+/* ---------- saved progress ---------- */
+var KEY = 'shimaa-homework-dec14-v1', ST = {};
+try { ST = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch(e) { ST = {} }
+function S(path){var o=ST; path.split('.').forEach(function(p){ if(!o[p]) o[p]={}; o=o[p] }); return o}
+function save(quiet){ ST.saved = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(ST)) } catch(e) {} if(!quiet) toast('Saved ✓ · تم الحفظ'); refreshTabs() }
+var saveT; function autosave(){ clearTimeout(saveT); saveT = setTimeout(function(){ save(true) }, 600) }
+function toast(t){var el=document.getElementById('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('on')},1800)}
+function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+/* ---------- audio ---------- */
+var AUD = {}, playing = null;
+function aud(k){ if(!AUD[k]){ var a = new Audio(); a.preload='none'; a.src = src(k);
+  a.addEventListener('error', function(){ toast('The audio did not load. Check the internet and try again.') }); AUD[k]=a } return AUD[k] }
+function stopAll(){ for(var k in AUD){ AUD[k].pause(); if(AUD[k]._tick){AUD[k].removeEventListener('timeupdate',AUD[k]._tick); AUD[k]._tick=null} }
+  [].forEach.call(document.querySelectorAll('audio'),function(x){x.pause()}); if(playing&&playing.onStop) playing.onStop(); playing=null;
+  [].forEach.call(document.querySelectorAll('.lr li.cur'),function(x){x.classList.remove('cur')}) }
+function seg(k, s, e, onTick, onEnd, onStop){
+  stopAll(); var a = aud(k); playing = {onStop:onStop};
+  a._tick = function(){ if(onTick) onTick(a.currentTime); if(a.currentTime >= e){ a.pause(); a.removeEventListener('timeupdate', a._tick); a._tick=null; var p=playing; playing=null; if(onEnd) onEnd() } };
+  a.addEventListener('timeupdate', a._tick);
+  var go = function(){ try{ a.currentTime = s }catch(x){} var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){}) };
+  if(a.readyState >= 1) go(); else { a.preload='auto'; a.addEventListener('loadedmetadata', go, {once:true}); a.load() }
+}
+
+/* ---------- voice check ---------- */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var NUM = {'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty','30':'thirty','40':'forty'};
+var CON = {"don't":"do not","doesn't":"does not","didn't":"did not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","i'm":"i am","he's":"he is","she's":"she is","it's":"it is","what's":"what is","we're":"we are","they're":"they are","you're":"you are"};
+function words(t){ return t.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean)
+  .map(function(w){ return CON[w] || NUM[w] || w }).join(' ').split(' ').map(function(w){return w.replace(/'s$/,'').replace(/'/g,'')}) }
+function match(target, heard){
+  var a = words(target), b = words(heard), n=a.length, m=b.length, L=[];
+  for(var i=0;i<=n;i++){ L.push(new Array(m+1).fill(0)) }
+  for(i=n-1;i>=0;i--) for(var j=m-1;j>=0;j--) L[i][j] = a[i]===b[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
+  var hit = new Array(n).fill(false); i=0; j=0;
+  while(i<n && j<m){ if(a[i]===b[j]){ hit[i]=true; i++; j++ } else if(L[i+1][j] >= L[i][j+1]) i++; else j++ }
+  var extra = Math.max(0, m - L[0][0]);
+  return {score: Math.max(0, Math.round(100 * (L[0][0] - extra*0.5) / n)), hit: hit, a: a};
+}
+function listen(text, btn, done){
+  if(!SR){ toast('Voice check works in Chrome.'); return }
+  stopAll(); var r = new SR(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3;
+  btn.classList.add('rec'); var got = false;
+  r.onresult = function(ev){ got = true; var best = null;
+    for(var k=0;k<ev.results[0].length;k++){ var m = match(text, ev.results[0][k].transcript); if(!best || m.score > best.score){ best = m; best.heard = ev.results[0][k].transcript } }
+    done(best) };
+  r.onerror = function(e){ btn.classList.remove('rec'); if(e.error==='not-allowed') toast('Please allow the microphone.'); else if(e.error==='no-speech') toast('I did not hear you. Try again.') };
+  r.onend = function(){ btn.classList.remove('rec'); if(!got) {} };
+  try { r.start() } catch(e) { btn.classList.remove('rec') }
+}
+function heardHtml(m){ return m.a.map(function(w,i){ return '<span class="'+(m.hit[i]?'ok':'miss')+'">'+h(w)+'</span>' }).join(' ') + ' · <b>' + m.score + '%</b>' }
+
+/* ---------- building blocks ---------- */
+function card(n, title, tag, col, body, id){ return '<section class="card" '+(id?'id="'+id+'" ':'')+'style="--c:'+col[0]+';--cl:'+col[1]+'"><div class="h"><span class="n">'+n+'</span><h3>'+title+'</h3><span class="tag">'+(tag||'')+'</span></div><div class="b">'+body+'</div></section>' }
+function ins(ar){ return '<p class="ins" lang="ar">'+ar+'</p>' }
+
+function grammarCard(t){
+  var G = DATA.grammar[t];
+  var tb = '<table class="gtab"><tr><th></th><th>✓ Positive</th><th>✗ Negative</th><th>? Question</th></tr>' + G.rows.map(function(r){ return '<tr><td>'+h(r[0])+'</td><td>'+h(r[1])+'</td><td>'+h(r[2])+'</td><td>'+h(r[3])+'</td></tr>' }).join('') + '</table>';
+  var fx = '<div class="fix">' + G.wrong.map(function(w){ return '<div><s>✗ '+h(w[0])+'</s> → <b>✓ '+h(w[1])+'</b></div>' }).join('') + '</div>';
+  return '<div class="gram"><p lang="ar" style="margin:0;font-weight:700">'+G.ar+'</p><div class="use"><b>When?</b> '+h(G.use)+'</div>'+tb+'<div class="tip">'+h(G.tip)+'<div lang="ar" style="font-weight:400">'+G.tip_ar+'</div></div>'+fx+'<p lang="ar" style="margin:0;color:#a3432f;font-weight:700">⚠ '+G.warn_ar+'</p>'+
+    '<div class="row"><button class="btn solid" data-intro="'+t+'">▶ Listen to the explanation</button><span class="note">about 45 seconds</span></div></div>';
+}
+function lrList(id, items){
+  /* items: [tense, index] */
+  return '<div class="lrbox" data-lr="'+id+'"><div class="row"><button class="btn solid" data-all>▶ Play all with pauses</button><button class="btn" data-stop>■ Stop</button><label class="note"><input type="checkbox" data-hide> Hide the sentences</label><span class="count"></span></div><div class="prog"><i></i></div>'+
+    (SR ? '' : '<p class="note">🎤 Voice check works in Google Chrome. In other browsers, just repeat and tick ✓.</p>') +
+    '<ol class="lr">' + items.map(function(it, n){ var tx = DATA.lr[it[0]][it[1]];
+      return '<li data-t="'+it[0]+'" data-i="'+it[1]+'" data-n="'+n+'"><span class="no">'+(n+1)+'</span><span class="tx"><span class="s">'+h(tx)+'</span><small></small></span><button class="ic play" data-p title="Listen">▶</button>'+(SR?'<button class="ic mic" data-m title="Say it">🎤</button>':'')+'<button class="ic chk" data-c title="I repeated it">✓</button></li>' }).join('') + '</ol></div>';
+}
+function wtList(id, items){
+  return '<div class="wtbox" data-wt="'+id+'"><ol class="lr wt">' + items.map(function(it, n){ var tx = DATA.lr[it[0]][it[1]];
+    return '<li data-t="'+it[0]+'" data-i="'+it[1]+'" data-n="'+n+'"><span class="no">'+(n+1)+'</span><span class="tx"><span class="s">'+h(tx)+'</span><span class="opts">'+
+      ['ps','pc','past'].map(function(o){ return '<button class="o" data-o="'+o+'">'+TENSE[o]+'</button>' }).join('') + '</span></span><button class="ic play" data-p title="Listen">▶</button></li>' }).join('') + '</ol><p class="score"></p></div>';
+}
+function storyBlock(si){
+  var S0 = DATA.stories[si], k = S0.key, col = COLS.story, out = '';
+  var shuffled = shuffle(S0.order.map(function(t,i){return i}), 7 + si*13);
+  out += card('5', 'Story '+(si+1)+' · '+h(S0.title), 'Listening', col,
+    ins('قصة مضحكة جديدة، أصعب قليلًا من قصص الصف. اقرئي الكلمات أولًا، ثم استمعي.') +
+    '<p style="margin:0 0 8px"><b>Before you listen:</b> tap a word to see the meaning.</p><div class="words">' + S0.words.map(function(w){ return '<button class="word"><b>'+h(w[0])+'</b><span lang="ar">'+w[1]+'</span></button>' }).join('') + '</div>' +
+    '<div class="player" style="margin-top:12px" data-story="'+k+'"><audio controls preload="none"></audio><div class="row"><button class="btn" data-back>⟲ 5 seconds</button><button class="btn" data-slow>Slower</button><span class="pmsg"></span></div></div>' +
+    '<div class="q story-q" data-s="'+k+'" data-q="gist"><p>Task 1 · Listen once. '+h(S0.gist[0])+'</p>'+ins('استمعي مرة واحدة واختاري الإجابة الصحيحة.')+'<div class="opts3">' + S0.gist[1].map(function(o,j){ return '<button class="op" data-j="'+j+'">'+h(o)+'</button>' }).join('') + '</div></div>' +
+    '<h4 style="margin:18px 0 4px">Task 2 · Listen again and choose</h4>'+ins('استمعي مرة ثانية واختاري الإجابة الصحيحة.')+
+    S0.mcq.map(function(m,qi){ return '<div class="q story-q" data-s="'+k+'" data-q="m'+qi+'"><p>'+(qi+1)+'. '+h(m[0])+'</p><div class="opts3">' + m[1].map(function(o,j){ return '<button class="op" data-j="'+j+'">'+h(o)+'</button>' }).join('') + '</div></div>' }).join('') +
+    '<h4 style="margin:18px 0 4px">Task 3 · True or false?</h4>'+ins('صح (T) أم خطأ (F)؟')+
+    '<div class="tfs" data-s="'+k+'">' + S0.tf.map(function(t,ti){ return '<div class="tf" data-ti="'+ti+'"><i>'+(ti+1)+'.</i><span>'+h(t[0])+'</span><button data-v="1">T</button><button data-v="0">F</button></div>' }).join('') + '</div><p class="score" data-tfscore="'+k+'"></p>' +
+    '<h4 style="margin:18px 0 4px">Task 4 · Put the story in order</h4>'+ins('اسحبي الجمل (أو استخدمي الأسهم ↑↓) لترتيب أحداث القصة، ثم اضغطي «Check».')+
+    '<ul class="ord" data-s="'+k+'">' + shuffled.map(function(i){ return '<li data-r="'+i+'"><span class="grip">⠿</span><span>'+h(S0.order[i])+'</span><button class="mv" data-up>↑</button><button class="mv" data-dn>↓</button></li>' }).join('') + '</ul>' +
+    '<div class="row"><button class="btn solid" data-ordcheck="'+k+'">Check</button><button class="btn" data-ordshow="'+k+'">Show the answer</button><span class="score" data-ordscore="'+k+'"></span></div>' +
+    '<h4 style="margin:18px 0 4px">Task 5 · Speak</h4>'+ins('أجيبي عن الأسئلة بصوت عالٍ. سجّلي إجابتك ثم استمعي إليها.')+
+    S0.speak.map(function(q,qi){ return '<div class="sp" data-s="'+k+'" data-sp="'+qi+'"><p>'+(qi+1)+'. '+h(q)+'</p><div class="row"><button class="btn" data-rec>🎙 Record</button><button class="btn" data-recstop disabled>■ Stop</button><button class="btn" data-recplay disabled>▶ My answer</button><button class="btn" data-spdone>✓ I answered</button></div></div>' }).join('') +
+    '<h4 style="margin:18px 0 4px">Script</h4>'+ins('بعد أن تنتهي من الأسئلة: اقرئي النص واستمعي إلى القصة مرة أخيرة.')+
+    '<button class="btn" data-script>Show the script</button><div class="script">' + DATA.scripts[k].map(function(p){ return '<p>'+h(p)+'</p>' }).join('') + '</div>', 'story-'+k);
+  return out;
+}
+
+/* ---------- page ---------- */
+var main = document.getElementById('main');
+main.innerHTML = DAYS.map(function(D, di){
+  var html = '<div class="day" id="day-'+D.id+'"><div class="dayhead"><h2>'+D.name+' · '+D.date+'</h2><p lang="ar">'+D.ar+'</p></div>';
+  if(D.lr){ var t = D.lr, col = COLS[t];
+    html += card('1', 'Grammar: '+TENSE[t], 'Read · listen', col, ins('اقرئي الشرح، ثم اضغطي ▶ واستمعي إلى الشرح الصوتي.') + grammarCard(t));
+    var items = DATA.lr[t].map(function(x,i){return [t,i]});
+    html += card('2', 'Listen and repeat · 50 sentences', TENSE[t], col, ins('اضغطي «Play all» وكرّري كل جملة بصوت عالٍ في وقت التوقف. أو اضغطي ▶ لكل جملة، ثم 🎤 وقولي الجملة لتتحققي من نطقك، ثم ✓.') + lrList(D.id, items));
+  } else { var M = MIX[D.mix], col2 = COLS.mix;
+    html += card('1', 'Which tense? · 21 sentences', 'Listening', col2, ins('استمعي إلى الجملة واختاري الزمن: Present simple أو Present continuous أو Past simple. ثم تظهر الجملة.') + wtList(D.id, M.wt));
+    html += card('2', 'Listen and repeat · mixed review · 30 sentences', 'All three tenses', col2, ins('مراجعة الأزمنة الثلاثة: استمعي وكرّري. انتبهي: هل الجملة الآن، كل يوم، أم في الماضي؟') + lrList(D.id, M.lr));
+  }
+  html += storyBlock(D.story).replace('<span class="n">5</span>','<span class="n">3</span>');
+  html += card('★', 'Finish the day', '', COLS.mix, ins('في نهاية اليوم: اضغطي «Save» ثم «PDF report» وأرسلي التقرير إلى المعلم.') + '<p class="note" style="margin:0">Your work saves on this phone or computer automatically. Use the same device every day.</p>');
+  return html + '</div>';
+}).join('');
+
+/* tabs */
+function dayStats(D){
+  var st = {lr:0, lrN:0, vc:[], wt:0, wtN:0, wtDone:0};
+  var box = document.querySelector('#day-'+D.id+' .lrbox');
+  var L = S('lr.'+D.id); st.lrN = box ? box.querySelectorAll('li').length : 0;
+  for(var n in L){ if(L[n].d) st.lr++; if(L[n].v != null) st.vc.push(L[n].v) }
+  if(D.mix != null){ var W = S('wt.'+D.id); st.wtN = 21; for(var w in W){ if(!W[w].ok) continue; st.wtDone++; if(W[w].first===1) st.wt++ } }
+  var k = DATA.stories[D.story].key, Q = S('st.'+k);
+  st.gist = Q.gist; st.mcq = 0; st.mcqN = 5; for(var qi=0;qi<5;qi++) if(Q['m'+qi]===1) st.mcq++;
+  st.mcqDone = 0; for(qi=0;qi<5;qi++) if(Q['m'+qi]!=null) st.mcqDone++;
+  var T = S('tf.'+k); st.tf = 0; st.tfDone = 0; for(var ti in T){ st.tfDone++; if(T[ti]===1) st.tf++ }
+  var O = S('ord.'+k); st.ord = O.score; st.ordN = 7;
+  var P = S('sp.'+k); st.sp = 0; for(var pi in P) if(P[pi]) st.sp++;
+  st.done = !!(st.lrN && st.lr >= st.lrN*0.8 && st.mcqDone===5 && st.tfDone===8 && st.ord!=null && (D.mix==null || st.wtDone===21));
+  return st;
+}
+function refreshTabs(){
+  document.getElementById('tabs').innerHTML = DAYS.map(function(D){ var s = dayStats(D);
+    return '<button class="tab'+(location.hash==='#'+D.id||(!location.hash&&D.id===cur)?' on':'')+'" data-day="'+D.id+'"><b>'+D.name.slice(0,3)+' '+(s.done?'<span class="tick">✓</span>':'')+'</b><small>'+D.date.split(' ')[0]+' Dec</small></button>' }).join('');
+  [].forEach.call(document.querySelectorAll('.tab'),function(t){ t.classList.toggle('on', t.dataset.day===cur) });
+}
+var cur = 'mon';
+(function(){ var d = new Date(), map = {14:'mon',15:'tue',16:'wed',17:'thu',18:'fri'}; if(d.getMonth()===11 && map[d.getDate()]) cur = map[d.getDate()];
+  var hs = location.hash.slice(1); if(DAYS.some(function(D){return D.id===hs})) cur = hs })();
+function showDay(id){ stopAll(); cur = id; [].forEach.call(document.querySelectorAll('.day'),function(d){ d.classList.toggle('on', d.id==='day-'+id) }); refreshTabs(); try{history.replaceState(null,'','#'+id)}catch(e){} window.scrollTo(0,0) }
+
+/* ---------- restore saved state into the page ---------- */
+function restore(){
+  [].forEach.call(document.querySelectorAll('.lrbox'), function(box){ var id = box.dataset.lr, L = S('lr.'+id);
+    [].forEach.call(box.querySelectorAll('li'), function(li){ var r = L[li.dataset.n]; if(!r) return;
+      if(r.d){ li.classList.add('done'); li.querySelector('[data-c]').classList.add('on') }
+      if(r.v != null) li.querySelector('small').innerHTML = 'Voice check: <b>'+r.v+'%</b>' }); lrCount(box) });
+  [].forEach.call(document.querySelectorAll('.wtbox'), function(box){ var id = box.dataset.wt, W = S('wt.'+id);
+    [].forEach.call(box.querySelectorAll('li'), function(li){ var r = W[li.dataset.n]; if(!r || !r.ok) return; li.classList.add('answered');
+      var b = li.querySelector('[data-o="'+li.dataset.t+'"]'); b.classList.add('ok'); if(!r.first && r.wrong){ var w = li.querySelector('[data-o="'+r.wrong+'"]'); if(w) w.classList.add('no') } }); wtScore(box) });
+  [].forEach.call(document.querySelectorAll('.story-q'), function(q){ var v = S('st.'+q.dataset.s)[q.dataset.q]; if(v==null) return;
+    var data = qData(q), ok = q.querySelector('[data-j="'+data[2]+'"]'); ok.classList.add('ok'); if(v!==1) ok.classList.add('show'); q.classList.add('locked') });
+  [].forEach.call(document.querySelectorAll('.tfs'), function(box){ var T = S('tf.'+box.dataset.s);
+    [].forEach.call(box.querySelectorAll('.tf'), function(row){ var v = T[row.dataset.ti]; if(v==null) return; var right = String(DATA.stories[storyIdx(box.dataset.s)].tf[row.dataset.ti][1]);
+      row.querySelector('[data-v="'+right+'"]').classList.add('ok'); row.classList.add(v===1?'ok':'bad'); if(v!==1) row.querySelector('[data-v="'+(right==='1'?'0':'1')+'"]').classList.add('no') }); tfScore(box.dataset.s) });
+  [].forEach.call(document.querySelectorAll('.ord'), function(ul){ var O = S('ord.'+ul.dataset.s); if(O.seq){ O.seq.forEach(function(r){ var li = ul.querySelector('[data-r="'+r+'"]'); if(li) ul.appendChild(li) }) } if(O.score!=null) ordCheck(ul.dataset.s, true) });
+  [].forEach.call(document.querySelectorAll('.sp'), function(sp){ if(S('sp.'+sp.dataset.s)[sp.dataset.sp]) { sp.classList.add('done') } });
+}
+function storyIdx(k){ for(var i=0;i<DATA.stories.length;i++) if(DATA.stories[i].key===k) return i }
+function qData(q){ var Sx = DATA.stories[storyIdx(q.dataset.s)]; return q.dataset.q==='gist' ? Sx.gist : Sx.mcq[+q.dataset.q.slice(1)] }
+function lrCount(box){ var lis = box.querySelectorAll('li'), d = box.querySelectorAll('li.done').length; box.querySelector('.count').textContent = 'Repeated: '+d+' / '+lis.length; box.querySelector('.prog i').style.width = (d/lis.length*100)+'%' }
+function wtScore(box){ var W = S('wt.'+box.dataset.wt), n=0, f=0; for(var k in W){ if(!W[k].ok) continue; n++; if(W[k].first===1) f++ } box.querySelector('.score').textContent = n ? ('Right the first time: '+f+' / '+n + (n===21?'  ·  finished!':'')) : '' }
+function tfScore(k){ var T = S('tf.'+k), n=0, r=0; for(var i in T){ n++; if(T[i]===1) r++ } var el = document.querySelector('[data-tfscore="'+k+'"]'); if(el) el.textContent = n ? (r+' / '+n+' correct') : '' }
+function ordCheck(k, quiet){ var ul = document.querySelector('.ord[data-s="'+k+'"]'), lis = [].slice.call(ul.children), r = 0;
+  lis.forEach(function(li,i){ li.classList.remove('ok','no'); var good = +li.dataset.r === i; li.classList.add(good?'ok':'no'); if(good) r++ });
+  var O = S('ord.'+k); if(!quiet){ if(O.score == null) O.score = r; O.seq = lis.map(function(li){return +li.dataset.r}); autosave() }
+  document.querySelector('[data-ordscore="'+k+'"]').textContent = r+' / 7 in the right place' + (O.score!=null && O.score!==r ? ' (first try: '+O.score+')' : '') }
+
+/* ---------- play all (listen and repeat) ---------- */
+function playAll(box){
+  var lis = [].slice.call(box.querySelectorAll('li')); var id = box.dataset.lr, L = S('lr.'+id);
+  var i = 0, stopped = false;
+  function next(){ if(stopped || i >= lis.length){ lis.forEach(function(x){x.classList.remove('cur')}); return }
+    var li = lis[i], t = li.dataset.t, s = DATA.times[t].s[+li.dataset.i], d = s[1]-s[0];
+    seg(t, Math.max(0, s[0]-0.05), s[1]+0.1, null, function(){
+      var r = L[li.dataset.n] || (L[li.dataset.n] = {}); r.d = 1; li.classList.add('done'); li.querySelector('[data-c]').classList.add('on'); lrCount(box); autosave();
+      var wait = (1.3*d + 1.8) * 1000; var tm = setTimeout(function(){ playing = null; i++; next() }, wait); playing = {onStop:function(){ clearTimeout(tm); stopped = true; lis.forEach(function(x){x.classList.remove('cur')}) }};
+    }, function(){ stopped = true });
+    li.classList.add('cur'); li.scrollIntoView({block:'center', behavior:'smooth'});
+  }
+  next();
+}
+
+/* ---------- clicks ---------- */
+var rec = null, recChunks = [], recUrls = {};
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('button'); if(!b) return;
+  if(b.dataset.day) return showDay(b.dataset.day);
+  if(b.id === 'saveBtn') return save();
+  if(b.id === 'pdfBtn') return report(cur);
+  if(b.dataset.intro){ var t = b.dataset.intro, it = DATA.times[t].intro; b.textContent = '■ Stop'; var bb = b;
+    if(b._on){ stopAll(); return } b._on = true;
+    seg(t, it[0], it[1]+0.3, null, function(){ bb._on=false; bb.textContent='▶ Listen to the explanation'; S('intro')[t]=1; autosave() }, function(){ bb._on=false; bb.textContent='▶ Listen to the explanation' }); return }
+  var box = b.closest('.lrbox');
+  if(box){
+    if(b.hasAttribute('data-all')) return playAll(box);
+    if(b.hasAttribute('data-stop')) return stopAll();
+    var li = b.closest('li'); if(!li) return; var L = S('lr.'+box.dataset.lr), r = L[li.dataset.n] || (L[li.dataset.n] = {});
+    var tt = li.dataset.t, s = DATA.times[tt].s[+li.dataset.i];
+    if(b.hasAttribute('data-p')){ seg(tt, Math.max(0,s[0]-0.05), s[1]+0.1, null, function(){ li.classList.remove('cur') }); li.classList.add('cur'); return }
+    if(b.hasAttribute('data-c')){ r.d = r.d ? 0 : 1; li.classList.toggle('done', !!r.d); b.classList.toggle('on', !!r.d); lrCount(box); return autosave() }
+    if(b.hasAttribute('data-m')){ var text = DATA.lr[tt][+li.dataset.i];
+      return listen(text, b, function(m){ li.querySelector('small').innerHTML = 'I heard: ' + heardHtml(m); r.v = Math.max(r.v||0, m.score); if(m.score >= 70){ r.d = 1; li.classList.add('done'); li.querySelector('[data-c]').classList.add('on') } lrCount(box); autosave() }) }
+    return;
+  }
+  var wbox = b.closest('.wtbox');
+  if(wbox){ var li2 = b.closest('li'), W = S('wt.'+wbox.dataset.wt);
+    if(b.hasAttribute('data-p')){ var s2 = DATA.times[li2.dataset.t].s[+li2.dataset.i]; return seg(li2.dataset.t, Math.max(0,s2[0]-0.05), s2[1]+0.1) }
+    if(b.dataset.o){ if(li2.classList.contains('answered')) return; var rr = W[li2.dataset.n] || (W[li2.dataset.n] = {}), right = b.dataset.o === li2.dataset.t;
+      if(right){ b.classList.add('ok'); rr.ok = 1; if(rr.first == null) rr.first = 1 }
+      else { b.classList.add('no'); rr.first = 0; rr.wrong = b.dataset.o; rr.tries = (rr.tries||0) + 1;
+        if(rr.tries >= 2){ li2.querySelector('[data-o="'+li2.dataset.t+'"]').classList.add('ok'); rr.ok = 1 } }
+      if(rr.ok) li2.classList.add('answered');
+      wtScore(wbox); return autosave() }
+    return;
+  }
+  if(b.classList.contains('word')) return b.classList.toggle('open');
+  var pl = b.closest('.player');
+  if(pl){ var a = pl.querySelector('audio');
+    if(b.hasAttribute('data-back')) a.currentTime = Math.max(0, a.currentTime-5);
+    if(b.hasAttribute('data-slow')){ var slow = !b.classList.contains('solid'); b.classList.toggle('solid', slow); a.playbackRate = slow ? 0.85 : 1; b.textContent = slow ? 'Slower: on' : 'Slower' }
+    return }
+  var q = b.closest('.story-q');
+  if(q && b.classList.contains('op')){ if(q.classList.contains('locked')) return; var Q = S('st.'+q.dataset.s), dq = qData(q), j = +b.dataset.j;
+    if(j === dq[2]){ b.classList.add('ok'); if(Q[q.dataset.q] == null) Q[q.dataset.q] = 1; q.classList.add('locked') }
+    else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); Q[q.dataset.q] = 0; q._wrong = (q._wrong||0) + 1;
+      if(q._wrong >= 2){ q.querySelector('[data-j="'+dq[2]+'"]').classList.add('ok','show'); q.classList.add('locked') } }
+    return autosave() }
+  var row = b.closest('.tf');
+  if(row && b.dataset.v){ var k2 = b.closest('.tfs').dataset.s, T = S('tf.'+k2); if(T[row.dataset.ti] != null) return;
+    var rv = String(DATA.stories[storyIdx(k2)].tf[row.dataset.ti][1]), good = b.dataset.v === rv;
+    T[row.dataset.ti] = good ? 1 : 0; b.classList.add(good?'ok':'no'); if(!good) row.querySelector('[data-v="'+rv+'"]').classList.add('ok'); row.classList.add(good?'ok':'bad'); tfScore(k2); return autosave() }
+  var oli = b.closest('.ord li');
+  if(oli && (b.hasAttribute('data-up') || b.hasAttribute('data-dn'))){ var ul = oli.parentNode;
+    if(b.hasAttribute('data-up') && oli.previousElementSibling) ul.insertBefore(oli, oli.previousElementSibling);
+    if(b.hasAttribute('data-dn') && oli.nextElementSibling) ul.insertBefore(oli.nextElementSibling, oli);
+    [].forEach.call(ul.children, function(x){x.classList.remove('ok','no')}); return }
+  if(b.dataset.ordcheck) return ordCheck(b.dataset.ordcheck);
+  if(b.dataset.ordshow){ var k3 = b.dataset.ordshow, ul2 = document.querySelector('.ord[data-s="'+k3+'"]'), O = S('ord.'+k3); if(O.score == null){ ordCheck(k3) }
+    [].slice.call(ul2.children).sort(function(x,y){return x.dataset.r-y.dataset.r}).forEach(function(x){ ul2.appendChild(x) }); ordCheck(k3, true); return }
+  var sp = b.closest('.sp');
+  if(sp){ var key = sp.dataset.s+'-'+sp.dataset.sp, P = S('sp.'+sp.dataset.s);
+    if(b.hasAttribute('data-spdone')){ P[sp.dataset.sp] = P[sp.dataset.sp] ? 0 : 1; sp.classList.toggle('done', !!P[sp.dataset.sp]); return autosave() }
+    if(b.hasAttribute('data-rec')){ if(!navigator.mediaDevices || !window.MediaRecorder){ toast('Recording does not work in this browser. Just answer out loud.'); return }
+      stopAll(); navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){ recChunks = []; rec = new MediaRecorder(stream);
+        rec.ondataavailable = function(e){ if(e.data.size) recChunks.push(e.data) };
+        rec.onstop = function(){ stream.getTracks().forEach(function(t){t.stop()}); recUrls[key] = URL.createObjectURL(new Blob(recChunks, {type: rec.mimeType || 'audio/webm'}));
+          sp.querySelector('[data-recplay]').disabled = false; sp.querySelector('[data-rec]').disabled = false; sp.querySelector('[data-recstop]').disabled = true; P[sp.dataset.sp] = 1; sp.classList.add('done'); autosave() };
+        rec.start(); b.disabled = true; sp.querySelector('[data-recstop]').disabled = false; b.textContent = '🔴 Recording…'; setTimeout(function(){ b.textContent = '🎙 Record again' }, 300) })
+        .catch(function(){ toast('Please allow the microphone.') }); return }
+    if(b.hasAttribute('data-recstop')){ if(rec && rec.state !== 'inactive') rec.stop(); return }
+    if(b.hasAttribute('data-recplay')){ if(recUrls[key]){ stopAll(); var au = new Audio(recUrls[key]); au.play() } return }
+  }
+  if(b.hasAttribute('data-script')){ var sc = b.nextElementSibling, on = sc.classList.toggle('open'); b.textContent = on ? 'Hide the script' : 'Show the script'; return }
+});
+
+/* story players */
+[].forEach.call(document.querySelectorAll('.player[data-story]'), function(p){ var a = p.querySelector('audio'), k = p.dataset.story;
+  a.src = src(k); a.addEventListener('play', function(){ for(var x in AUD) AUD[x].pause(); [].forEach.call(document.querySelectorAll('audio'),function(o){ if(o!==a) o.pause() }); S('play')[k] = (S('play')[k]||0) + 1; autosave() });
+  a.addEventListener('error', function(){ p.querySelector('.pmsg').textContent = 'The audio did not load. Check the internet and try again.' }) });
+/* drag and drop */
+if(window.Sortable) [].forEach.call(document.querySelectorAll('.ord'), function(ul){ Sortable.create(ul, {animation:150, handle:'li', forceFallback:true, fallbackTolerance:4, ghostClass:'ghost', chosenClass:'chosen', filter:'.mv', preventOnFilter:false,
+  onEnd:function(){ [].forEach.call(ul.children,function(x){x.classList.remove('ok','no')}) } }) });
+document.addEventListener('change', function(e){ if(e.target.hasAttribute('data-hide')) e.target.closest('.lrbox').classList.toggle('hidetext', e.target.checked) });
+
+/* ---------- PDF report ---------- */
+function report(id){
+  save(true); var D = DAYS.filter(function(x){return x.id===id})[0], s = dayStats(D), Sx = DATA.stories[D.story];
+  if(!window.jspdf){ toast('The PDF tool did not load. Check the internet.'); return }
+  var doc = new window.jspdf.jsPDF({unit:'mm', format:'a4'}), y = 20;
+  function line(t, size, bold, col){ doc.setFont('helvetica', bold?'bold':'normal'); doc.setFontSize(size||11); doc.setTextColor.apply(doc, col||[30,42,74]); var L = doc.splitTextToSize(t, 175); doc.text(L, 18, y); y += L.length*(size?size*0.45:5.2)+2 }
+  doc.setFillColor(30,42,74); doc.rect(0,0,210,12,'F');
+  line('Shimaa · Homework report', 18, true); line(D.name+' '+D.date+' 2026', 12, false, [107,114,128]); line('Made on: '+new Date().toLocaleString(), 9, false, [107,114,128]); y += 4;
+  if(D.lr){ line('Part 1 · Grammar: '+TENSE[D.lr], 13, true, [41,79,139]); line('Explanation listened to: '+(S('intro')[D.lr]?'yes':'no')) }
+  else { line('Part 1 · Which tense?', 13, true, [201,138,31]); line('Answered: '+s.wtDone+' / 21   ·   right the first time: '+s.wt+' / '+s.wtDone) }
+  y += 2; line('Part 2 · Listen and repeat', 13, true, [63,143,82]);
+  line('Sentences repeated: '+s.lr+' / '+s.lrN);
+  if(s.vc.length){ var avg = Math.round(s.vc.reduce(function(a,b){return a+b},0)/s.vc.length); line('Voice checks: '+s.vc.length+' sentences   ·   average match: '+avg+'%') } else line('Voice checks: none');
+  y += 2; line('Part 3 · Story: '+Sx.title, 13, true, [216,72,47]);
+  line('Times the story was played: '+(S('play')[Sx.key]||0));
+  line('Task 1 (main idea): '+(s.gist===1?'right':(s.gist===0?'wrong first time':'not done')));
+  line('Task 2 (details): '+s.mcq+' / 5 right the first time   ('+s.mcqDone+' answered)');
+  line('Task 3 (true or false): '+s.tf+' / 8   ('+s.tfDone+' answered)');
+  line('Task 4 (order): '+(s.ord==null?'not checked':s.ord+' / 7 on the first check'));
+  line('Task 5 (speaking): '+s.sp+' / 4 questions answered');
+  y += 6; line(s.done ? 'Day complete. Well done!' : 'Some parts are not finished yet.', 12, true, s.done?[63,143,82]:[216,72,47]);
+  doc.save('Shimaa-homework-'+D.name+'-'+D.date.replace(' ','-')+'.pdf');
+}
+
+restore(); showDay(cur);
+</script>
+</body></html>
