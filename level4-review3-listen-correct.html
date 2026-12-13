@@ -1,112 +1,235 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Level 4 Review Part 3 · Beep Drill</title>
 <style>
-:root{--navy:#1E2A4A;--navy2:#2E3E63;--coral:#D8482F;--coral-l:#FBE1DE;--gold:#C98A1F;--gold-l:#FBF0D9;--sun:#F5B841;--green:#3F8F52;--green-l:#E6F4E9;--blue:#294F8B;--blue-l:#EFF3FB;--purple:#6B3A8B;--purple-l:#F0E3F5;--ink:#1d2433;--muted:#6b7180;--line:#e4dfd3;--cream:#FAF7F0}
+:root{--navy:#1E2A4A;--navy2:#2E3E63;--coral:#D8482F;--coral-l:#FBE1DE;--gold:#C98A1F;--gold-l:#FBF0D9;--sun:#F5B841;
+--green:#3F8F52;--green-l:#E6F4E9;--blue:#294F8B;--blue-l:#EFF3FB;--purple:#6B3A8B;--purple-l:#F0E3F5;
+--ink:#1E2A4A;--muted:#6B7280;--cream:#FAF6EC;--line:#E3DCC9;--c:var(--navy2);--cl:#EAEDF5}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream)}
+html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:980px;margin:0 auto;padding:18px 16px 50px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.1;margin:0 0 8px}
-h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 4px;color:var(--navy)}
-.kick{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--coral));margin:0 0 6px}
-.hero{background:var(--navy);color:#fff;border-radius:16px;padding:28px 26px;margin-bottom:18px}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;flex:none}
+header .menu{background:transparent;border:1.5px solid #53628a;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700}
+header .where{flex:1;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .where small{color:var(--sun);font-weight:700;letter-spacing:.08em;margin-right:10px;font-size:.72rem;text-transform:uppercase}
+header .count{color:#C9D2E8;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bar{height:4px;background:#39476b;flex:none}.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .25s}
+main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.slide{display:none;max-width:1080px;margin:0 auto;padding:26px 28px 40px}
+.slide.on{display:block;animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+footer{flex:none;display:flex;gap:10px;padding:10px 14px;background:#fff;border-top:1px solid var(--line)}
+footer button{flex:1;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:1rem}
+#prev{background:#EAEDF5;color:var(--navy)}#next{background:var(--coral);color:#fff}
+footer button:disabled{opacity:.35;cursor:default}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.1;margin:0 0 8px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.3rem,3vw,1.9rem);margin:0 0 4px;color:var(--navy)}
+.kick{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin:0 0 6px}
+.lead{color:var(--muted);font-style:italic;margin:0 0 18px;font-size:1.02rem}
+.head{border-left:8px solid var(--c);background:var(--cl);padding:14px 18px;border-radius:0 12px 12px 0;margin-bottom:18px}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:34px 30px;margin-bottom:20px}
 .hero .kick{color:var(--sun)}.hero p{color:#C9D2E8;font-style:italic;margin:6px 0 0;font-size:1.05rem}
-.hero a{display:inline-block;margin-top:14px;background:#fff;color:var(--navy);border-radius:999px;padding:7px 16px;font-weight:800;text-decoration:none;font-size:.95rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{text-align:left;background:#fff;border:1.5px solid var(--line);border-left:8px solid var(--c);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:1.1rem}.tile span{color:var(--muted);font-size:.9rem}
+.tile:hover,.tile:focus-visible{background:var(--cl);outline:none}
+.label{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c);border-bottom:3px solid var(--c);background:var(--cl);padding:8px 12px;margin:20px 0 12px;border-radius:6px 6px 0 0}
+.q{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:1.15rem;line-height:1.35}
+.q i{font-style:normal;font-weight:800;color:var(--c);min-width:1.4em}
+.q.done{background:var(--green-l);border-color:#b9dcc1;color:#4b6b53}.q.done i{color:var(--green)}
+.q .ans{display:none;margin-top:8px;color:var(--green);font-weight:700;font-size:1.05rem}
+.q.open .ans{display:block}.q.open{border-color:var(--green)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.word{background:#fff;border:1.5px solid var(--line);border-bottom:5px solid var(--c);border-radius:12px;padding:14px 10px;text-align:center;min-height:86px}
+.word b{display:block;font-size:1.2rem}.word span{display:block;margin-top:6px;font-size:1.25rem;color:var(--c);visibility:hidden;font-family:Tahoma,Arial,sans-serif}
+.word.open span{visibility:visible}.word.open{background:var(--cl)}
+.player{background:#fff;border:1.5px solid var(--line);border-left:8px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.player .pl{font-weight:800;margin-bottom:8px}.player audio{width:100%;display:block}
+.pb{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.pb button,.btn{background:var(--cl);border:1.5px solid var(--c);color:var(--c);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
+.pb button.on{background:var(--c);color:#fff}
+.pmsg{color:var(--coral);font-size:.88rem;font-weight:700}
+.mcq{margin-bottom:16px}.mcq p{font-size:1.15rem;font-weight:700;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1.05rem;text-align:left}
+.opt.ok{background:var(--green-l);border-color:var(--green);font-weight:800}
+.opt.no{background:var(--coral-l);border-color:var(--coral);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tf{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px 8px 14px;margin-bottom:8px;font-size:1.08rem}
+.tf span{flex:1}.tf i{font-style:normal;font-weight:800;color:var(--c);min-width:1.5em}
+.tf button{width:46px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--c)}
+.tf button.ok{background:var(--green);border-color:var(--green);color:#fff}.tf button.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.tf.ok{background:var(--green-l)}
+.score{font-weight:800;color:var(--c);margin:10px 2px}
+.ord{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:1.08rem}
+.ord em{font-style:normal;font-weight:800;width:34px;height:34px;border-radius:50%;border:2px dashed var(--c);color:var(--c);display:grid;place-items:center;flex:none}
+.ord.set em{border-style:solid;background:var(--c);color:#fff}
+.ord.ok{background:var(--green-l);border-color:var(--green)}.ord.no{background:var(--coral-l);border-color:var(--coral)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-size:1.05rem;font-weight:700}
+.chip.set{background:var(--cl);border-color:var(--c)}.chip.ok{background:var(--green-l);border-color:var(--green)}.chip.no{background:var(--coral-l);border-color:var(--coral)}
+.script{display:none;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 20px;font-size:1.08rem;line-height:1.6}
+.script.open{display:block}
+.note{background:#FFF6F4;border-left:8px solid var(--coral);border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:16px;font-size:1.08rem;line-height:1.6}
+.note b.h{color:var(--coral);font-size:1.15rem}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
 .step{border-radius:12px;padding:14px 10px;text-align:center;border:1.5px solid var(--line)}
 .step b{display:block;font-size:1.7rem}.step strong{display:block;font-size:1.1rem}.step span{color:var(--muted);font-size:.9rem;font-style:italic}
-.note{background:#FFF6F4;border-left:8px solid var(--coral);border-radius:0 12px 12px 0;padding:12px 18px;margin-bottom:16px;font-size:1.02rem;line-height:1.55}
-.note .ar{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;display:block;color:var(--muted);margin-top:6px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}
-.tile{background:var(--cl);border:2px solid var(--c);border-radius:14px;padding:14px 16px;text-align:left}
-.tile b{display:block;font-size:1.1rem;color:var(--c)}.tile span{color:var(--muted);font-size:.9rem}
-.tile[aria-pressed="true"]{background:var(--c)}.tile[aria-pressed="true"] b,.tile[aria-pressed="true"] span{color:#fff}
-.drill{--c:var(--coral);--cl:var(--coral-l);background:#fff;border:1.5px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:18px;text-align:center}
+.drill{background:#fff;border:1.5px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:18px;text-align:center}
 .drill .n{font-weight:800;color:var(--c);letter-spacing:.08em;font-size:.9rem;text-transform:uppercase}
-.drill .tag{display:inline-block;margin-top:6px;background:var(--cl);color:var(--c);border-radius:999px;padding:3px 12px;font-weight:800;font-size:.82rem}
-.qline{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:700;color:var(--navy);margin:12px auto 4px;max-width:760px}
-.qline small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
-.big{width:100%;max-width:340px;margin:12px auto;display:block;background:var(--c);color:#fff;border:0;border-radius:14px;padding:16px;font-size:1.3rem;font-weight:800}
+.drill .big{width:100%;max-width:340px;margin:12px auto;display:block;background:var(--c);color:#fff;border:0;border-radius:14px;padding:16px;font-size:1.3rem;font-weight:800}
 .phase{font-size:1.25rem;font-weight:800;min-height:1.6em;margin:6px 0}
-.cd{height:12px;background:var(--cl);border-radius:99px;overflow:hidden;max-width:460px;margin:6px auto 14px}.cd i{display:block;height:100%;width:0;background:var(--coral);transition:width .25s linear}
-.sent{font-size:clamp(1.15rem,3vw,1.6rem);font-weight:700;border-radius:12px;padding:14px;margin:8px auto;max-width:760px;min-height:2.6em;display:grid;place-items:center}
+.cd{height:12px;background:var(--cl);border-radius:99px;overflow:hidden;max-width:460px;margin:6px auto 14px}.cd i{display:block;height:100%;width:0;background:var(--coral)}
+.sent{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700;border-radius:12px;padding:14px;margin:8px auto;max-width:760px;min-height:2.6em;display:grid;place-items:center}
 .sent.wrong{background:var(--coral-l);color:#8A3324}.sent.right{background:var(--green-l);color:#24532f}
 .sent.hid{color:transparent;background:repeating-linear-gradient(45deg,#f3efe4,#f3efe4 10px,#ece6d6 10px,#ece6d6 20px);user-select:none}
 .sent small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.7}
 .sent.hid small{color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;justify-content:center}
-.btn{background:var(--cl);border:1.5px solid var(--c);color:var(--c);border-radius:999px;padding:7px 15px;font-weight:700;font-size:.92rem}
-.btn.on{background:var(--c);color:#fff}
-.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px auto 0;max-width:760px}
-.dots button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.85rem;color:var(--muted)}
-.dots button.cur{border-color:var(--c);color:var(--c)}
-.dots button.ok{background:var(--green);border-color:var(--green);color:#fff}
-.dots button.no{background:var(--coral);border-color:var(--coral);color:#fff}
-.self{display:none;gap:8px;justify-content:center;margin-top:6px;font-weight:700;color:var(--muted);align-items:center;flex-wrap:wrap}
-.self.on{display:flex}
-.self button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800}
-.score{font-weight:800;color:var(--green);margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
-@media (max-width:640px){.hero{padding:22px 18px}.drill{padding:14px 12px}}
-</style></head><body><div class="wrap">
-<section class="hero"><p class="kick">Level 4 · Units 6–10 · Review Part 3 · Online</p><h1>Beep Drill: Fix the answer</h1><p>30 questions and answers. Every answer has ONE mistake. After the beep, say it right.</p>
-<a href="handouts/Level4_Review_Part3_Listen_and_Correct.pdf" target="_blank" rel="noopener">📄 The 30 questions (PDF)</a></section>
-<div class="steps"><div class="step" style="background:var(--blue-l)"><b style="color:var(--blue)">1</b><strong>Listen</strong><span>a question and an answer with ONE mistake</span></div><div class="step" style="background:var(--coral-l)"><b style="color:var(--coral)">2</b><strong>BEEP</strong><span>now it is your turn</span></div><div class="step" style="background:var(--gold-l)"><b style="color:var(--gold)">3</b><strong>Say it right</strong><span>you have <b id="secs" style="display:inline;font-size:1em">6</b> seconds</span></div><div class="step" style="background:var(--green-l)"><b style="color:var(--green)">4</b><strong>Check</strong><span>listen to the right answer</span></div></div>
-<div class="note"><b>Before you speak, ask:</b> Is it the past? → <b>went, saw, bought</b> · <b>didn’t + verb</b>. Is it <b>he / she</b>? → verb + <b>s</b>. After <b>should, could, have to</b> → base verb.<span class="ar">اسمع السؤال والإجابة الخاطئة. بعد صوت التنبيه قل الإجابة الصحيحة بصوت عالٍ، ثم استمع وتأكد.</span></div>
-<div class="tiles" id="tiles"></div>
-<div class="drill" id="drill">
- <div class="n" id="num"></div><span class="tag" id="tag"></span>
- <div class="qline" id="qline"></div>
- <button class="big" id="play">▶ Play</button>
- <div class="phase" id="phase"></div><div class="cd"><i id="cd"></i></div>
- <div class="sent wrong hid" id="wrong"></div><div class="sent right hid" id="right"></div>
- <div class="self" id="self"><span>Did you say it right?</span><button id="yes">✅ Yes</button><button id="notyet">🔁 Not yet</button></div>
- <div class="row"><button class="btn" id="prev">← Back</button><button class="btn" id="showw">Show the wrong answer</button><button class="btn" id="showr">Show the answer</button><button class="btn" id="mix">Mix the order</button><button class="btn" id="auto">Auto-play: off</button><button class="btn" id="slow">Slower</button><button class="btn" id="next">Next →</button></div>
- <div class="dots" id="dots"></div><div class="score" id="score"></div>
-</div>
-<footer>iEnglish · Level 4 · Units 6–10 · Review Part 3 · Beep Drill</footer>
-</div>
+#toc{position:fixed;inset:0;background:rgba(30,42,74,.55);display:none;z-index:9}
+#toc.open{display:block}
+#toc div{background:#fff;max-width:420px;height:100%;overflow:auto;padding:16px}
+#toc h3{margin:6px 6px 10px;font-family:Georgia,serif}
+#toc button{display:block;width:100%;text-align:left;background:#fff;border:0;border-left:6px solid var(--c);padding:10px 14px;margin-bottom:6px;border-radius:0 8px 8px 0;font-weight:700}
+#toc button:hover{background:var(--cl)}
+#toc button small{display:block;color:var(--muted);font-weight:400}
+[lang=ar]{font-family:Tahoma,Arial,sans-serif}
+@media (max-width:640px){.slide{padding:16px 14px 30px}.q,.tf,.ord{font-size:1rem}header .where small{display:none}}
+.drill .utag{display:inline-block;margin-top:6px;background:var(--cl);color:var(--c);border-radius:999px;padding:3px 12px;font-weight:800;font-size:.82rem}
+.sent.ask{background:#EAEDF5;color:var(--navy);font-family:Georgia,"Times New Roman",serif}
+</style></head>
+<body>
+<header><button class="menu" id="menuBtn" aria-label="Open the list of slides">☰ Menu</button><div class="where" id="where"></div><div class="count" id="count"></div></header>
+<div class="bar"><i id="bar"></i></div>
+<main id="main"></main>
+<footer><button id="prev">← Back</button><button id="next">Next →</button></footer>
+<div id="toc"><div><h3>Slides</h3><nav id="tocList"></nav></div></div>
+
 <script>
-var D=[["u6", "How often do you check your phone?", "I check always my phone.", "I always check my phone."], ["u6", "What are you doing right now?", "I study English right now.", "I'm studying English right now."], ["u6", "Does your brother play video games?", "Yes, he play every day.", "Yes, he plays every day."], ["u7", "Where did you go on vacation?", "I goed to Oman.", "I went to Oman."], ["u7", "How was the flight?", "It were very bumpy.", "It was very bumpy."], ["u7", "What did you buy at the airport?", "I didn't bought anything.", "I didn't buy anything."], ["u8", "Do you like these shoes?", "Yes! Can I try on them?", "Yes! Can I try them on?"], ["u8", "Who is this gift for?", "It's for she. It's my sister's birthday.", "It's for her. It's my sister's birthday."], ["u8", "What's the biggest mall in the UAE?", "Dubai Mall is the most big mall.", "Dubai Mall is the biggest mall."], ["u9", "Do you have to wear a uniform?", "Yes, I have to wearing a uniform.", "Yes, I have to wear a uniform."], ["u9", "I'm always tired. What should I do?", "You should to sleep early.", "You should sleep early."], ["u9", "Is the gym free?", "Yes, you don't must pay.", "Yes, you don't have to pay."], ["u10", "What are you gonna do tonight?", "I gonna watch a movie.", "I'm gonna watch a movie."], ["u10", "Are you gonna study tomorrow?", "No, I not gonna study.", "No, I'm not gonna study."], ["u10", "What would you like to do in the future?", "I would like travel to Japan.", "I'd like to travel to Japan."], ["ps", "What did you do yesterday?", "I watch TV yesterday.", "I watched TV yesterday."], ["ps", "Where did you go last weekend?", "I go to the mall.", "I went to the mall."], ["ps", "Did you eat breakfast this morning?", "Yes, I eat.", "Yes, I did."], ["ps", "What time did you wake up today?", "I waked up at seven.", "I woke up at seven."], ["ps", "Who did you see at the party?", "I seed my cousins.", "I saw my cousins."], ["ps", "Did you like the movie?", "No, I didn't liked it.", "No, I didn't like it."], ["ps", "Where were you last night?", "I were at home.", "I was at home."], ["ps", "Were your friends at the beach?", "Yes, they was.", "Yes, they were."], ["ps", "How did you get to school?", "I taked a taxi.", "I took a taxi."], ["ps", "What did you buy last week?", "I buyed a new phone.", "I bought a new phone."], ["ps", "Did you study for the test?", "Yes, I studyed a lot.", "Yes, I studied a lot."], ["ps", "Did your sister call you?", "No, she didn't called me.", "No, she didn't call me."], ["ps", "What did you have for dinner?", "I haved chicken and rice.", "I had chicken and rice."], ["ps", "Was the test easy?", "No, it not was easy.", "No, it wasn't easy."], ["ps", "Did you go out on Friday?", "No, I didn't went out.", "No, I didn't go out."]];var AUD={};
-var U={u6:"Unit 6 · Present",u7:"Unit 7 · Past",u8:"Unit 8 · Shopping",u9:"Unit 9 · Fitness",u10:"Unit 10 · Future",ps:"Past simple"};
-var TR=[{id:"a",name:"Track 1 · Units 6–10",c:"var(--blue)",cl:"var(--blue-l)",f:function(d){return d[0]!=="ps"}},{id:"b",name:"Track 2 · Past simple",c:"var(--coral)",cl:"var(--coral-l)",f:function(d){return d[0]==="ps"}},{id:"all",name:"Track 3 · All 30",c:"var(--purple)",cl:"var(--purple-l)",f:function(){return true}}];
-var WAIT=6,RATE=1,AUTO=false,tr=0,order=[],pos=0,res={},token=0;
-function $(i){return document.getElementById(i)}
-function h(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var VQ=null,VA=null;
+var COL = {navy:['#2E3E63','#EAEDF5'],blue:['#294F8B','#EFF3FB'],coral:['#D8482F','#FBE1DE'],purple:['#6B3A8B','#F0E3F5'],green:['#3F8F52','#E6F4E9'],gold:['#C98A1F','#FBF0D9']};
+var ALL = [["u6", "How often do you check your phone?", "I check always my phone.", "I always check my phone."], ["u6", "What are you doing right now?", "I study English right now.", "I'm studying English right now."], ["u6", "Does your brother play video games?", "Yes, he play every day.", "Yes, he plays every day."], ["u7", "Where did you go on vacation?", "I goed to Oman.", "I went to Oman."], ["u7", "How was the flight?", "It were very bumpy.", "It was very bumpy."], ["u7", "What did you buy at the airport?", "I didn't bought anything.", "I didn't buy anything."], ["u8", "Do you like these shoes?", "Yes! Can I try on them?", "Yes! Can I try them on?"], ["u8", "Who is this gift for?", "It's for she. It's my sister's birthday.", "It's for her. It's my sister's birthday."], ["u8", "What's the biggest mall in the UAE?", "Dubai Mall is the most big mall.", "Dubai Mall is the biggest mall."], ["u9", "Do you have to wear a uniform?", "Yes, I have to wearing a uniform.", "Yes, I have to wear a uniform."], ["u9", "I'm always tired. What should I do?", "You should to sleep early.", "You should sleep early."], ["u9", "Is the gym free?", "Yes, you don't must pay.", "Yes, you don't have to pay."], ["u10", "What are you gonna do tonight?", "I gonna watch a movie.", "I'm gonna watch a movie."], ["u10", "Are you gonna study tomorrow?", "No, I not gonna study.", "No, I'm not gonna study."], ["u10", "What would you like to do in the future?", "I would like travel to Japan.", "I'd like to travel to Japan."], ["ps", "What did you do yesterday?", "I watch TV yesterday.", "I watched TV yesterday."], ["ps", "Where did you go last weekend?", "I go to the mall.", "I went to the mall."], ["ps", "Did you eat breakfast this morning?", "Yes, I eat.", "Yes, I did."], ["ps", "What time did you wake up today?", "I waked up at seven.", "I woke up at seven."], ["ps", "Who did you see at the party?", "I seed my cousins.", "I saw my cousins."], ["ps", "Did you like the movie?", "No, I didn't liked it.", "No, I didn't like it."], ["ps", "Where were you last night?", "I were at home.", "I was at home."], ["ps", "Were your friends at the beach?", "Yes, they was.", "Yes, they were."], ["ps", "How did you get to school?", "I taked a taxi.", "I took a taxi."], ["ps", "What did you buy last week?", "I buyed a new phone.", "I bought a new phone."], ["ps", "Did you study for the test?", "Yes, I studyed a lot.", "Yes, I studied a lot."], ["ps", "Did your sister call you?", "No, she didn't called me.", "No, she didn't call me."], ["ps", "What did you have for dinner?", "I haved chicken and rice.", "I had chicken and rice."], ["ps", "Was the test easy?", "No, it not was easy.", "No, it wasn't easy."], ["ps", "Did you go out on Friday?", "No, I didn't went out.", "No, I didn't go out."]];
+var AUD = {}; /* optional recorded audio per question: AUD[index] = {q:'…mp3', w:'…mp3', c:'…mp3'} */
+var UNIT = {u6:'Unit 6 · Technology',u7:'Unit 7 · Travel',u8:'Unit 8 · Shopping',u9:'Unit 9 · Fitness',u10:'Unit 10 · Plans',ps:'Past simple'};
+var DRILLS = [
+ {col:'blue', title:'Units 6–10 · Questions and answers', short:'Units 6–10', items:[]},
+ {col:'coral', title:'Past simple · Questions and answers', short:'Past simple', items:[]}
+];
+ALL.forEach(function(d,i){DRILLS[d[0]==='ps'?1:0].items.push(i)});
+
+function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function head(kick,title,lead){return '<div class="head"><p class="kick">'+h(kick)+'</p><h2>'+h(title)+'</h2></div>'+(lead?'<p class="lead">'+h(lead)+'</p>':'')}
+var slides=[];
+function add(id,sec,col,name,html){slides.push({id:id,sec:sec,col:col,name:name,html:html})}
+
+add('home','Start','navy','Start',
+ '<div class="hero"><p class="kick">Level 4 · Units 6–10 · Review Part 3 · Online</p><h1>Beep Drill: Fix the answer</h1><p>30 questions and answers. Every answer has ONE mistake. After the beep, say it right.</p></div>'+
+ '<div class="tiles"><button class="tile" data-go="drill" style="--c:#D8482F;--cl:#FBE1DE"><b>How it works</b><span>Listen · BEEP · say it right · check</span></button>'+
+ DRILLS.map(function(D,i){var c=COL[D.col];return '<button class="tile" data-go="drill'+(i+1)+'" style="--c:'+c[0]+';--cl:'+c[1]+'"><b>Track '+(i+1)+'</b><span>'+h(D.short)+' · '+D.items.length+' questions</span></button>'}).join('')+
+ '<a class="tile" href="handouts/Level4_Review_Part3_Listen_and_Correct.pdf" target="_blank" rel="noopener" style="--c:#C98A1F;--cl:#FBF0D9;text-decoration:none;color:inherit"><b>📄 PDF</b><span>All 30 questions on one page</span></a></div>');
+
+add('drill','Beep Drill','coral','How it works',head('Beep Drill','Fix the answer','You hear a question and a wrong answer. After the beep, say the answer right. Then listen and check.')+
+ '<div class="steps"><div class="step" style="background:#EFF3FB"><b style="color:#294F8B">1</b><strong>Listen</strong><span>a question and an answer with ONE mistake</span></div><div class="step" style="background:#FBE1DE"><b style="color:#D8482F">2</b><strong>BEEP</strong><span>now it is your turn</span></div><div class="step" style="background:#FBF0D9"><b style="color:#C98A1F">3</b><strong>Say it right</strong><span>you have 6 seconds</span></div><div class="step" style="background:#E6F4E9"><b style="color:#3F8F52">4</b><strong>Check</strong><span>listen to the right answer</span></div></div>'+
+ '<div class="note"><b class="h">Before you speak, ask:</b><br><b style="color:#D8482F">Past?</b> → went, saw, bought · <b>didn’t + verb</b> · Did you…? → Yes, I <b>did</b>.<br><b style="color:#294F8B">he / she / it?</b> → verb + <b>s</b> (he play<b>s</b>) · <b>now?</b> → am / is / are + verb-ing<br><b style="color:#3F8F52">should / could / have to / would like to</b> → + base verb (should <b>sleep</b>)</div>'+
+ '<p lang="ar" dir="rtl" style="color:var(--muted);font-weight:700;font-size:1.05rem">اسمع السؤال والإجابة الخاطئة. بعد صوت التنبيه قل الإجابة الصحيحة بصوت عالٍ، ثم استمع وتأكد.</p>'+
+ '<div class="tiles">'+DRILLS.map(function(D,i){var c=COL[D.col];return '<button class="tile" data-go="drill'+(i+1)+'" style="--c:'+c[0]+';--cl:'+c[1]+'"><b>Track '+(i+1)+'</b><span>'+h(D.title)+' · '+D.items.length+' questions</span></button>'}).join('')+'</div>');
+
+DRILLS.forEach(function(D,i){
+  add('drill'+(i+1),'Beep Drill',D.col,'Track '+(i+1)+' · '+D.short,head('Beep Drill · Track '+(i+1),D.title,'Play the whole track, or go one question at a time.')+
+   '<div class="player"><div class="pl">🎧 Whole track · '+D.items.length+' questions</div><div class="pb"><button data-t="all">▶ Play the whole track</button><button data-t="stop">⏹ Stop</button><button data-t="slow">Slower</button><span class="pmsg" style="color:var(--muted)"></span></div></div>'+
+   '<div class="label">One question at a time</div>'+
+   '<div class="drill" data-drill="'+i+'"><div class="n"></div><div class="utag"></div><div class="sent ask" data-d="ask"></div><button class="big" data-d="play">▶ Play the question</button><div class="phase"></div><div class="cd"><i></i></div>'+
+   '<div class="sent wrong hid" data-d="wrong"></div><div class="sent right hid" data-d="right"></div>'+
+   '<div class="row" style="justify-content:center"><button class="btn" data-d="prev">← Back</button><button class="btn" data-d="showw">Show the wrong answer</button><button class="btn" data-d="showr">Show the answer</button><button class="btn" data-d="mix">Mix the order</button><button class="btn" data-d="next">Next →</button></div></div>');
+});
+
+add('end','The end','navy','Well done',
+ '<div class="hero"><p class="kick">The end</p><h1>Well done!</h1><p>30 questions and answers. Play the beep drill again before the test.</p></div>'+
+ '<div class="tiles"><button class="tile" data-go="home"><b>Back to the start</b><span>Choose a track</span></button>'+DRILLS.map(function(D,i){var c=COL[D.col];return '<button class="tile" data-go="drill'+(i+1)+'" style="--c:'+c[0]+';--cl:'+c[1]+'"><b>Track '+(i+1)+'</b><span>Play it again</span></button>'}).join('')+'</div>');
+
+/* ---------- render ---------- */
+var main=document.getElementById('main'), cur=0;
+main.innerHTML=slides.map(function(s){var c=COL[s.col];return '<section class="slide" id="sl-'+s.id+'" style="--c:'+c[0]+';--cl:'+c[1]+'">'+s.html+'</section>'}).join('');
+document.getElementById('tocList').innerHTML=slides.map(function(s,i){return '<button data-i="'+i+'" style="--c:'+COL[s.col][0]+';--cl:'+COL[s.col][1]+'">'+h(s.name)+'<small>'+h(s.sec)+'</small></button>'}).join('');
+
+function show(i,noHash){
+  i=Math.max(0,Math.min(slides.length-1,i)); stopAll();
+  [].forEach.call(main.children,function(el,k){el.classList.toggle('on',k===i)});
+  cur=i; var s=slides[i];
+  document.getElementById('where').innerHTML='<small>'+h(s.sec)+'</small>'+h(s.name);
+  document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===slides.length-1;
+  main.scrollTop=0;
+  if(!noHash){try{history.replaceState(null,'','#'+s.id)}catch(e){location.hash=s.id}}
+}
+function go(id){for(var i=0;i<slides.length;i++) if(slides[i].id===id){show(i);return true} return false}
+
+/* ---------- voices ---------- */
+var VQ=null,VA=null,RATE=1;
 function pick(){try{var all=speechSynthesis.getVoices(),v=all.filter(function(x){return /^en(-|_)(US|GB)/i.test(x.lang)});if(!v.length)v=all.filter(function(x){return /^en/i.test(x.lang)});function f(re){for(var i=0;i<v.length;i++)if(re.test(v[i].name))return v[i];return null}
  VQ=f(/Samantha|Google US English|Jenny|Aria|Zira|Karen|Moira|female/i)||v[0]||null;VA=f(/Daniel|Google UK English Male|Guy|David|Alex|Fred|male/i);if(!VA||VA===VQ)VA=v.filter(function(x){return x!==VQ})[0]||VQ}catch(e){}}
 try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
-function speak(t,v,p){return new Promise(function(r){try{var u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(v)u.voice=v;u.rate=.9*RATE;u.pitch=p||1;u.onend=r;u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}})}
-var cur=null;function file(src){return new Promise(function(r){try{if(cur)cur.pause();var a=new Audio(src);cur=a;a.playbackRate=RATE;a.onended=r;a.onerror=r;a.play().catch(r)}catch(e){r()}})}
-var AC=null;function beep(){return new Promise(function(r){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.4,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.5);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.55);setTimeout(r,600)}catch(e){setTimeout(r,300)}})}
+function speak(t,v,p){return new Promise(function(r){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(v)u.voice=v;u.rate=.9*RATE;u.pitch=p||1;u.onend=r;u.onerror=r;speechSynthesis.speak(u)}catch(e){r()}})}
+var curA=null;function file(src){return new Promise(function(r){try{if(curA)curA.pause();var a=new Audio(src);curA=a;a.playbackRate=RATE;a.onended=r;a.onerror=r;a.play().catch(r)}catch(e){r()}})}
+var AC=null;function beep(){return new Promise(function(r){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.4,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.5);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.55);setTimeout(r,600)}catch(e){setTimeout(r,300)}})}
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
-function say(i,p){var a=AUD[i];if(a&&a[p])return file(a[p]);var d=D[i];return p==="q"?speak(d[1],VQ,1.05):speak(p==="w"?d[2]:d[3],VA,VA===VQ?.85:1)}
-function stop(){token++;try{speechSynthesis.cancel()}catch(e){}if(cur)cur.pause()}
-function setTrack(k){stop();tr=k;order=[];D.forEach(function(d,i){if(TR[k].f(d))order.push(i)});pos=0;var c=TR[k];var dr=$("drill");dr.style.setProperty("--c",c.c);dr.style.setProperty("--cl",c.cl);
- [].forEach.call(document.querySelectorAll(".tile"),function(t,j){t.setAttribute("aria-pressed",String(j===k))});draw()}
-function draw(){var i=order[pos],d=D[i];$("num").textContent="Question "+(pos+1)+" of "+order.length;$("tag").textContent=U[d[0]];
- $("qline").innerHTML="<small>Question</small>"+h(d[1]);$("wrong").innerHTML="<span><small>You hear</small>"+h(d[2])+"</span>";$("right").innerHTML="<span><small>Say</small>"+h(d[3])+"</span>";
- $("wrong").classList.add("hid");$("right").classList.add("hid");$("phase").textContent="";$("cd").style.width="0";$("self").classList.remove("on");
- $("dots").innerHTML=order.map(function(x,j){return '<button data-j="'+j+'" class="'+(j===pos?"cur ":"")+(res[x]===1?"ok":res[x]===0?"no":"")+'">'+(j+1)+'</button>'}).join("");
- var y=order.filter(function(x){return res[x]===1}).length;$("score").textContent="✅ "+y+" / "+order.length}
-async function play(){var my=++token;try{speechSynthesis.cancel()}catch(e){}if(cur)cur.pause();var i=order[pos];
- $("right").classList.add("hid");$("self").classList.remove("on");$("cd").style.width="0";$("phase").textContent="🎧 Listen…";
- await say(i,"q");if(my!==token)return;await sleep(300);await say(i,"w");if(my!==token)return;await sleep(250);await beep();if(my!==token)return;
- $("phase").textContent="🗣 Your turn! Say it right.";for(var s=0;s<WAIT*4;s++){$("cd").style.width=((s+1)/(WAIT*4)*100)+"%";await sleep(250);if(my!==token)return}
- $("phase").textContent="✅ Check";$("right").classList.remove("hid");await say(i,"c");if(my!==token)return;$("self").classList.add("on");
- if(AUTO){await sleep(1500);if(my!==token)return;if(pos<order.length-1){pos++;draw();play()}else{$("phase").textContent="🎉 Finished!"}}}
-$("tiles").innerHTML=TR.map(function(t,k){var n=D.filter(t.f).length;return '<button class="tile" data-k="'+k+'" style="--c:'+t.c+';--cl:'+t.cl+'" aria-pressed="false"><b>'+t.name+'</b><span>'+n+' questions</span></button>'}).join("");
-document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
- if(t.dataset.k!==undefined)return setTrack(+t.dataset.k);
- if(t.dataset.j!==undefined){stop();pos=+t.dataset.j;return draw()}
- switch(t.id){case"play":return play();case"next":stop();pos=(pos+1)%order.length;return draw();case"prev":stop();pos=(pos-1+order.length)%order.length;return draw();
- case"showw":return $("wrong").classList.toggle("hid");case"showr":return $("right").classList.toggle("hid");
- case"mix":stop();for(var k=order.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=order[k];order[k]=order[j];order[j]=x}pos=0;return draw();
- case"auto":AUTO=!AUTO;t.classList.toggle("on",AUTO);t.textContent="Auto-play: "+(AUTO?"on":"off");return;
- case"slow":RATE=RATE===1?.85:1;t.classList.toggle("on",RATE<1);t.textContent=RATE<1?"Slower: on":"Slower";return;
- case"yes":res[order[pos]]=1;draw();$("right").classList.remove("hid");return;case"notyet":res[order[pos]]=0;draw();$("right").classList.remove("hid");return}
+function say(i,p){var a=AUD[i];if(a&&a[p])return file(a[p]);var d=ALL[i];return p==='q'?speak(d[1],VQ,1.05):speak(p==='w'?d[2]:d[3],VA,VA===VQ?.85:1)}
+var token=0;
+function stopAll(){token++;try{speechSynthesis.cancel()}catch(e){}if(curA)curA.pause();[].forEach.call(document.querySelectorAll('.pmsg'),function(m){m.textContent=''})}
+
+/* ---------- beep drill, one question at a time ---------- */
+var DS={};
+function drillState(box){var i=+box.dataset.drill;if(!DS[i])DS[i]={order:DRILLS[i].items.slice(),pos:0};return DS[i]}
+function drillDraw(box,keep){
+  var i=+box.dataset.drill, st=drillState(box), k=st.order[st.pos], it=ALL[k];
+  box.querySelector('.n').textContent='Question '+(st.pos+1)+' of '+st.order.length;
+  box.querySelector('.utag').textContent=UNIT[it[0]];
+  box.querySelector('[data-d=ask]').innerHTML='<span><small>Question</small>'+h(it[1])+'</span>';
+  var w=box.querySelector('[data-d=wrong]'), r=box.querySelector('[data-d=right]');
+  w.innerHTML='<span><small>You hear</small>'+h(it[2])+'</span>'; r.innerHTML='<span><small>Say</small>'+h(it[3])+'</span>';
+  if(!keep){w.classList.add('hid'); r.classList.add('hid'); box.querySelector('.phase').textContent=''; box.querySelector('.cd i').style.width='0'}
+}
+async function drillPlay(box,auto){
+  var my=++token; try{speechSynthesis.cancel()}catch(e){} if(curA)curA.pause();
+  var st=drillState(box), k=st.order[st.pos], ph=box.querySelector('.phase'), cd=box.querySelector('.cd i'), r=box.querySelector('[data-d=right]');
+  r.classList.add('hid'); cd.style.width='0'; ph.textContent='🎧 Listen…';
+  await say(k,'q'); if(my!==token) return; await sleep(300); await say(k,'w'); if(my!==token) return; await sleep(250); await beep(); if(my!==token) return;
+  ph.textContent='🗣 Your turn! Say it right.';
+  for(var s=1;s<=24;s++){cd.style.width=(s/24*100)+'%'; await sleep(250); if(my!==token) return}
+  ph.textContent='✅ Check'; r.classList.remove('hid'); await say(k,'c'); if(my!==token) return;
+  if(auto){await sleep(1400); if(my!==token) return;
+    if(st.pos<st.order.length-1){st.pos++; drillDraw(box); drillPlay(box,true)}
+    else {ph.textContent='🎉 Track finished!'; var m=box.parentNode.querySelector('.pmsg'); if(m) m.textContent=''}}
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('button'); if(!t) { if(ev.target.id==='toc') document.getElementById('toc').classList.remove('open'); return }
+  if(t.id==='prev') return show(cur-1);
+  if(t.id==='next') return show(cur+1);
+  if(t.id==='menuBtn') return document.getElementById('toc').classList.add('open');
+  if(t.dataset.i!==undefined){document.getElementById('toc').classList.remove('open'); return show(+t.dataset.i)}
+  if(t.dataset.go) return go(t.dataset.go);
+  if(t.dataset.t){var sl=t.closest('.slide'), bx=sl.querySelector('.drill'), msg=sl.querySelector('.pmsg');
+    if(t.dataset.t==='all'){var st0=drillState(bx); st0.pos=0; drillDraw(bx); msg.textContent='Playing… 🎧'; bx.scrollIntoView({behavior:'smooth',block:'start'}); return drillPlay(bx,true)}
+    if(t.dataset.t==='stop'){stopAll(); return}
+    if(t.dataset.t==='slow'){var slow=!t.classList.contains('on'); t.classList.toggle('on',slow); RATE=slow?.85:1; t.textContent=slow?'Slower: on':'Slower'; [].forEach.call(document.querySelectorAll('[data-t=slow]'),function(b){b.classList.toggle('on',slow);b.textContent=t.textContent}); return}}
+  if(t.dataset.d){var box2=t.closest('.drill'), st=drillState(box2);
+    if(t.dataset.d==='play') return drillPlay(box2,false);
+    if(t.dataset.d==='showw') return box2.querySelector('[data-d=wrong]').classList.toggle('hid');
+    if(t.dataset.d==='showr') return box2.querySelector('[data-d=right]').classList.toggle('hid');
+    stopAll();
+    if(t.dataset.d==='next') st.pos=(st.pos+1)%st.order.length;
+    if(t.dataset.d==='prev') st.pos=(st.pos-1+st.order.length)%st.order.length;
+    if(t.dataset.d==='mix'){for(var k=st.order.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)), tmp=st.order[k]; st.order[k]=st.order[j]; st.order[j]=tmp} st.pos=0}
+    drillDraw(box2); return}
 });
-setTrack(0);
-</script></body></html>
+var start=0; var hs=(location.hash||'').slice(1); for(var q=0;q<slides.length;q++) if(slides[q].id===hs) start=q;
+[].forEach.call(document.querySelectorAll('.drill'),function(b){drillDraw(b)});
+show(start,true);
+</script>
+</body></html>
