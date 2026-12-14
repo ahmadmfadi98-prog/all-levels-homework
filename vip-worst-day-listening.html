@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>The Worst Day Ever</title>
+<meta name="claude:search" content="A listening page for an English lesson: a 4-minute story told by a boy called Jack about the worst day of his life, with an audio player, a slower speed button and the full script to show or hide. Students open it from a QR code on their handout.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE everyday: a story to listen to on a phone after scanning a QR code
+   IDEA a rainy-day storybook cover that turns sunny, like Jack's day
+   PICTURE a wide scene band: rain cloud on the left, sun and a football on the right
+   COLOUR ground sky blue, ink navy, rain grey, sun yellow, grass green
+   TYPE Fredoka + Nunito
+   LAYOUT one column: scene band, title, player, script toggle; same on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f2f7ff,#0f1626);--card:light-dark(#ffffff,#18223a);--ink:light-dark(#16244a,#e8eefc);--muted:light-dark(#56648a,#a6b2d4);--line:light-dark(#d9e3f5,#2a3757);--sky:light-dark(#bfe0ff,#1e3a66);--cloud:light-dark(#8e9bb4,#5b6a8c);--sun:#ffc83d;--grass:light-dark(#3fbf6a,#2d9653);--accent:light-dark(#1f6fe0,#7ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+.scene{height:170px;background:var(--sky);margin-top:calc(-1*env(safe-area-inset-top,0px));position:relative;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{max-width:760px;margin:0 auto;padding-block:18px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(32px,6vw,46px)/1.05 "Fredoka",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+audio{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{font:800 15px "Nunito",sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--card);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0f1626)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wait{display:flex;gap:12px;align-items:center;color:var(--muted);font-weight:700}
+.wait svg{flex:none}
+details summary{cursor:pointer;font:600 19px "Fredoka",sans-serif;color:var(--accent);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .sh,details:not([open]) .hd{display:none}
+.script p{margin:10px 0;max-width:65ch}
+.steps{margin:0;padding-left:20px;color:var(--ink)}
+.steps li{margin:3px 0}
+</style>
+
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 800 170" preserveAspectRatio="xMidYMax slice">
+    <rect x="0" y="138" width="800" height="32" fill="var(--grass)"/>
+    <g fill="var(--cloud)"><circle cx="150" cy="62" r="34"/><circle cx="196" cy="52" r="42"/><circle cx="244" cy="66" r="30"/><rect x="118" y="64" width="160" height="30" rx="15"/></g>
+    <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M140 104l-8 18"/><path d="M175 104l-8 18"/><path d="M210 104l-8 18"/><path d="M245 104l-8 18"/><path d="M158 128l-6 12"/><path d="M228 128l-6 12"/></g>
+    <g fill="var(--sun)"><circle cx="620" cy="66" r="34"/></g>
+    <g stroke="var(--sun)" stroke-width="6" stroke-linecap="round"><path d="M620 14v-10"/><path d="M620 128v-8"/><path d="M568 66h-12"/><path d="M684 66h-12"/><path d="M584 30l-8-8"/><path d="M664 110l-8-8"/><path d="M656 30l8-8"/><path d="M584 102l-8 8"/></g>
+    <g transform="translate(470 118)"><circle r="20" fill="#fff" stroke="var(--ink)" stroke-width="3"/><path d="M0-8l8 6-3 9h-10l-3-9z" fill="var(--ink)"/></g>
+  </svg>
+</div>
+<div class="wrap">
+  <h1>The Worst Day Ever</h1>
+  <p class="lead">Jack tells us about the worst day of his life. Listen, then answer the questions on your handout. About 3 minutes.</p>
+
+  <div class="card">
+    <div id="player"></div>
+    <div class="wait" id="wait">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><path d="M17 8v10l6 4" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <span>The recording will appear here soon. Check back before your lesson.</span>
+    </div>
+    <div class="row" id="speeds" hidden>
+      <button class="btn" type="button" id="sp1" aria-pressed="true" data-r="1">Normal speed</button>
+      <button class="btn" type="button" id="sp2" aria-pressed="false" data-r="0.85">Slower</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <ol class="steps">
+      <li>Listen once and put the events in order.</li>
+      <li>Listen again and answer the questions.</li>
+      <li>Listen a third time and do the verb hunt.</li>
+    </ol>
+  </div>
+
+  <details class="card">
+    <summary><span class="sh">Show the script &#9662;</span><span class="hd">Hide the script &#9652;</span></summary>
+    <div class="script" id="script"></div>
+  </details>
+</div>
+
+<script>
+{
+const AUDIO = "vip-worst-day-audio/story.mp3";
+const SCRIPT = [
+"Hi, I'm Jack. I'm thirteen years old, and I want to tell you about the worst day of my life. It was last Monday. Well... it was the worst day, and then everything changed.",
+"First, I overslept. My alarm clock didn't ring, because the battery was dead. I woke up at 7:30, and school began at 8. I jumped out of bed and ran to the bathroom, but my little sister, Lily, was in there. She took fifteen minutes! Fifteen minutes! When she came out, I washed my face, got dressed very fast and ran downstairs. There was no time for breakfast, so I took a banana and left the house.",
+"At the bus stop, I waited and waited... but the bus didn't come. I was too late! So I ran all the way to school. On the way, it started to rain. I didn't have an umbrella, and I got very wet. My shoes were full of water, and my hair looked terrible.",
+"When I arrived at school, my teacher, Mr. Davis, looked at me and said, \"Jack, you are late again.\" Then I opened my bag... and I couldn't find my homework. I forgot it on the kitchen table! Mr. Davis wasn't happy. He told me to bring it tomorrow.",
+"The first lesson was maths, and we had a test. I didn't study for it, because I forgot about it. I looked at the first question, and my mind went blank. I wrote some answers, but I wasn't sure about any of them.",
+"At lunch time, things got worse. I ran down the stairs to the canteen, but I fell and broke my glasses. And then I lost my lunch money. I sat alone in the canteen, hungry, wet and tired. I thought, \"This is the worst day ever.\"",
+"But then, something amazing happened. My best friend, Tom, came and sat next to me. He brought two big sandwiches and gave one to me. He also found my lunch money under a chair! We laughed about my terrible morning, and I started to feel better.",
+"After lunch, our football coach came to our class. He said, \"Our goalkeeper is sick today. We need a new goalkeeper for the school match this afternoon.\" Everyone looked at me. I was nervous, but I said yes. The coach chose me!",
+"The match began at 3 o'clock. The other team was very strong, and they scored the first goal. I felt terrible. But after that, I caught every ball. I jumped, I dived, and I stopped five shots! Then Tom scored two goals, and our captain scored one more. We won 3 to 1! Everyone shouted my name: \"Jack! Jack! Jack!\"",
+"After the match, the coach bought ice cream for the whole team. The sun came out, and my clothes were finally dry.",
+"When I got home, I told my mom about my day. She listened to everything, and then she laughed. She said, \"Jack, that was the worst day and the best day!\" Then she cooked my favorite dinner, chicken and rice. And you know what? She was right. It was the best worst day of my life."
+];
+const sc = document.getElementById("script");
+SCRIPT.forEach(t => { const p = document.createElement("p"); p.textContent = t; sc.appendChild(p); });
+if (AUDIO) {
+  const a = document.createElement("audio");
+  a.controls = true; a.preload = "metadata"; a.src = AUDIO; a.id = "aud";
+  document.getElementById("player").appendChild(a);
+  document.getElementById("wait").hidden = true;
+  const sp = document.getElementById("speeds"); sp.hidden = false;
+  sp.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    a.playbackRate = +b.dataset.r; sp.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+}
+}
+</script>
+
+</body></html>
