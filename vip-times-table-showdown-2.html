@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Times Table Showdown 2</title>
+<meta name="claude:search" content="A classroom quiz-show board for practising multiplication in English, like Baamboozle or Jeopardy. Round two, a little harder: thirty tiles mix times tables, division, missing numbers and two-step word problems; teams answer in full sentences, a commentator cheers or teases, and a fifteen-minute clock keeps the game moving.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* VOICE occasion: a children's quiz show on a big screen
+   IDEA a TV game-show board of lit tiles in four prize rows under a scoreboard and a match clock
+   PICTURE the 30-tile board itself, each difficulty row its own colour, with the question card that pops open
+   COLOUR cobalt studio ground; rows mint, sun yellow, orange and hot pink; three team colours
+   TYPE Fredoka for numbers and titles + Nunito for text
+   LAYOUT laptop: title strip with clock, three score panels, four labelled rows of tiles; phone: rows wrap to 4 tiles */
+:root{color-scheme:dark;--bg:#5b21b6;--bg2:#4c1d95;--ink:#fff;--dark:#14234f;--muted:#5b6a94;--easy:#7ee8b5;--medium:#ffd23f;--hard:#ff9a3c;--veryhard:#ff5fa8;--used:#6d3fd0;--t1:#ff5a4e;--t2:#a855f7;--t3:#10b981}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);background-image:radial-gradient(circle at 20% 0%,#7c3aed 0,transparent 55%),radial-gradient(circle at 90% 100%,#3b0f80 0,transparent 50%);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;overflow-x:clip;min-height:100vh;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:16px 28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.logo{width:50px;height:50px;flex:none}
+h1{font:700 clamp(26px,3.6vw,40px)/1.05 "Fredoka",sans-serif;margin:0}
+.clock{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:16px;padding:6px 8px 6px 14px}
+.clock b{font:700 30px/1 "Fredoka",sans-serif;font-variant-numeric:tabular-nums;min-width:86px}
+.clock b.low{color:var(--veryhard)}
+.rule{background:var(--medium);color:var(--dark);font-weight:800;border-radius:12px;padding:7px 12px;font-size:14px;line-height:1.35;margin-bottom:12px}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.team{border:3px solid transparent;border-radius:18px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;transition:transform .2s,border-color .2s}
+.team.turn{border-color:var(--medium);transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.team input{font:700 19px "Fredoka",sans-serif;color:#fff;background:transparent;border:0;border-bottom:2px dashed rgba(255,255,255,.35);padding:2px 0;width:100%}
+.team input:focus{outline:none;border-bottom-color:var(--medium)}
+.score{font:700 clamp(32px,4.2vw,46px)/1 "Fredoka",sans-serif;grid-row:span 2;text-align:right;font-variant-numeric:tabular-nums}
+.turnlbl{font-size:13px;font-weight:800;color:var(--medium);min-height:18px}
+.adj{display:flex;gap:6px;grid-column:1/-1;flex-wrap:wrap}
+.adj button,.btn.sm{font:800 13px "Nunito",sans-serif;border:0;border-radius:9px;padding:4px 10px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.level{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:stretch;margin-bottom:10px}
+.lvl{border-radius:16px;padding:8px 10px;color:var(--dark);display:flex;flex-direction:column;justify-content:center}
+.lvl b{font:700 19px/1.1 "Fredoka",sans-serif}
+.lvl span{font-weight:800;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
+.tile{aspect-ratio:1.15;border:0;border-radius:16px;cursor:pointer;font:700 clamp(24px,3.2vw,40px)/1 "Fredoka",sans-serif;color:var(--dark);box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .15s;position:relative}
+.tile:hover{transform:translateY(-3px) rotate(-1deg)}
+.tile small{position:absolute;left:0;right:0;bottom:6px;font:800 10px "Nunito",sans-serif;opacity:.75}
+.tile.used{background:var(--used)!important;color:rgba(255,255,255,.5);box-shadow:none;cursor:default;transform:none}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:14px}
+.foot .gap{flex:1}
+.btn{font:800 15px "Nunito",sans-serif;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:#fff;color:var(--dark)}
+.btn.sun{background:var(--medium)}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+.btn.red{background:var(--t1);color:#fff}
+.btn.ok{background:#10b981;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--medium);outline-offset:2px}
+.overlay{position:fixed;inset:0;background:rgba(10,20,60,.74);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.qcard{background:#fff;color:var(--dark);border-radius:26px;width:min(880px,100%);max-height:100%;overflow:auto;padding:clamp(18px,3vw,32px);box-shadow:0 14px 0 rgba(0,0,0,.25);animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;color:var(--muted);font-size:14px;flex-wrap:wrap}
+.qnum{font:700 22px/1 "Fredoka",sans-serif;border-radius:12px;padding:6px 12px;color:var(--dark)}
+.timer{margin-left:auto;font:700 30px/1 "Fredoka",sans-serif;font-variant-numeric:tabular-nums;background:#eef1fb;border-radius:12px;padding:6px 12px;color:var(--dark)}
+.timer.low{background:#ffe1ee;color:#c2185b}
+.qtext{font:600 clamp(26px,4vw,44px)/1.2 "Fredoka",sans-serif;margin:6px 0 16px;text-wrap:balance}
+.ans{background:#fff7d6;border-radius:18px;padding:14px 18px;margin-bottom:14px}
+.ans .big{font:700 clamp(40px,6vw,70px)/1 "Fredoka",sans-serif}
+.ans .words{font:700 clamp(18px,2.4vw,24px)/1.3 "Nunito",sans-serif;color:#9a5b00;margin-top:4px}
+.ans .say{font-size:15px;color:var(--muted);margin-top:6px}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.who b{margin-right:4px}
+.who .tb{font:800 16px "Nunito",sans-serif;border:0;border-radius:12px;padding:10px 16px;color:#fff;cursor:pointer}
+.msg{font:700 22px/1.2 "Fredoka",sans-serif;margin:4px 0 10px}
+.power{margin-top:14px;border-radius:18px;padding:14px 18px;background:linear-gradient(135deg,#ffe46b,#ffb020);animation:pop .3s ease-out}
+.power h3{margin:0 0 4px;font:700 26px/1.1 "Fredoka",sans-serif}
+.power p{margin:0 0 10px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.closebar{display:flex;justify-content:flex-end;margin-top:14px}
+.winner{font:700 clamp(30px,5vw,54px)/1.1 "Fredoka",sans-serif;margin:4px 0 10px}
+@media (max-width:860px){.level{grid-template-columns:1fr}.lvl{flex-direction:row;gap:10px;align-items:baseline}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.teams{grid-template-columns:1fr}.clock{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="26" fill="#ffd23f"/><circle cx="27" cy="27" r="20" fill="#ff5fa8"/><path d="M19 19l16 16M35 19L19 35" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+    <h1>Times Table Showdown 2</h1>
+    <div class="clock"><span aria-hidden="true">⏱</span><b id="gclock">15:00</b><button class="btn sm" type="button" id="gstart">Start</button><button class="btn sm" type="button" id="snd" aria-pressed="true">Sound on</button></div>
+  </header>
+  <div class="rule">Points only for a full sentence with the number in words: "He ran forty-two kilometres." &nbsp;÷ means divided by.</div>
+  <section class="teams" id="teams" aria-label="Scoreboard"></section>
+  <section id="board" aria-label="Question tiles"></section>
+  <div class="foot">
+    <span>Some tiles hide a power-up! Each question has its own countdown.</span>
+    <span class="gap"></span><span id="left"></span>
+    <button class="btn ghost" id="resetBtn" type="button">New game</button>
+    <span id="resetAsk" hidden class="row"><b>Start again?</b><button class="btn red" id="resetYes" type="button">Yes</button><button class="btn ghost" id="resetNo" type="button">No</button></span>
+  </div>
+</div>
+<div class="overlay" id="overlay" hidden><div class="qcard" id="qcard" role="dialog" aria-modal="true" aria-labelledby="qtext"></div></div>
+
+<script>
+{
+const Q=[["easy", "7 × 8", 56, "", ""], ["easy", "6 × 9", 54, "", ""], ["easy", "? × 6 = 42", 7, "", "___ times six is forty-two."], ["easy", "Sara bought 7 packs of stickers. Each pack had 6 stickers. How many stickers did she buy?", 42, "stickers", "She bought ___ stickers."], ["easy", "48 ÷ 6", 8, "", ""], ["easy", "8 × 8", 64, "", ""], ["easy", "The teacher gave 9 boxes of pencils to the class. Each box had 5 pencils. How many pencils did she give?", 45, "pencils", "She gave ___ pencils."], ["easy", "12 × 4", 48, "", ""], ["medium", "12 × 6", 72, "", ""], ["medium", "11 × 8", 88, "", ""], ["medium", "? × 9 = 63", 7, "", "___ times nine is sixty-three."], ["medium", "Ben ran 3 kilometres every day for 2 weeks. How far did he run?", 42, "kilometres", "He ran ___ kilometres."], ["medium", "84 ÷ 7", 12, "", ""], ["medium", "Eight friends shared 96 cookies equally. How many cookies did each friend get?", 12, "cookies", "Each friend got ___ cookies."], ["medium", "9 × 9", 81, "", ""], ["medium", "The class read for 25 minutes every day for 4 days. How many minutes did they read?", 100, "minutes", "They read for ___ minutes."], ["hard", "14 × 6", 84, "", ""], ["hard", "16 × 5", 80, "", ""], ["hard", "? × 12 = 132", 11, "", "___ times twelve is one hundred and thirty-two."], ["hard", "A football team scored 4 goals in each of 9 matches. Then they scored 7 goals in the final. How many goals did they score?", 43, "goals", "They scored ___ goals."], ["hard", "108 ÷ 9", 12, "", ""], ["hard", "Tickets cost 15 dirhams each. Dad bought 6 tickets and paid with 100 dirhams. How much change did he get?", 10, "dirhams", "He got ___ dirhams change."], ["hard", "12 × 12", 144, "", ""], ["hard", "A hotel has 7 floors. Each floor has 12 rooms. How many rooms are there?", 84, "rooms", "There are ___ rooms."], ["veryhard", "25 × 8", 200, "", ""], ["veryhard", "13 × 9", 117, "", ""], ["veryhard", "144 students went on a trip in 12 buses, the same number on each bus. At the first stop, 3 students got off each bus. How many students were left on each bus?", 9, "students", "There were ___ students left on each bus."], ["veryhard", "Grandma baked 4 trays of cookies with 15 cookies on each tray. The children ate 23 cookies. How many cookies were left?", 37, "cookies", "There were ___ cookies left."], ["veryhard", "18 × 6", 108, "", ""], ["veryhard", "A phone game gives 12 points for each level. Motaz finished 9 levels, then he lost 20 points. How many points did he have?", 88, "points", "He had ___ points."]];
+const CLIPS={};
+const SFX={"bell": ["vip-showdown-audio/sfx_bell_1.mp3", "vip-showdown-audio/sfx_bell_2.mp3"], "cheer": ["vip-showdown-audio/sfx_cheer_1.mp3", "vip-showdown-audio/sfx_cheer_2.mp3"], "laugh": ["vip-showdown-audio/sfx_laugh_1.mp3", "vip-showdown-audio/sfx_laugh_2.mp3"]};
+const LV={easy:{name:"Easy",pts:10,sec:20},medium:{name:"Medium",pts:20,sec:25},hard:{name:"Hard",pts:30,sec:35},veryhard:{name:"Very hard",pts:50,sec:50}};
+const POWERS={3:"steal",10:"double",17:"gift",21:"bonus",26:"double"};
+const PW={double:["Double points!","This tile's points are doubled."],steal:["Steal!","Take 20 points from another team."],gift:["Be kind!","Give 20 of your points to another team."],bonus:["Bonus!","+30 extra points."]};
+const COLORS=["var(--t1)","var(--t2)","var(--t3)"];
+const ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+const words=n=>n<20?ONES[n]:n<100?TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:""):ONES[Math.floor(n/100)]+" hundred"+(n%100?" and "+words(n%100):"");
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fresh=()=>({names:["Layan","Lien","Motaz"],scores:[0,0,0],used:[],turn:0,clock:900,sound:true});
+let S=fresh();
+function load(){try{const r=JSON.parse(localStorage.getItem("tts3")||"null");if(r&&r.scores)S=Object.assign(fresh(),r);}catch(e){}}
+function save(){try{localStorage.setItem("tts3",JSON.stringify(S));}catch(e){}}
+/* commentary */
+const voice=new Audio();
+function say(key){if(!S.sound)return;const k=Array.isArray(key)?key[Math.floor(Math.random()*key.length)]:key;const L=CLIPS[k];if(!L||!L.length)return;try{voice.pause();voice.src=L[Math.floor(Math.random()*L.length)];const p=voice.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function fx(k,vol){const L=SFX[k];if(!S.sound||!L||!L.length)return;try{const a=new Audio(L[Math.floor(Math.random()*L.length)]);a.volume=vol||1;const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+const later=(ms,fn)=>setTimeout(fn,ms);
+const cheer=t=>{fx("cheer",.85);later(900,()=>say(["correct"+t+"a","correct"+t+"b"]));},tease=t=>{fx("laugh");later(2300,()=>say(["wrong"+t+"a","wrong"+t+"b"]));};
+/* game clock */
+let gTimer=null;
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function drawClock(){const b=document.getElementById("gclock");b.textContent=fmt(Math.max(0,S.clock));b.classList.toggle("low",S.clock<=60);document.getElementById("gstart").textContent=gTimer?"Pause":(S.clock<900&&S.clock>0?"Resume":"Start");}
+function toggleClock(){if(gTimer){clearInterval(gTimer);gTimer=null;drawClock();return;}if(S.clock<=0)return;if(S.clock===900)say("start");
+  gTimer=setInterval(()=>{S.clock--;save();drawClock();if(S.clock<=0){clearInterval(gTimer);gTimer=null;drawClock();say("timesup");showWinner(true);}},1000);drawClock();}
+document.getElementById("gstart").addEventListener("click",toggleClock);
+const sndBtn=document.getElementById("snd");
+function drawSnd(){sndBtn.textContent=S.sound?"Sound on":"Sound off";sndBtn.setAttribute("aria-pressed",S.sound);}
+sndBtn.addEventListener("click",()=>{S.sound=!S.sound;if(!S.sound)voice.pause();save();drawSnd();});
+/* board */
+const teamsEl=document.getElementById("teams"),boardEl=document.getElementById("board"),ov=document.getElementById("overlay"),card=document.getElementById("qcard");
+function renderTeams(){
+  teamsEl.innerHTML=S.names.map((n,i)=>`<div class="team${S.turn===i?" turn":""}" style="background:color-mix(in srgb,${COLORS[i]} 32%,var(--bg2))">
+    <div><div class="turnlbl">${S.turn===i?"Your turn!":""}</div><input id="name${i}" value="${esc(n)}" aria-label="Team ${i+1} name"></div>
+    <div class="score" id="score${i}">${S.scores[i]}</div>
+    <div class="adj"><button type="button" data-t="${i}" data-d="-10">−10</button><button type="button" data-t="${i}" data-d="10">+10</button><button type="button" data-turn="${i}">Their turn</button></div></div>`).join("");
+  S.names.forEach((_,i)=>document.getElementById("name"+i).addEventListener("input",e=>{S.names[i]=e.target.value;save();}));
+}
+function renderBoard(){
+  boardEl.innerHTML=Object.keys(LV).map(lv=>{const idx=Q.map((q,i)=>q[0]===lv?i:-1).filter(i=>i>=0);
+    return `<div class="level"><div class="lvl" style="background:var(--${lv})"><b>${LV[lv].name}</b><span>${LV[lv].pts} points · ${LV[lv].sec} s</span></div>
+    <div class="tiles">${idx.map(i=>{const u=S.used.includes(i);return `<button type="button" class="tile${u?" used":""}" id="tile${i}" data-i="${i}" style="background:var(--${lv})">${i+1}<small>${u?"done":Q[i][3]?"word problem":"numbers"}</small></button>`;}).join("")}</div></div>`;}).join("");
+  const left=Q.length-S.used.length;document.getElementById("left").textContent=left?`${left} tiles left`:"";
+}
+function render(){renderTeams();renderBoard();drawClock();drawSnd();}
+teamsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){S.scores[+b.dataset.t]+=+b.dataset.d;}
+  if(b.dataset.turn!==undefined)S.turn=+b.dataset.turn;
+  save();renderTeams();});
+boardEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;const i=+b.dataset.i;if(S.used.includes(i))return;openQ(i);});
+/* question card */
+let cur=null,qTimer=null;
+function stopQ(){if(qTimer){clearInterval(qTimer);qTimer=null;}}
+function openQ(i){const lv=LV[Q[i][0]];cur={i,step:"ask",left:lv.sec};drawCard();ov.hidden=false;
+  qTimer=setInterval(()=>{cur.left--;const t=document.getElementById("qtimer");if(t){t.textContent=Math.max(0,cur.left);t.classList.toggle("low",cur.left<=5);}
+    if(cur.left<=0){stopQ();say("timesup");if(cur.step==="ask"){cur.step="reveal";cur.timeup=true;drawCard();}}},1000);
+  const s=document.getElementById("showBtn");s&&s.focus();}
+function closeQ(){stopQ();ov.hidden=true;cur=null;render();}
+function drawCard(){
+  const [lv,q,n,unit,frame]=Q[cur.i],L=LV[lv],w=words(n);
+  let h=`<div class="qhead"><span class="qnum" style="background:var(--${lv})">${cur.i+1}</span><span>${L.name} · ${L.pts} points · ${unit?"Word problem":"Numbers"}</span>
+    ${cur.step==="ask"?`<span class="timer${cur.left<=5?" low":""}" id="qtimer" aria-live="off">${cur.left}</span>`:""}</div>
+  <div class="qtext" id="qtext">${esc(q)}${unit||q.includes("?")?"":" = ?"}</div>`;
+  if(cur.step==="ask"){h+=`<div class="row"><button class="btn sun" id="showBtn" type="button">Show answer</button><button class="btn" style="background:#eef1fb" id="cancelBtn" type="button">Back to board</button></div>`;}
+  else{
+    h+=`<div class="ans"><div class="big">${n}${unit?" "+esc(unit):""}</div><div class="words">${w}${unit?" "+esc(unit):""}</div>
+      <div class="say">Say it: <b>${esc(cap(frame?frame.replace("___",w):q.replace(" × "," times ").replace(" ÷ "," divided by ").replace(/\d+/g,d=>words(+d))+" is "+w+"."))}</b></div></div>`;
+    if(cur.timeup&&cur.step==="reveal")h+=`<div class="msg">Time's up!</div>`;
+    if(cur.step==="reveal"){
+      h+=`<div class="who"><b>Was ${esc(S.names[S.turn])} right?</b><button type="button" class="btn ok" id="rightBtn">Correct ✓</button><button type="button" class="btn red" id="wrongBtn">Wrong ✗</button></div>`;
+    } else if(cur.step==="steal"){
+      h+=`<div class="msg">Can another team answer?</div><div class="who">${S.names.map((nm,t)=>t===S.turn?"":`<button type="button" class="tb" id="st${t}" data-steal="${t}" style="background:${COLORS[t]}">${esc(nm)} got it!</button>`).join("")}<button type="button" class="tb" id="stNone" data-steal="-1" style="background:#8a94b8">Nobody</button></div>`;
+    } else if(cur.step==="power"){
+      const p=POWERS[cur.i],[title,desc]=PW[p];
+      h+=`<div class="power"><h3>Power-up: ${title}</h3><p>${desc}</p>`;
+      if(p==="steal"||p==="gift")h+=`<div class="row">${S.names.map((nm,t)=>t===cur.winner?"":`<button type="button" class="btn" id="pt${t}" data-target="${t}">${p==="steal"?"Steal from":"Give to"} ${esc(nm)}</button>`).join("")}</div>`;
+      else h+=`<button type="button" class="btn" id="pOk">Yay!</button>`;
+      h+=`</div>`;
+    } else if(cur.step==="done"){h+=`<div class="closebar"><button type="button" class="btn sun" id="doneBtn">Back to board</button></div>`;}
+  }
+  card.innerHTML=h;
+  if(cur.step==="done"){const d=document.getElementById("doneBtn");d&&d.focus();}
+}
+function award(t){cur.winner=t;S.scores[t]+=LV[Q[cur.i][0]].pts;cheer(t);
+  const pw=POWERS[cur.i];
+  if(pw){cur.step="power";save();renderTeams();setTimeout(()=>say(pw),2600);drawCard();return;}
+  finishTile();}
+function finishTile(){S.used.push(cur.i);S.turn=(S.turn+1)%3;save();
+  if(S.used.length===Q.length){showWinner(false);return;}
+  cur.step="done";drawCard();renderTeams();renderBoard();}
+card.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)return;
+  if(b.id==="showBtn"){stopQ();cur.step="reveal";drawCard();return;}
+  if(b.id==="cancelBtn"||b.id==="doneBtn"){closeQ();return;}
+  if(b.id==="rightBtn"){award(S.turn);return;}
+  if(b.id==="wrongBtn"){tease(S.turn);cur.step="steal";drawCard();return;}
+  if(b.dataset.steal!==undefined){const t=+b.dataset.steal;if(t<0){fx("laugh");later(2300,()=>say("nobody"));finishTile();}else award(t);return;}
+  if(b.id==="pOk"){const p=POWERS[cur.i];if(p==="double")S.scores[cur.winner]+=LV[Q[cur.i][0]].pts;if(p==="bonus")S.scores[cur.winner]+=30;finishTile();return;}
+  if(b.dataset.target!==undefined){const t=+b.dataset.target,p=POWERS[cur.i];
+    if(p==="steal"){S.scores[t]-=20;S.scores[cur.winner]+=20;}else{S.scores[cur.winner]-=20;S.scores[t]+=20;}finishTile();}
+});
+function showWinner(timeUp){
+  stopQ();if(gTimer){clearInterval(gTimer);gTimer=null;}
+  const max=Math.max(...S.scores),wi=S.scores.map((s,i)=>s===max?i:-1).filter(i=>i>=0);
+  later(timeUp?1800:0,()=>fx("bell"));setTimeout(()=>say(wi.length>1?"tie":"winner"+wi[0]),timeUp?4200:2400);
+  card.innerHTML=`<div class="qhead"><span>${timeUp?"Time's up! Game over!":"Game over!"}</span></div><div class="winner">${wi.length>1?"It's a tie: "+wi.map(i=>esc(S.names[i])).join(" and "):esc(S.names[wi[0]])+" wins!"}</div>
+  <div class="ans">${S.names.map((n,i)=>`<div class="words" style="color:var(--dark)">${esc(n)}: ${S.scores[i]} points</div>`).join("")}</div>
+  <div class="closebar"><button type="button" class="btn sun" id="doneBtn">Back to board</button></div>`;
+  cur={i:-1,step:"over"};ov.hidden=false;save();renderTeams();renderBoard();drawClock();
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden&&cur&&["ask","done","over"].includes(cur.step))closeQ();});
+const rb=document.getElementById("resetBtn"),ra=document.getElementById("resetAsk");
+rb.addEventListener("click",()=>{rb.hidden=true;ra.hidden=false;});
+document.getElementById("resetNo").addEventListener("click",()=>{ra.hidden=true;rb.hidden=false;});
+document.getElementById("resetYes").addEventListener("click",()=>{const names=S.names.slice(),snd=S.sound;if(gTimer){clearInterval(gTimer);gTimer=null;}S=fresh();S.names=names;S.sound=snd;save();ra.hidden=true;rb.hidden=false;render();});
+function start(d){if(d&&d.scores)S=Object.assign(fresh(),d);else load();render();}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
