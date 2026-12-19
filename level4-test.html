@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Level 4 Official Test — iEnglish Language Institute</title>
+<title>Level 4 Official Test</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{--navy:#1B2A4A;--teal:#1A7A7A;--gold:#C9A84C;--orange:#E07B39;--red:#c0392b;--bg:#f0f4f8;--line:#e8ecf0}
@@ -136,7 +136,7 @@ h3.sub{font-size:15px;padding:16px 22px 10px;color:var(--navy)}
 <body>
 <div class="header">
   <div class="hrow">
-    <div><div class="institute">iENGLISH LANGUAGE INSTITUTE</div><h1>Level 4 — Official Test</h1></div>
+    <div><div class="institute">LEVEL 4</div><h1>Official Test</h1></div>
     <div class="timer" id="timer" hidden><span class="lbl">TIME LEFT</span><span class="t" id="timerT">90:00</span></div>
   </div>
   <div class="pwrap" id="pwrap" hidden><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div class="progress-text"><span id="progressText">0 of 42 answered</span><span id="saveText"></span></div></div>
@@ -346,7 +346,7 @@ function showResult(r){
   var bars=["L","V","G","S","R","W"].map(function(k){var s=r.sections[k];var sc=s.score;return '<div class="bar"><div class="lab">'+s.name+'<span>'+(sc==null?"pending":sc+" / "+s.max)+'</span></div><div class="tr"><i style="width:'+(sc==null?0:Math.round(sc/s.max*100))+'%"></i></div></div>'}).join("");
   var w=r.writing,crit=r.pending?'<div class="crit"><div class="c"><div class="h">Writing<span>pending</span></div><p>Your writing could not be marked automatically. Your teacher will mark it.</p></div></div>':
     '<div class="crit">'+CRIT.map(function(c){var x=w[c[0]];return '<div class="c"><div class="h"><span style="color:var(--navy)">'+c[1]+'<span class="dots">'+[1,2,3].map(function(i){return '<i class="'+(i<=x.score?"on":"")+'"></i>'}).join("")+'</span></span><span>'+x.score+' / 3</span></div><p>'+esc(x.feedback)+'</p></div>'}).join("")+(w.overall?'<div class="c" style="background:#f6f8fb"><div class="h">Overall comment</div><p>'+esc(w.overall)+'</p></div>':"")+'</div>';
-  $("#resultArea").innerHTML='<div class="card"><div class="res-top"><div class="inst">iENGLISH LANGUAGE INSTITUTE · LEVEL 4 OFFICIAL TEST</div><h2>Your result</h2><div class="who">'+esc(r.name)+' · '+esc(r.date)+'</div>'+
+  $("#resultArea").innerHTML='<div class="card"><div class="res-top"><div class="inst">LEVEL 4 OFFICIAL TEST</div><h2>Your result</h2><div class="who">'+esc(r.name)+' · '+esc(r.date)+'</div>'+
     '<div class="score" style="--p:'+pct+'"><div><b>'+r.total+'</b><span>out of '+(r.pending?"41 + writing":"50")+'</span></div></div>'+
     '<div class="res-meta"><span>⏱️ Time taken: '+mmss(r.timeTakenSec)+'</span><span>🔁 Attempt '+r.attempt+(r.maxAttempts?' of '+r.maxAttempts:'')+'</span>'+(r.auto?'<span>⏰ Submitted when time ran out</span>':'')+'</div></div>'+
     '<h3 class="sub">Score by section</h3><div class="bars">'+bars+'</div>'+
@@ -380,7 +380,7 @@ function pdf(r){
   var navy=[27,42,74],teal=[26,122,122],gold=[201,168,76],grey=[100,106,118];
   function t(s){return String(s==null?"":s).replace(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2026]/g,"")}
   doc.setFillColor.apply(doc,navy);doc.rect(0,0,W,34,"F");
-  doc.setTextColor.apply(doc,gold);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("iENGLISH LANGUAGE INSTITUTE",M,12);
+  doc.setTextColor.apply(doc,gold);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("LEVEL 4",M,12);
   doc.setTextColor(255,255,255);doc.setFontSize(18);doc.text("Level 4 Official Test - Result Report",M,22);
   doc.setFontSize(9);doc.setFont("helvetica","normal");doc.text("Generated "+t(r.date),M,29);
   y=44;
