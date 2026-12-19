@@ -354,8 +354,8 @@ function showResult(r){
     (r.writingText?'<div class="wtext">'+esc(r.writingText)+'</div>':'')+
     '<h3 class="sub">Your answers</h3><div class="ans">'+ansHtml(r)+'</div>'+
     '<div class="vbox" style="border-style:solid;border-color:#bcd9d9">✅ Your result has been sent to your teacher. Download your PDF report below and keep it.</div>'+
-    '<div class="actions"><button class="btn gold" id="pdfBtn" type="button">⬇ Download PDF report</button></div></div>';
-  $("#resultArea").hidden=false;$("#pdfBtn").onclick=function(){pdf(r)};window.scrollTo(0,0);
+    '<div class="actions"><button class="btn gold" id="pdfBtn" type="button">⬇ Download PDF report</button><button class="btn ghost" id="retakeBtn" type="button">↻ Take the test again</button></div></div>';
+  $("#resultArea").hidden=false;$("#pdfBtn").onclick=function(){pdf(r)};$("#retakeBtn").onclick=retake;window.scrollTo(0,0);
 }
 
 function qText(n){return String(QS[n].t).replace(/<br>/g," / ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/\s+/g," ").trim()}
@@ -364,6 +364,14 @@ function ansHtml(r){
   return ["L","V","G","S","R"].map(function(k){var s=r.sections[k];
     return '<h4>'+s.name+'<span>'+s.score+' / '+s.max+'</span></h4>'+r.detail.filter(function(d){return d.sec===k}).map(function(d){
       return '<div class="r '+(d.ok?"ok":"no")+'"><span class="n">'+d.n+'</span><span class="q">'+esc(qText(d.n)).replace(/_{3,}/g,'<span class="gs"></span>')+'</span><span class="a"><span>Your answer: <b class="y">'+esc(d.given||"(no answer)")+'</b></span>'+(d.ok?'<span class="c">✓ Correct</span>':'<span class="c">Correct answer: <b>'+esc(d.correct)+'</b></span>')+'</span></div>'}).join("")}).join("");
+}
+function retake(){
+  var name=S&&S.name||"",email=S&&S.email||"";
+  S=null;try{localStorage.removeItem(STORE)}catch(e){}
+  submitting=false;warned={};
+  $("#resultArea").hidden=true;$("#resultArea").innerHTML="";$("#sections").innerHTML="";$("#alertBox").hidden=true;$("#submitBtn").disabled=false;
+  $("#startBtn").textContent="▶ Start the test";$("#startBtn").disabled=false;var m=$("#startMsg");m.hidden=true;m.className="msg err";
+  $("#studentName").value=name;$("#studentEmail").value=email;$("#startCard").hidden=false;window.scrollTo(0,0);
 }
 /* ---------- PDF report ---------- */
 function pdf(r){
@@ -437,9 +445,7 @@ function pdf(r){
 $("#startBtn").onclick=begin;$("#submitBtn").onclick=trySubmit;
 $("#studentEmail").addEventListener("keydown",function(e){if(e.key==="Enter")begin()});
 var prev=load();
-if(prev&&prev.result){S=prev;showResult(prev.result);
-  var again=document.createElement("div");again.className="center";again.innerHTML='<button class="btn ghost" type="button">Start a new attempt</button>';
-  again.firstChild.onclick=function(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()};$("#resultArea").appendChild(again);}
+if(prev&&prev.result){S=prev;showResult(prev.result);}
 else if(prev&&prev.sid){$("#studentName").value=prev.name||"";$("#studentEmail").value=prev.email||"";
   var m=$("#startMsg");m.className="msg warn";m.innerHTML="You have a test in progress. Press <b>Start the test</b> to continue.";m.hidden=false;
   $("#startBtn").textContent="▶ Continue my test";}
