@@ -61,6 +61,7 @@ button{font-family:inherit}
 .q-title .sub{display:block;color:#666;font-size:13.5px;font-weight:500}
 .q-title em{color:#999}
 .q-num{color:var(--teal);font-weight:700;margin-right:4px}
+.gs{display:inline-block;width:3.4em;height:1.1em;background:#d5dde8;border-radius:6px;vertical-align:-.2em;margin:0 3px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--line);border-radius:8px;cursor:pointer;transition:all .15s;font-size:14px;color:#333}
 .option:hover{border-color:var(--teal);background:#f0fafa}
@@ -212,7 +213,7 @@ function shuffled(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=M
 
 /* ---------- render ---------- */
 function qHtml(n,opts){
-  var q=QS[n];var t=q.t.replace(/<br>\s*<span[^>]*>(.*?)<\/span>/,'<span class="sub">$1</span>');
+  var q=QS[n];var t=q.t.replace(/<br>\s*<span[^>]*>(.*?)<\/span>/,'<span class="sub">$1</span>').replace(/_{3,}/g,'<span class="gs" aria-label="gap"></span>');
   return '<div class="question" id="q'+n+'"><div class="q-title"><span class="q-num">'+n+'.</span>'+t+'</div><div class="options" role="radiogroup" aria-label="Question '+n+'">'+
     opts.map(function(o){return '<label class="option"><input type="radio" name="q'+n+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'}).join("")+'</div></div>';
 }
@@ -363,7 +364,7 @@ function ansHtml(r){
   if(!r.detail)return "";
   return ["L","V","G","S","R"].map(function(k){var s=r.sections[k];
     return '<h4>'+s.name+'<span>'+s.score+' / '+s.max+'</span></h4>'+r.detail.filter(function(d){return d.sec===k}).map(function(d){
-      return '<div class="r '+(d.ok?"ok":"no")+'"><span class="n">'+d.n+'</span><span class="q">'+esc(qText(d.n))+'</span><span class="a"><span>Your answer: <b class="y">'+esc(d.given||"(no answer)")+'</b></span>'+(d.ok?'<span class="c">✓ Correct</span>':'<span class="c">Correct answer: <b>'+esc(d.correct)+'</b></span>')+'</span></div>'}).join("")}).join("");
+      return '<div class="r '+(d.ok?"ok":"no")+'"><span class="n">'+d.n+'</span><span class="q">'+esc(qText(d.n)).replace(/_{3,}/g,'<span class="gs"></span>')+'</span><span class="a"><span>Your answer: <b class="y">'+esc(d.given||"(no answer)")+'</b></span>'+(d.ok?'<span class="c">✓ Correct</span>':'<span class="c">Correct answer: <b>'+esc(d.correct)+'</b></span>')+'</span></div>'}).join("")}).join("");
 }
 /* ---------- PDF report ---------- */
 function pdf(r){
