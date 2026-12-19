@@ -354,7 +354,10 @@ window.addEventListener("beforeunload",function(e){if(S&&!S.result&&!$("#testAre
 /* ---------- result ---------- */
 function mmss(s){s=Math.round(s||0);return Math.floor(s/60)+" min "+("0"+s%60).slice(-2)+" s"}
 var CRIT=[["grammar","Grammar"],["vocabulary","Vocabulary"],["mechanics","Punctuation, spelling & capitalization"]];
+function cleanW(r){var w=r&&r.writing;if(!w)return r;var f=function(x){return String(x==null?"":x).replace(/\\(["'])/g,"$1")};
+  CRIT.forEach(function(c){if(w[c[0]])w[c[0]].feedback=f(w[c[0]].feedback)});if(w.overall)w.overall=f(w.overall);return r}
 function showResult(r){
+  cleanW(r);
   $("#toast").hidden=true;$("#startCard").hidden=true;$("#testArea").hidden=true;$("#timer").hidden=true;$("#pwrap").hidden=true;
   var pct=Math.round(r.total/(r.pending?41:50)*100);
   var bars=["L","V","G","S","R","W"].map(function(k){var s=r.sections[k];var sc=s.score;return '<div class="bar"><div class="lab">'+s.name+'<span>'+(sc==null?"pending":sc+" / "+s.max)+'</span></div><div class="tr"><i style="width:'+(sc==null?0:Math.round(sc/s.max*100))+'%"></i></div></div>'}).join("");
@@ -419,7 +422,8 @@ function pdf(r){
   if(r.pending){doc.setTextColor.apply(doc,navy);doc.setFontSize(10.5);doc.text("Your writing will be marked by your teacher.",M,y+5);y+=12}
   else{
     CRIT.map(function(c){return [c[1],r.writing[c[0]]]}).concat(r.writing.overall?[["Overall comment",{feedback:r.writing.overall}]]:[]).forEach(function(x){
-      var lines=doc.splitTextToSize(t(x[1].feedback),W-2*M-8),h=8+lines.length*4.6;
+      doc.setFont("helvetica","normal");doc.setFontSize(9.8);
+      var lines=doc.splitTextToSize(t(x[1].feedback),W-2*M-10),h=8+lines.length*4.6;
       if(y+h>270){doc.addPage();y=20}
       doc.setDrawColor(220,226,234);doc.setLineWidth(.3);doc.roundedRect(M,y,W-2*M,h,2,2);
       doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor.apply(doc,navy);doc.text(x[0],M+4,y+5.5);
