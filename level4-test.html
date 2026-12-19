@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Level 4 Official Test — iEnglish Language Institute</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--navy:#1B2A4A;--teal:#1A7A7A;--gold:#C9A84C;--orange:#E07B39;--red:#c0392b;--bg:#f0f4f8;--line:#e8ecf0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--navy);-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button{font-family:inherit}
+.header{background:var(--navy);padding:14px max(16px,env(safe-area-inset-left)) 12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:790px;margin:0 auto}
+.institute{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:3px}
+.header h1{color:#fff;font-size:18px}
+.timer{flex:none;display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.1);border:2px solid var(--gold);border-radius:12px;padding:5px 14px;min-width:104px}
+.timer .lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--gold)}
+.timer .t{font:700 22px/1.1 ui-monospace,'Cascadia Mono',Consolas,monospace;color:#fff;font-variant-numeric:tabular-nums}
+.timer.warn{border-color:var(--orange);background:rgba(224,123,57,.18)}.timer.warn .lbl{color:#ffb27c}
+.timer.crit{border-color:#ff6b5b;background:rgba(192,57,43,.35);animation:pulse 1s infinite}.timer.crit .lbl{color:#ffb3aa}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,107,91,.25)}}
+.pwrap{max-width:790px;margin:10px auto 0}
+.progress-bar{background:rgba(255,255,255,.2);border-radius:10px;height:6px}
+.progress-fill{background:var(--gold);height:6px;border-radius:10px;transition:width .4s;width:0}
+.progress-text{color:rgba(255,255,255,.75);font-size:11px;margin-top:4px;display:flex;justify-content:space-between;gap:8px}
+.container{max-width:790px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 40px}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:20px;overflow:hidden}
+.pad{padding:22px}
+.start h2{font-size:20px;margin-bottom:6px}
+.rules{list-style:none;margin:14px 0 18px;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;background:#f6f8fb;border-radius:8px;padding:9px 12px}
+.rules b{color:var(--teal)}
+.field-label{font-size:12px;font-weight:700;margin:12px 0 5px}
+.name-input{width:100%;border:2px solid var(--line);border-radius:8px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--navy)}
+.name-input:focus{outline:none;border-color:var(--teal)}
+.hint{font-size:12px;color:#777;margin-top:4px}
+.msg{border-radius:8px;padding:11px 14px;margin:14px 0 0;font-size:13.5px;line-height:1.5}
+.msg.err{background:#fdecea;border:1px solid #f5c2bd;color:#8a1f14}
+.msg.warn{background:#fff3cd;border:1px solid #ffc107;color:#664d03}
+.btn{background:var(--navy);color:#fff;border:none;padding:14px 34px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--teal)}.btn:disabled{background:#999;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:var(--navy)}.btn.gold:hover{background:#d8ba65}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}.btn.ghost:hover{border-color:var(--teal);background:#f0fafa}
+.center{text-align:center}
+.section-header{background:var(--navy);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section-header h2{color:#fff;font-size:15px}
+.section-header span{color:var(--gold);font-size:12px;font-weight:700;white-space:nowrap}
+.part-header{background:var(--teal);padding:10px 20px}
+.part-header h3{color:#fff;font-size:13px}
+.part-header p{color:rgba(255,255,255,.85);font-size:12px;margin-top:2px;font-style:italic}
+.audio-player{background:#f0fafa;border:2px solid var(--teal);border-radius:10px;margin:14px 20px;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.audio-player audio{flex:1;min-width:220px;height:40px}
+.audio-label{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap}
+.question{padding:16px 20px;border-bottom:1px solid #f0f0f0;scroll-margin-top:130px}
+.question:last-child{border-bottom:none}
+.question.unanswered{box-shadow:inset 4px 0 0 var(--orange);background:#fffaf5}
+.q-title{font-size:14.5px;font-weight:600;margin-bottom:10px;line-height:1.5}
+.q-title .sub{display:block;color:#666;font-size:13.5px;font-weight:500}
+.q-title em{color:#999}
+.q-num{color:var(--teal);font-weight:700;margin-right:4px}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--line);border-radius:8px;cursor:pointer;transition:all .15s;font-size:14px;color:#333}
+.option:hover{border-color:var(--teal);background:#f0fafa}
+.option input{accent-color:var(--teal);width:17px;height:17px;flex:none;cursor:pointer}
+.option:has(input:checked){border-color:var(--teal);background:#e8f5f5;color:var(--navy);font-weight:600}
+.option input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.conv-box{background:#f8f9fa;border-radius:8px;padding:12px 16px;margin:14px 20px 8px;font-size:14px;line-height:1.95}
+.sp-a{color:var(--navy);font-weight:700}.sp-b{color:var(--teal);font-weight:700}
+.blank{display:inline-block;border-bottom:2px solid var(--navy);min-width:86px;text-align:center;font-weight:700;color:var(--orange);padding:0 4px;line-height:1.4}
+.blank.filled{color:var(--teal)}
+.wordbox{background:#EEF5F5;border:2px solid var(--teal);border-radius:8px;padding:10px 16px;margin:14px 20px 0;font-size:13.5px;color:var(--teal);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.wordbox b{color:var(--navy)}
+.wordbox span{background:#fff;border:1px solid #bcd9d9;border-radius:6px;padding:2px 10px;font-weight:700;color:var(--navy)}
+.article-box{background:#f8f9fa;border-left:4px solid var(--teal);margin:16px 20px;padding:14px 16px;border-radius:0 8px 8px 0;font-size:14px;line-height:1.7;color:#333}
+.article-box h4{color:var(--navy);font-size:15px;margin-bottom:8px}.article-box p+p{margin-top:10px}
+.writing-area{padding:4px 20px 18px}
+.writing-area textarea{width:100%;border:2px solid var(--line);border-radius:8px;padding:12px;font-size:14.5px;font-family:inherit;resize:vertical;min-height:220px;color:#333;line-height:1.6}
+.writing-area textarea:focus{outline:none;border-color:var(--teal)}
+.word-count{font-size:12px;color:#999;margin-top:4px;text-align:right;font-weight:700}
+.submit-section{text-align:center;padding:10px 0 30px}
+.submit-note{font-size:12.5px;color:#666;margin-top:10px}
+.overlay{position:fixed;inset:0;background:rgba(27,42,74,.9);z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px;text-align:center}
+.spinner{width:50px;height:50px;border:5px solid rgba(255,255,255,.3);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay .tx{color:#fff;font-size:16px;font-weight:700}.overlay .sm{color:rgba(255,255,255,.75);font-size:13px;max-width:360px;line-height:1.5}
+.dialog{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:24px;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.dialog h3{font-size:18px;margin-bottom:8px}.dialog p{font-size:14px;line-height:1.55;color:#444}
+.dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dialog .btn{padding:11px 20px;font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--navy);color:#fff;border:2px solid var(--gold);padding:11px 18px;border-radius:10px;font-size:14px;font-weight:600;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+/* results */
+.res-top{background:var(--navy);color:#fff;padding:26px 22px;text-align:center}
+.res-top .inst{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px}
+.res-top h2{font-size:20px;margin:6px 0 2px}.res-top .who{color:rgba(255,255,255,.8);font-size:13px}
+.score{width:150px;height:150px;border-radius:50%;margin:18px auto 6px;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.15) 0)}
+.score div{width:122px;height:122px;border-radius:50%;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score b{font-size:40px;line-height:1}.score span{font-size:13px;color:rgba(255,255,255,.75)}
+.res-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:12.5px;color:rgba(255,255,255,.8);margin-top:8px}
+.bars{padding:18px 22px;display:grid;gap:12px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:5px}
+.bar .lab span{color:var(--teal)}
+.bar .tr{height:10px;background:#edf1f5;border-radius:6px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.crit{display:grid;gap:10px;padding:0 22px 20px}
+.crit .c{border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+.crit .c .h{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}
+.crit .c .h span{color:var(--teal);white-space:nowrap}
+.crit .c p{font-size:13.5px;color:#444;line-height:1.5;margin-top:5px}
+.dots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.dots i{width:10px;height:10px;border-radius:50%;background:#dde3ea}.dots i.on{background:var(--gold)}
+.vbox{margin:0 22px 20px;background:#f6f8fb;border:2px dashed var(--gold);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6}
+.vbox code{font:700 15px ui-monospace,Consolas,monospace;color:var(--navy);letter-spacing:1px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 22px 24px}
+h3.sub{font-size:15px;padding:16px 22px 10px;color:var(--navy)}
+@media (max-width:560px){.header h1{font-size:15px}.timer{min-width:88px;padding:4px 10px}.timer .t{font-size:19px}.pad{padding:18px}.question{padding:14px 16px}.part-header,.section-header{padding-left:16px;padding-right:16px}.audio-player,.conv-box,.wordbox,.article-box{margin-left:16px;margin-right:16px}.writing-area{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="hrow">
+    <div><div class="institute">iENGLISH LANGUAGE INSTITUTE</div><h1>Level 4 — Official Test</h1></div>
+    <div class="timer" id="timer" hidden><span class="lbl">TIME LEFT</span><span class="t" id="timerT">90:00</span></div>
+  </div>
+  <div class="pwrap" id="pwrap" hidden><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div class="progress-text"><span id="progressText">0 of 42 answered</span><span id="saveText"></span></div></div>
+</div>
+
+<div class="container">
+  <!-- START -->
+  <div class="card start" id="startCard">
+    <div class="pad">
+      <h2>📝 Before you start</h2>
+      <ul class="rules">
+        <li>⏱️<span>You have <b>90 minutes</b>. The timer starts when you press <b>Start the test</b>. When the time ends, your test is <b>submitted automatically</b>.</span></li>
+        <li>📚<span>6 sections: Listening, Vocabulary, Grammar, Speaking, Reading and Writing. Total: <b>50 marks</b>.</span></li>
+        <li>🎧<span>You can play the listening recordings as many times as you need. Use headphones.</span></li>
+        <li>💾<span>Your answers are saved on this device. If the page closes, open the same link again and enter the same email to continue.</span></li>
+        <li>🔁<span>You can take this test <b>2 times</b> with the same email address.</span></li>
+      </ul>
+      <div class="field-label">Full name (in English letters)</div>
+      <input class="name-input" type="text" id="studentName" autocomplete="name" placeholder="Enter your full name" maxlength="80">
+      <div class="field-label">Email address</div>
+      <input class="name-input" type="email" id="studentEmail" autocomplete="email" placeholder="Enter your email address" maxlength="120">
+      <div class="msg err" id="startMsg" hidden></div>
+      <div class="center" style="margin-top:20px"><button class="btn" id="startBtn" type="button">▶ Start the test</button></div>
+    </div>
+  </div>
+
+  <!-- TEST -->
+  <div id="testArea" hidden>
+    <div class="card pad" style="padding:14px 18px;font-size:14px"><b id="whoName"></b> · <span id="whoEmail" style="color:#666"></span> · <span style="color:var(--teal);font-weight:700" id="whoAttempt"></span></div>
+    <div id="sections"></div>
+    <div class="msg warn" id="alertBox" hidden></div>
+    <div class="submit-section"><button class="btn" id="submitBtn" type="button">📨 Submit Test</button><div class="submit-note">Check your answers before you submit. You cannot change them after.</div></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultArea" hidden></div>
+</div>
+
+<div class="overlay" id="busy" hidden><div class="spinner"></div><div class="tx" id="busyT">Submitting your test…</div><div class="sm" id="busyS"></div></div>
+<div class="overlay" id="dlg" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgH"><h3 id="dlgH"></h3><p id="dlgP"></p><div class="row" id="dlgRow"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+var API="__API_URL__";
+var VERIFY_PAGE="https://ahmadmfadi98-prog.github.io/all-levels-homework/level4-test-verify.html";
+var SECTIONS=[{"id": "L", "name": "Listening", "max": 9, "parts": [{"h": "Part A", "p": "Listen to the conversation. Choose the correct answer.", "audio": "l4test-audio/partA.mp3", "qs": [1, 2, 3]}, {"h": "Part B", "p": "Listen to three conversations. Choose the correct word or phrase.", "audio": "l4test-audio/partB.mp3", "qs": [4, 5, 6]}, {"h": "Part C", "p": "Listen to the podcast. Choose the correct answer.", "audio": "l4test-audio/partC.mp3", "qs": [7, 8, 9]}]}, {"id": "V", "name": "Vocabulary", "max": 10, "parts": [{"h": "Part A", "p": "Choose the correct word to complete the sentence.", "qs": [10]}, {"h": "Part B", "p": "Choose the correct word or phrase to complete each conversation.", "qs": [11, 12, 13]}, {"h": "Parts C & D", "p": "Choose the correct word or phrase to complete each sentence.", "qs": [14, 15, 16, 17, 18, 19]}]}, {"id": "G", "name": "Grammar", "max": 10, "parts": [{"h": "Choose the correct answer.", "p": "", "qs": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "shuffle": true}]}, {"id": "S", "name": "Speaking", "max": 9, "parts": [{"h": "Part A", "p": "Choose the correct words or phrases from the box to complete the conversation.", "box": ["they say", "Anytime", "excellent quality"], "conv": [["A", "Hi, Maggie. What are you doing?"], ["B", "I'm shopping online."], ["A", "Oh. What are you looking for?"], ["B", "A new washing machine. Do you know any good ones?"], ["A", "Let me think … WashoWorld is very affordable. And I hear it's {30}."], ["B", "What about disadvantages?"], ["A", "Well, {31} it's quite large, but it's worth it."], ["B", "That's helpful. I appreciate it."], ["A", "{32}!"]], "qs": [30, 31, 32]}, {"h": "Part B", "p": "Choose the correct phrases from the box to complete the conversation.", "box": ["got a ticket", "I missed the", "You can say"], "conv": [["A", "Hey, Liam? It's Nicole. {33} 12:05 flight to Toronto."], ["B", "That's terrible. Is there another one?"], ["A", "Yes, luckily. I {34} on the 1:30."], ["B", "Thank goodness you got a seat."], ["A", "{35} that again!"]], "qs": [33, 34, 35]}, {"h": "Part C", "p": "Choose the correct words or phrases from the box to complete the conversation.", "box": ["like to pay", "pleasure", "size large"], "conv": [["A", "Excuse me. I like this V-neck sweater, but can I get it in a different size?"], ["B", "My {36}. Do you want a medium?"], ["A", "Yes, perfect. I'll take it. By the way, how much is that sleeveless blouse?"], ["B", "It's on sale … fifteen dollars."], ["A", "Great. I'll take {37}."], ["B", "Certainly. And how would you {38}: cash or credit?"], ["A", "Credit, please. Thanks a lot!"]], "qs": [36, 37, 38]}]}, {"id": "R", "name": "Reading", "max": 3, "parts": [{"h": "Read the article. Then answer the questions.", "p": "", "article": true, "qs": [39, 40, 41]}]}, {"id": "W", "name": "Writing", "max": 9, "parts": [{"h": "Choose ONE topic. Write 80–120 words.", "p": "", "writing": true, "qs": []}]}];
+var QS={"1": {"t": "Which person is in Atlanta?", "o": ["Jo", "Michael", "Adam", "Stella"]}, "2": {"t": "What does Adam have questions about?", "o": ["what Polish music to listen to", "what to do in Poland", "how to listen to music in Europe", "how to upload photos in Europe"]}, "3": {"t": "Why is Stella not using the internet on her phone?", "o": ["It's very slow.", "It's very expensive.", "She doesn't know how to do it.", "Her phone is broken."]}, "4": {"t": "[Conversation 1] The women's department is ___.", "o": ["on this floor", "on the first floor", "upstairs", "downstairs"]}, "5": {"t": "[Conversation 2] The men's shoe department is ___.", "o": ["on this floor", "on the top floor", "upstairs", "downstairs"]}, "6": {"t": "[Conversation 3] Small appliances are ___ of the store.", "o": ["in the basement", "on the third floor", "in the back", "in the front"]}, "7": {"t": "Which is the main topic of the podcast?", "o": ["changing fields of study", "changing careers", "starting your first career", "earning more money"]}, "8": {"t": "What type of job does Greg have now?", "o": ["fitness instructor", "accountant", "administrative assistant", "lawyer"]}, "9": {"t": "Which topic do they NOT discuss?", "o": ["work hours", "money", "experience", "vacation time"]}, "10": {"t": "My daughter's birthday is tomorrow. I want to ___ a video of the party.", "o": ["take", "make", "upload"]}, "11": {"t": "A: Was the flight ___ ?<br><span style=\"color:#666;font-size:13px\">B: No. The seats were really small.</span>", "o": ["boring", "scary", "comfortable", "scenic"]}, "12": {"t": "A: Can I have ___ to Mexico City, please?<br><span style=\"color:#666;font-size:13px\">B: Certainly sir. When do you want to come back?</span>", "o": ["a round-trip ticket", "a one-way ticket", "an aisle seat", "a window seat"]}, "13": {"t": "A: You need ___ before you can get on the plane, sir.<br><span style=\"color:#666;font-size:13px\">B: Oh, I see. Where do I get one?</span>", "o": ["an agent", "a boarding pass", "a gate", "a passenger"]}, "14": {"t": "I want to go to bed, but I can't find my ___.", "o": ["turtleneck", "sandals", "gloves", "nightgown"]}, "15": {"t": "Craig is going to a business meeting, but he doesn't have any ___ clothes.", "o": ["informal", "liberal", "formal", "inappropriate"]}, "16": {"t": "I love the ___. It's really big and the water looks so blue!", "o": ["athletic field", "swimming pool", "tennis court", "golf course"]}, "17": {"t": "I like to go ___ because I love sleeping outdoors.", "o": ["camping", "rock climbing", "mountain biking", "paddleboarding"]}, "18": {"t": "Brad wants to ___ before he's fifty.", "o": ["retire", "graduate", "move", "fall in love"]}, "19": {"t": "Everyone needs to ___ to this party.", "o": ["clean up afterwards", "set up the room", "send out invitations", "bring refreshments"]}, "20": {"t": "Where ___ next weekend?", "o": ["are you going", "did you go"]}, "21": {"t": "What day ___ the party?", "o": ["was", "were"]}, "22": {"t": "I ___ the music at the concert yesterday.", "o": ["didn't like", "don't like"]}, "23": {"t": "Where ___ that dress last week?", "o": ["did you buy", "do you buy"]}, "24": {"t": "A: It's your sister's birthday soon.<br><span style=\"color:#666;font-size:13px\">B: I know. I want to buy a new sweater for ___.</span>", "o": ["her", "she"]}, "25": {"t": "He has ___ chair in the office. <em style=\"color:#999\">(comfortable)</em>", "o": ["the most comfortable", "the more comfortable"]}, "26": {"t": "___ this evening? You look so tired. <em style=\"color:#999\">(work)</em>", "o": ["Do you have to work", "Are you have to work"]}, "27": {"t": "A: Dorothy wants to go to Switzerland, but it's expensive.<br><span style=\"color:#666;font-size:13px\">B: ___ somewhere less expensive, like Spain or Italy?</span>", "o": ["Could she go", "Could she goes"]}, "28": {"t": "___? <em style=\"color:#999\">(like / live / to / Where / would / you)</em>", "o": ["Where would you like to live", "Where you would like to live"]}, "29": {"t": "They ___ early tonight. <em style=\"color:#999\">(not finish)</em>", "o": ["aren't going to finish", "don't going to finish"]}, "30": {"t": "And I hear it's ___.", "o": ["they say", "Anytime", "excellent quality"]}, "31": {"t": "Well, ___ it's quite large, but it's worth it.", "o": ["they say", "Anytime", "excellent quality"]}, "32": {"t": "___!", "o": ["they say", "Anytime", "excellent quality"]}, "33": {"t": "___ 12:05 flight to Toronto.", "o": ["got a ticket", "I missed the", "You can say"]}, "34": {"t": "I ___ on the 1:30.", "o": ["got a ticket", "I missed the", "You can say"]}, "35": {"t": "___ that again!", "o": ["got a ticket", "I missed the", "You can say"]}, "36": {"t": "My ___.", "o": ["like to pay", "pleasure", "size large"]}, "37": {"t": "I'll take ___.", "o": ["like to pay", "pleasure", "size large"]}, "38": {"t": "How would you ___: cash or credit?", "o": ["like to pay", "pleasure", "size large"]}, "39": {"t": "An \"accommodation\" is a place where you can ___ for a few days or longer.", "o": ["sail", "stay", "eat"]}, "40": {"t": "If you \"escape\" from people, you ___ them.", "o": ["agree with", "meet up with", "go away from"]}, "41": {"t": "If you are a \"sightseer\", you are a ___.", "o": ["tourist", "photographer", "salesperson"]}};
+var TOPICS=["a. In your opinion, where is a better life? Dubai or Sharjah?", "b. \"Watching movies at home is better than going to the cinema\" — agree or disagree?", "c. Social media is a very negative tool. What do you think?"];
+var ARTICLE="<h4>Cruises can be a hassle</h4>\n<p>Many people dream about taking a cruise. It's a chance to see beautiful parts of the world, eat delicious food, and meet new people. Many people save money for years so they can take one of these cruises, because it is very expensive. But things aren't always so great on a cruise. There can be many hassles.</p>\n<p>To begin with, think about the <strong>accommodation</strong>. The rooms on a cruise ship are usually very small. There isn't a lot of space for all your luggage, and it's difficult to move around the room if there are two of you staying in it.</p>\n<p>Then there are the people. You can't <strong>escape</strong> from them! And that's the other problem with cruises — it's a very small town that you can't leave very often.</p>\n<p>When you do leave the ship, there are thousands of <strong>sightseers</strong> who arrive in a city at the same time. Cruises are expensive — and they may not be worth it!</p>";
+var TOTAL_ITEMS=42, STORE="l4test_v1";
+
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var S=null, tick=null, submitting=false, warned={};
+function load(){try{return JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){return null}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));$("#saveText").textContent="✓ Saved"}catch(e){$("#saveText").textContent=""}}
+function now(){return Date.now()+(S&&S.offset||0)}
+
+function api(body){
+  return fetch(API,{method:"POST",body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
+}
+function busy(on,t,s){$("#busy").hidden=!on;if(t)$("#busyT").textContent=t;$("#busyS").textContent=s||""}
+function toast(t,ms){var el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true},ms||5000)}
+function dialog(title,text,buttons){
+  $("#dlgH").textContent=title;$("#dlgP").innerHTML=text;var row=$("#dlgRow");row.innerHTML="";
+  buttons.forEach(function(b){var x=document.createElement("button");x.type="button";x.className="btn "+(b.cls||"");x.textContent=b.label;x.onclick=function(){$("#dlg").hidden=true;b.fn&&b.fn()};row.appendChild(x)});
+  $("#dlg").hidden=false;row.lastChild&&row.lastChild.focus();
+}
+
+/* ---------- seeded shuffle for grammar options ---------- */
+function rng(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%100000)/100000}}
+function shuffled(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- render ---------- */
+function qHtml(n,opts){
+  var q=QS[n];var t=q.t.replace(/<br>\s*<span[^>]*>(.*?)<\/span>/,'<span class="sub">$1</span>');
+  return '<div class="question" id="q'+n+'"><div class="q-title"><span class="q-num">'+n+'.</span>'+t+'</div><div class="options" role="radiogroup" aria-label="Question '+n+'">'+
+    opts.map(function(o){return '<label class="option"><input type="radio" name="q'+n+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'}).join("")+'</div></div>';
+}
+function render(){
+  var r=rng(S.sid),h="";
+  SECTIONS.forEach(function(sec,si){
+    h+='<div class="card section" id="sec-'+sec.id+'"><div class="section-header"><h2>Section '+(si+1)+': '+sec.name+'</h2><span>'+sec.max+' marks</span></div>';
+    sec.parts.forEach(function(p){
+      h+='<div class="part-header"><h3>'+esc(p.h)+'</h3>'+(p.p?'<p>'+esc(p.p)+'</p>':'')+'</div>';
+      if(p.audio)h+='<div class="audio-player"><span class="audio-label">🎧 '+esc(p.h)+'</span><audio controls preload="none" controlsList="nodownload" src="'+p.audio+'"></audio></div>';
+      if(p.box)h+='<div class="wordbox">📦 <b>Word box:</b>'+p.box.map(function(w){return '<span>'+esc(w)+'</span>'}).join("")+'</div>';
+      if(p.conv)h+='<div class="conv-box">'+p.conv.map(function(l){return '<div><span class="sp-'+(l[0]==="A"?"a":"b")+'">'+l[0]+':</span> '+esc(l[1]).replace(/\{(\d+)\}/g,'<span class="blank" data-q="$1">$1. ___</span>')+'</div>'}).join("")+'</div>';
+      if(p.article)h+='<div class="article-box">'+ARTICLE+'</div>';
+      p.qs.forEach(function(n){var o=QS[n].o;h+=qHtml(n,p.shuffle?shuffled(o,r):o)});
+      if(p.writing){
+        h+='<div class="question" id="q42"><div class="q-title"><span class="q-num">42.</span>Choose your topic:</div><div class="options" role="radiogroup" aria-label="Writing topic">'+
+          TOPICS.map(function(t,i){return '<label class="option"><input type="radio" name="q42" value="'+"abc"[i]+'"><span>'+esc(t)+'</span></label>'}).join("")+'</div></div>'+
+          '<div class="writing-area"><textarea id="writingAnswer" placeholder="Write your paragraph here (80–120 words)…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="sentences"></textarea><div class="word-count" id="wordCount">0 words</div></div>';
+      }
+    });
+    h+='</div>';
+  });
+  $("#sections").innerHTML=h;
+  // restore
+  Object.keys(S.answers).forEach(function(n){var v=S.answers[n];$$('input[name="q'+n+'"]').forEach(function(i){if(i.value===v)i.checked=true})});
+  if(S.topic)$$('input[name="q42"]').forEach(function(i){if(i.value===S.topic)i.checked=true});
+  $("#writingAnswer").value=S.writing||"";
+  $$(".blank").forEach(fillBlank);countWords();updateProgress();
+}
+function fillBlank(b){var n=b.getAttribute("data-q"),v=S.answers[n];b.textContent=v?v:n+". ___";b.classList.toggle("filled",!!v)}
+function countWords(){var t=$("#writingAnswer").value.trim(),w=t?t.split(/\s+/).length:0,el=$("#wordCount");el.textContent=w+" words"+(w&&w<80?" (write at least 80)":w>120?" (try to stay under 120)":"");el.style.color=(w>=80&&w<=120)?"#1A7A7A":(w>120?"#E07B39":"#999");return w}
+function answeredCount(){var d=Object.keys(S.answers).length;if(S.topic&&(S.writing||"").trim())d++;return d}
+function updateProgress(){var d=answeredCount();$("#progressFill").style.width=Math.round(d/TOTAL_ITEMS*100)+"%";$("#progressText").textContent=d+" of "+TOTAL_ITEMS+" answered"}
+
+document.addEventListener("change",function(e){
+  var i=e.target;if(!S||!i.name||!/^q\d+$/.test(i.name))return;
+  var n=i.name.slice(1);
+  if(n==="42")S.topic=i.value;else{S.answers[n]=i.value;var b=$('.blank[data-q="'+n+'"]');if(b)fillBlank(b)}
+  var q=$("#q"+n);q&&q.classList.remove("unanswered");save();updateProgress();
+});
+document.addEventListener("input",function(e){if(e.target.id==="writingAnswer"){S.writing=e.target.value;countWords();updateProgress();save()}});
+
+/* ---------- timer ---------- */
+function fmt(ms){ms=Math.max(0,ms);var s=Math.ceil(ms/1000),m=Math.floor(s/60);return m+":"+("0"+(s%60)).slice(-2)}
+function startTimer(){
+  $("#timer").hidden=false;$("#pwrap").hidden=false;
+  clearInterval(tick);
+  var f=function(){
+    var left=S.deadline-now();$("#timerT").textContent=fmt(left);
+    var t=$("#timer");t.classList.toggle("warn",left<=600000&&left>300000);t.classList.toggle("crit",left<=300000);
+    if(left<=600000&&!warned.ten&&left>540000){warned.ten=1;toast("⏰ 10 minutes left. Start checking your answers.")}
+    if(left<=60000&&!warned.one&&left>0){warned.one=1;toast("⏰ 1 minute left! Your test will be submitted automatically.",8000)}
+    if(left<=0){clearInterval(tick);$("#timerT").textContent="0:00";doSubmit(true)}
+  };
+  f();tick=setInterval(f,1000);
+}
+
+/* ---------- start ---------- */
+function begin(){
+  var name=$("#studentName").value.trim().replace(/\s+/g," "),email=$("#studentEmail").value.trim().toLowerCase(),m=$("#startMsg");
+  m.hidden=true;
+  if(name.split(" ").length<2||name.length<4){m.textContent="Please enter your full name (first name and last name).";m.hidden=false;return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="Please enter a valid email address.";m.hidden=false;return}
+  if(API.indexOf("__")===0){m.textContent="The test is not open yet. Please ask your teacher.";m.hidden=false;return}
+  var pv=load();
+  if(pv&&pv.sid&&!pv.result&&pv.deadline&&pv.email===email&&Date.now()+(pv.offset||0)>pv.deadline){
+    S=pv;$("#startCard").hidden=true;$("#testArea").hidden=false;render();doSubmit(true);return;
+  }
+  $("#startBtn").disabled=true;busy(true,"Starting your test…");
+  api({action:"start",name:name,email:email}).then(function(r){
+    busy(false);$("#startBtn").disabled=false;
+    if(!r.ok){m.textContent=r.message||"Could not start the test.";m.hidden=false;return}
+    var prev=load();
+    if(prev&&prev.sid===r.sid&&!prev.result){S=prev}else{S={sid:r.sid,name:name,email:email,answers:{},topic:"",writing:""}}
+    S.attempt=r.attempt;S.maxAttempts=r.maxAttempts;S.deadline=r.deadline;S.startedAt=r.startedAt;S.offset=r.serverNow-Date.now();delete S.result;
+    save();openTest(r.resumed);
+  }).catch(function(){busy(false);$("#startBtn").disabled=false;m.textContent="No connection. Check your internet and try again.";m.hidden=false});
+}
+function openTest(resumed){
+  $("#startCard").hidden=true;$("#testArea").hidden=false;
+  $("#whoName").textContent=S.name;$("#whoEmail").textContent=S.email;$("#whoAttempt").textContent="Attempt "+S.attempt+" of "+(S.maxAttempts||2);
+  render();startTimer();window.scrollTo(0,0);
+  if(resumed)toast("Welcome back! Your test continues. The timer did not stop.");
+}
+
+/* ---------- submit ---------- */
+function missingList(){
+  var miss=[];for(var n=1;n<=41;n++)if(!S.answers[n])miss.push(n);
+  if(!S.topic)miss.push("42 (topic)");if(!(S.writing||"").trim())miss.push("42 (writing)");return miss;
+}
+function trySubmit(){
+  var miss=missingList();$$(".question").forEach(function(q){q.classList.remove("unanswered")});
+  if(miss.length){
+    miss.forEach(function(n){var q=$("#q"+String(n).split(" ")[0]);q&&q.classList.add("unanswered")});
+    var a=$("#alertBox");a.textContent="⚠️ You have not answered: "+miss.join(", ")+".";a.hidden=false;
+    dialog("Some questions are not answered","You have <b>"+miss.length+"</b> unanswered item"+(miss.length>1?"s":"")+": "+esc(miss.join(", "))+".<br><br>Do you want to go back and answer them, or submit now?",
+      [{label:"Submit anyway",cls:"ghost",fn:function(){doSubmit(false)}},{label:"Go back",fn:function(){var f=$(".unanswered");f&&f.scrollIntoView({behavior:"smooth",block:"center"})}}]);
+    return;
+  }
+  var w=countWords();
+  dialog("Submit your test?",(w<80?"Your writing has <b>"+w+" words</b>. The task asks for 80–120 words.<br><br>":"")+"You cannot change your answers after you submit.",
+    [{label:"Not yet",cls:"ghost"},{label:"Submit",fn:function(){doSubmit(false)}}]);
+}
+function doSubmit(auto,tries){
+  if(submitting&&!tries)return;submitting=true;tries=tries||0;
+  clearInterval(tick);$("#submitBtn").disabled=true;$("#dlg").hidden=true;
+  busy(true,auto?"Time is up! Submitting your test…":"Submitting your test…","Your writing is being marked. This can take up to a minute. Please don't close this page.");
+  var payload={action:"submit",sid:S.sid,answers:S.answers,topic:S.topic,writing:S.writing||"",auto:!!auto};
+  api(payload).then(function(r){
+    if(!r.ok&&r.retry&&tries<12){setTimeout(function(){doSubmit(auto,tries+1)},5000);return}
+    if(!r.ok)throw new Error(r.message||r.error);
+    S.result=r;save();submitting=false;busy(false);showResult(r);
+  }).catch(function(err){
+    if(tries<4){busy(true,"Connection problem… trying again","Attempt "+(tries+2)+". Please don't close this page.");setTimeout(function(){doSubmit(auto,tries+1)},4000*(tries+1));return}
+    busy(false);submitting=false;$("#submitBtn").disabled=false;
+    dialog("Your test was not sent","We could not reach the server ("+esc(err.message)+"). Your answers are saved on this device. Check your internet and press <b>Try again</b>.",[{label:"Try again",fn:function(){doSubmit(auto)}}]);
+  });
+}
+window.addEventListener("pagehide",function(){if(S)save()});
+window.addEventListener("beforeunload",function(e){if(S&&!S.result&&!$("#testArea").hidden){e.preventDefault();e.returnValue=""}});
+
+/* ---------- result ---------- */
+function mmss(s){s=Math.round(s||0);return Math.floor(s/60)+" min "+("0"+s%60).slice(-2)+" s"}
+var CRIT=[["grammar","Grammar"],["vocabulary","Vocabulary"],["mechanics","Punctuation, spelling & capitalization"]];
+function showResult(r){
+  $("#toast").hidden=true;$("#startCard").hidden=true;$("#testArea").hidden=true;$("#timer").hidden=true;$("#pwrap").hidden=true;
+  var pct=Math.round(r.total/(r.pending?41:50)*100);
+  var bars=["L","V","G","S","R","W"].map(function(k){var s=r.sections[k];var sc=s.score;return '<div class="bar"><div class="lab">'+s.name+'<span>'+(sc==null?"pending":sc+" / "+s.max)+'</span></div><div class="tr"><i style="width:'+(sc==null?0:Math.round(sc/s.max*100))+'%"></i></div></div>'}).join("");
+  var w=r.writing,crit=r.pending?'<div class="crit"><div class="c"><div class="h">Writing<span>pending</span></div><p>Your writing could not be marked automatically. Your teacher will mark it.</p></div></div>':
+    '<div class="crit">'+CRIT.map(function(c){var x=w[c[0]];return '<div class="c"><div class="h"><span style="color:var(--navy)">'+c[1]+'<span class="dots">'+[1,2,3].map(function(i){return '<i class="'+(i<=x.score?"on":"")+'"></i>'}).join("")+'</span></span><span>'+x.score+' / 3</span></div><p>'+esc(x.feedback)+'</p></div>'}).join("")+(w.overall?'<div class="c" style="background:#f6f8fb"><div class="h">Overall comment</div><p>'+esc(w.overall)+'</p></div>':"")+'</div>';
+  $("#resultArea").innerHTML='<div class="card"><div class="res-top"><div class="inst">iENGLISH LANGUAGE INSTITUTE · LEVEL 4 OFFICIAL TEST</div><h2>Your result</h2><div class="who">'+esc(r.name)+' · '+esc(r.date)+'</div>'+
+    '<div class="score" style="--p:'+pct+'"><div><b>'+r.total+'</b><span>out of '+(r.pending?"41 + writing":"50")+'</span></div></div>'+
+    '<div class="res-meta"><span>⏱️ Time taken: '+mmss(r.timeTakenSec)+'</span><span>🔁 Attempt '+r.attempt+' of '+r.maxAttempts+'</span>'+(r.auto?'<span>⏰ Submitted when time ran out</span>':'')+'</div></div>'+
+    '<h3 class="sub">Score by section</h3><div class="bars">'+bars+'</div>'+
+    '<h3 class="sub">Writing marks and feedback'+(r.topic?' <span style="font-weight:500;color:#666;font-size:13px">· '+r.words+' words</span>':'')+'</h3>'+crit+
+    '<div class="vbox">🔒 Reference: <code>'+esc(r.ref)+'</code><br>Verification code: <code>'+esc(r.code)+'</code><br><span style="color:#666">Your teacher has received your result. Keep your PDF report.</span></div>'+
+    '<div class="actions"><button class="btn gold" id="pdfBtn" type="button">⬇ Download PDF report</button></div></div>';
+  $("#resultArea").hidden=false;$("#pdfBtn").onclick=function(){pdf(r)};window.scrollTo(0,0);
+}
+
+/* ---------- PDF report ---------- */
+function pdf(r){
+  if(!window.jspdf){toast("The PDF tool did not load. Check your internet and try again.");return}
+  var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,M=16,y=0;
+  var navy=[27,42,74],teal=[26,122,122],gold=[201,168,76],grey=[100,106,118];
+  function t(s){return String(s==null?"":s).replace(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2026]/g,"")}
+  doc.setFillColor.apply(doc,navy);doc.rect(0,0,W,34,"F");
+  doc.setTextColor.apply(doc,gold);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("iENGLISH LANGUAGE INSTITUTE",M,12);
+  doc.setTextColor(255,255,255);doc.setFontSize(18);doc.text("Level 4 Official Test - Result Report",M,22);
+  doc.setFontSize(9);doc.setFont("helvetica","normal");doc.text("Reference "+r.ref,M,29);
+  y=44;
+  function kv(k,v){doc.setFont("helvetica","bold");doc.setTextColor.apply(doc,grey);doc.setFontSize(9);doc.text(k.toUpperCase(),M,y);doc.setFont("helvetica","normal");doc.setTextColor.apply(doc,navy);doc.setFontSize(11.5);doc.text(t(v),M+38,y);y+=7}
+  kv("Student",r.name);kv("Email",r.email);kv("Date",r.date);kv("Time taken",mmss(r.timeTakenSec)+(r.auto?"  (submitted when time ran out)":"")+(r.late?"  (late)":""));kv("Attempt",r.attempt+" of "+r.maxAttempts);
+  // total box
+  doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.8);doc.roundedRect(W-M-46,40,46,34,3,3);
+  doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(28);doc.text(String(r.total),W-M-23,58,{align:"center"});
+  doc.setFontSize(9);doc.setFont("helvetica","normal");doc.text(r.pending?"out of 41 + writing":"out of 50",W-M-23,66,{align:"center"});
+  y+=4;
+  doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor.apply(doc,teal);doc.text("Score by section",M,y);y+=4;
+  ["L","V","G","S","R","W"].forEach(function(k,i){
+    var s=r.sections[k];doc.setFillColor(i%2?255:246,i%2?255:248,i%2?255:251);doc.rect(M,y,W-2*M,8,"F");
+    doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text(s.name,M+3,y+5.6);
+    doc.setFont("helvetica","bold");doc.text(s.score==null?"pending":s.score+" / "+s.max,W-M-3,y+5.6,{align:"right"});y+=8});
+  doc.setDrawColor.apply(doc,navy);doc.setLineWidth(.5);doc.line(M,y,W-M,y);y+=6;
+  doc.setFont("helvetica","bold");doc.setFontSize(11.5);doc.text("Total",M+3,y);doc.text((r.pending?r.total+" + writing":r.total)+" / 50",W-M-3,y,{align:"right"});y+=11;
+  doc.setTextColor.apply(doc,teal);doc.setFontSize(12);doc.text("Writing - marks and feedback",M,y);y+=2;
+  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor.apply(doc,grey);
+  if(r.topic){y+=4.5;var tl=doc.splitTextToSize(t("Topic: "+r.topic+"  ("+r.words+" words)"),W-2*M);doc.text(tl,M,y);y+=tl.length*4.2}
+  y+=2;
+  if(r.pending){doc.setTextColor.apply(doc,navy);doc.setFontSize(10.5);doc.text("Your writing will be marked by your teacher.",M,y+5);y+=12}
+  else{
+    CRIT.map(function(c){return [c[1],r.writing[c[0]]]}).concat(r.writing.overall?[["Overall comment",{feedback:r.writing.overall}]]:[]).forEach(function(x){
+      var lines=doc.splitTextToSize(t(x[1].feedback),W-2*M-8),h=8+lines.length*4.6;
+      if(y+h>270){doc.addPage();y=20}
+      doc.setDrawColor(220,226,234);doc.setLineWidth(.3);doc.roundedRect(M,y,W-2*M,h,2,2);
+      doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor.apply(doc,navy);doc.text(x[0],M+4,y+5.5);
+      if(x[1].score!=null){doc.setTextColor.apply(doc,teal);doc.text(x[1].score+" / 3",W-M-4,y+5.5,{align:"right"})}
+      doc.setFont("helvetica","normal");doc.setFontSize(9.8);doc.setTextColor(60,64,72);doc.text(lines,M+4,y+10.5);y+=h+3});
+  }
+  // verification
+  var vy=Math.max(y+4,250);if(vy>268){doc.addPage();vy=20}
+  doc.setFillColor(246,248,251);doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.6);doc.roundedRect(M,vy,W-2*M,26,2,2,"FD");
+  doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor.apply(doc,navy);doc.text("Verification",M+4,vy+6);
+  doc.setFont("courier","bold");doc.setFontSize(12);doc.text("Ref: "+r.ref+"    Code: "+r.code,M+4,vy+13);
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor.apply(doc,grey);
+  doc.text("To check this report is genuine, enter the reference and code at:",M+4,vy+19);doc.setTextColor.apply(doc,teal);doc.textWithLink(VERIFY_PAGE,M+4,vy+23,{url:VERIFY_PAGE});
+  var fn="Level4_Test_"+t(r.name).replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")+"_"+r.ref+".pdf";
+  doc.save(fn);
+}
+
+/* ---------- boot ---------- */
+$("#startBtn").onclick=begin;$("#submitBtn").onclick=trySubmit;
+$("#studentEmail").addEventListener("keydown",function(e){if(e.key==="Enter")begin()});
+var prev=load();
+if(prev&&prev.result){S=prev;showResult(prev.result);
+  var again=document.createElement("div");again.className="center";again.innerHTML='<button class="btn ghost" type="button">Start a new attempt</button>';
+  again.firstChild.onclick=function(){try{localStorage.removeItem(STORE)}catch(e){}location.reload()};$("#resultArea").appendChild(again);}
+else if(prev&&prev.sid){$("#studentName").value=prev.name||"";$("#studentEmail").value=prev.email||"";
+  var m=$("#startMsg");m.className="msg warn";m.innerHTML="You have a test in progress. Press <b>Start the test</b> to continue.";m.hidden=false;
+  $("#startBtn").textContent="▶ Continue my test";}
+})();
+</script>
+</body>
+</html>
