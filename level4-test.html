@@ -152,7 +152,6 @@ h3.sub{font-size:15px;padding:16px 22px 10px;color:var(--navy)}
         <li>📚<span>6 sections: Listening, Vocabulary, Grammar, Speaking, Reading and Writing. Total: <b>50 marks</b>.</span></li>
         <li>🎧<span>You can play the listening recordings as many times as you need. Use headphones.</span></li>
         <li>💾<span>Your answers are saved on this device. If the page closes, open the same link again and enter the same email to continue.</span></li>
-        <li>🔁<span>You can take this test <b>2 times</b> with the same email address.</span></li>
       </ul>
       <div class="field-label">Full name (in English letters)</div>
       <input class="name-input" type="text" id="studentName" autocomplete="name" placeholder="Enter your full name" maxlength="80">
@@ -297,7 +296,7 @@ function begin(){
 }
 function openTest(resumed){
   $("#startCard").hidden=true;$("#testArea").hidden=false;
-  $("#whoName").textContent=S.name;$("#whoEmail").textContent=S.email;$("#whoAttempt").textContent="Attempt "+S.attempt+" of "+(S.maxAttempts||2);
+  $("#whoName").textContent=S.name;$("#whoEmail").textContent=S.email;$("#whoAttempt").textContent="Attempt "+S.attempt+(S.maxAttempts?" of "+S.maxAttempts:"");
   render();startTimer();window.scrollTo(0,0);
   if(resumed)toast("Welcome back! Your test continues. The timer did not stop.");
 }
@@ -349,7 +348,7 @@ function showResult(r){
     '<div class="crit">'+CRIT.map(function(c){var x=w[c[0]];return '<div class="c"><div class="h"><span style="color:var(--navy)">'+c[1]+'<span class="dots">'+[1,2,3].map(function(i){return '<i class="'+(i<=x.score?"on":"")+'"></i>'}).join("")+'</span></span><span>'+x.score+' / 3</span></div><p>'+esc(x.feedback)+'</p></div>'}).join("")+(w.overall?'<div class="c" style="background:#f6f8fb"><div class="h">Overall comment</div><p>'+esc(w.overall)+'</p></div>':"")+'</div>';
   $("#resultArea").innerHTML='<div class="card"><div class="res-top"><div class="inst">iENGLISH LANGUAGE INSTITUTE · LEVEL 4 OFFICIAL TEST</div><h2>Your result</h2><div class="who">'+esc(r.name)+' · '+esc(r.date)+'</div>'+
     '<div class="score" style="--p:'+pct+'"><div><b>'+r.total+'</b><span>out of '+(r.pending?"41 + writing":"50")+'</span></div></div>'+
-    '<div class="res-meta"><span>⏱️ Time taken: '+mmss(r.timeTakenSec)+'</span><span>🔁 Attempt '+r.attempt+' of '+r.maxAttempts+'</span>'+(r.auto?'<span>⏰ Submitted when time ran out</span>':'')+'</div></div>'+
+    '<div class="res-meta"><span>⏱️ Time taken: '+mmss(r.timeTakenSec)+'</span><span>🔁 Attempt '+r.attempt+(r.maxAttempts?' of '+r.maxAttempts:'')+'</span>'+(r.auto?'<span>⏰ Submitted when time ran out</span>':'')+'</div></div>'+
     '<h3 class="sub">Score by section</h3><div class="bars">'+bars+'</div>'+
     '<h3 class="sub">Writing marks and feedback'+(r.topic?' <span style="font-weight:500;color:#666;font-size:13px">· '+r.words+' words</span>':'')+'</h3>'+crit+
     (r.writingText?'<div class="wtext">'+esc(r.writingText)+'</div>':'')+
@@ -378,7 +377,7 @@ function pdf(r){
   doc.setFontSize(9);doc.setFont("helvetica","normal");doc.text("Generated "+t(r.date),M,29);
   y=44;
   function kv(k,v){doc.setFont("helvetica","bold");doc.setTextColor.apply(doc,grey);doc.setFontSize(9);doc.text(k.toUpperCase(),M,y);doc.setFont("helvetica","normal");doc.setTextColor.apply(doc,navy);doc.setFontSize(11.5);doc.text(t(v),M+38,y);y+=7}
-  kv("Student",r.name);kv("Email",r.email);kv("Date",r.date);kv("Time taken",mmss(r.timeTakenSec)+(r.auto?"  (submitted when time ran out)":"")+(r.late?"  (late)":""));kv("Attempt",r.attempt+" of "+r.maxAttempts);
+  kv("Student",r.name);kv("Email",r.email);kv("Date",r.date);kv("Time taken",mmss(r.timeTakenSec)+(r.auto?"  (submitted when time ran out)":"")+(r.late?"  (late)":""));kv("Attempt",r.attempt+(r.maxAttempts?" of "+r.maxAttempts:""));
   // total box
   doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.8);doc.roundedRect(W-M-46,40,46,34,3,3);
   doc.setTextColor.apply(doc,navy);doc.setFont("helvetica","bold");doc.setFontSize(28);doc.text(String(r.total),W-M-23,58,{align:"center"});
