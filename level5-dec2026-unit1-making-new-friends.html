@@ -540,6 +540,14 @@ details.script[open] summary{border-bottom:1px solid var(--line)}
 @media (max-width:900px){.quiz{grid-template-columns:1fr!important}.qrow{grid-template-columns:1fr}.places{grid-template-columns:repeat(2,minmax(0,1fr))}.kw3,.rules,.tab3{grid-template-columns:1fr}.qc .qi{width:70px}}
 .ln .who{width:68px}
 .qres[hidden]{display:none!important}
+
+.howto{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--gold-l);border:2px dashed var(--gold);border-radius:12px;padding:6px 12px;margin:-4px 0 10px;font-weight:700;font-size:clamp(.9rem,1.3vw,1.05rem)}
+.howto span{background:#fff;border-radius:999px;padding:2px 10px}#qlive{margin-left:auto;background:var(--navy)!important;color:#fff;font-weight:800}
+.ka,.kb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:#fff;background:var(--coral);font-family:var(--head)}.kb{background:var(--sky)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}.chips2 span{border-radius:8px;padding:3px 10px;font-weight:800;color:#fff}.chips2 .cha{background:var(--coral)}.chips2 .chb{background:var(--sky)}
+.calc .sum{margin:8px 0 0;font-size:1.05rem}
+.rkey{border-collapse:collapse;font-size:.98rem}.rkey td{border:1px solid var(--line);padding:4px 10px;font-weight:700}.rkey td:first-child{width:70px;color:var(--coral);font-weight:800}
+.rkey tr.on td{background:var(--coral-l);border-color:var(--coral);font-weight:800}
 </style>
 </head>
 <body>
@@ -611,7 +619,7 @@ add("friends",kick("friends","B · How to make new friends")+'<h2>How do you mak
 /* ---- PERSONALITY ---- */
 add("me",divider("me","02","🧠","Are you an extrovert or an introvert?","Answer six questions. The page counts your points and tells you your result.",["Key words","Personality test","Pair work","Handout page 2"]));
 add("me",kick("me","Key words")+'<h2>Three words about personality</h2><div class="kw3">'+D.KEYW.map(function(v,i){return '<div class="vw" style="animation-delay:'+(i*80)+'ms"><span class="em">'+v[3]+'</span><span class="w">'+esc(v[0])+'</span><span class="d">'+esc(v[1])+'</span><span class="ex">“'+esc(v[2])+'”</span>'+sayBtn(v[0]+". "+v[2],"var(--coral)")+'</div>'}).join("")+'</div>');
-add("me",kick("me","Personality test")+'<h2>Answer the questions. Tap <b>a</b> or <b>b</b>.</h2><div class="quiz" id="quiz">'+
+add("me",kick("me","Personality test")+'<h2>Answer the questions. Tap <b>a</b> or <b>b</b>.</h2><div class="howto"><b>How to count:</b><span>each <b class="ka">a</b> = 1 extrovert point</span><span>each <b class="kb">b</b> = 1 introvert point</span><span>6 questions = 6 points</span><span id="qlive">a: 0 · b: 0</span></div><div class="quiz" id="quiz">'+
  D.QUIZ.map(function(q,i){return '<div class="qrow" data-q="'+i+'"><div class="qq2"><span class="qn">'+(i+1)+'</span>'+esc(q[0])+'</div><button class="qc" type="button" data-side="E"><span class="ql">a</span><span class="qi">'+IM("e"+(i+1))+'</span><span class="qt">'+esc(q[1])+'</span></button><button class="qc" type="button" data-side="I"><span class="ql">b</span><span class="qi">'+IM("i"+(i+1))+'</span><span class="qt">'+esc(q[2])+'</span></button></div>'}).join("")+
  '<div class="qfoot2"><span id="qprog">0 of 6 answered</span><button class="btn" type="button" id="qcalc" disabled>Count my points →</button><button class="btn soft" type="button" id="qreset">↺ Start again</button></div>'+
  '<div class="qres" id="qres" hidden></div></div>');
@@ -771,9 +779,11 @@ document.addEventListener("click",function(e){
   t=e.target.closest("#qreset");if(t){$$("#quiz .qc").forEach(function(b){b.setAttribute("aria-pressed","false")});$$("#quiz .qrow").forEach(function(r){r.classList.remove("done")});$("#qres").hidden=true;qUpd();return}
 },true);
 $$("#quiz .qc").forEach(function(b){b.setAttribute("aria-pressed","false")});
-function qUpd(){var n=$$("#quiz .qrow.done").length,tot=$$("#quiz .qrow").length;$("#qprog").textContent=n+" of "+tot+" answered";$("#qcalc").disabled=n<tot}
+function qUpd(){var n=$$("#quiz .qrow.done").length,tot=$$("#quiz .qrow").length,ea=$$('#quiz .qc[data-side="E"][aria-pressed="true"]').length;$("#qlive").textContent="a: "+ea+" · b: "+(n-ea);$("#qprog").textContent=n+" of "+tot+" answered";$("#qcalc").disabled=n<tot}
 function qCalc(){var e=$$('#quiz .qc[data-side="E"][aria-pressed="true"]').length,tot=$$("#quiz .qrow").length,i=tot-e,r=D.RESULTS[e];
-  var box=$("#qres");box.innerHTML='<div class="pts"><span class="a">🗣️ Extrovert: '+e+' point'+(e===1?'':'s')+'</span><span class="b">Introvert: '+i+' point'+(i===1?'':'s')+' 📖</span></div>'+
+  var ans=$$("#quiz .qrow").map(function(r,k){var isA=$('.qc[data-side="E"]',r).getAttribute("aria-pressed")==="true";return '<span class="'+(isA?'cha':'chb')+'">'+(k+1)+' → '+(isA?'a':'b')+'</span>'}).join("");
+  var key=[["5–6","You’re an extrovert!"],["4","A little of both, more extrovert"],["3","A little of both!"],["2","A little of both, more introvert"],["0–1","You’re an introvert!"]].map(function(k){var on=(k[0]==="5–6"&&e>=5)||(k[0]==="0–1"&&e<=1)||(k[0]===String(e));return '<tr'+(on?' class="on"':'')+'><td>'+k[0]+' a</td><td>'+k[1]+'</td></tr>'}).join("");
+  var box=$("#qres");box.innerHTML='<div class="calc"><div class="chips2">'+ans+'</div><p class="sum"><b class="ka">a</b> answers: '+e+' → <b>'+e+' extrovert point'+(e===1?'':'s')+'</b> &nbsp;·&nbsp; <b class="kb">b</b> answers: '+i+' → <b>'+i+' introvert point'+(i===1?'':'s')+'</b> &nbsp;·&nbsp; '+e+' + '+i+' = '+tot+'</p></div><table class="rkey">'+key+'</table><div class="pts"><span class="a">🗣️ Extrovert: '+e+' point'+(e===1?'':'s')+'</span><span class="b">Introvert: '+i+' point'+(i===1?'':'s')+' 📖</span></div>'+
    '<div class="meter"><span class="me" style="width:'+(e/tot*100)+'%">'+(e?e:'')+'</span><span class="mi2" style="width:'+(i/tot*100)+'%">'+(i?i:'')+'</span></div>'+
    '<h3>'+esc(r[0])+'</h3><p>'+esc(r[1])+'</p><p style="color:var(--muted)">Now say it: “I got '+e+' points for extrovert and '+i+' for introvert. I think it’s true / not true because …”</p>';
   box.hidden=false;var rr=box.getBoundingClientRect();confetti(rr.left+rr.width/2,rr.top+20);
