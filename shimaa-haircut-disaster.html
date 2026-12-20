@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Haircut Disaster · Listening</title>
+<style>
+:root{--navy:#1E2A4A;--purple:#6B3A8B;--purple-l:#F0E3F5;--cream:#FAF6EC;--muted:#6B7280;--line:#E3DCC9}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--cream);color:var(--navy);line-height:1.55}
+.top{background:var(--navy);color:#fff;padding:22px 18px}.top small{color:#F5B841;font-weight:800;letter-spacing:.1em;font-size:.75rem}
+.top h1{font-family:Georgia,serif;margin:6px 0 2px;font-size:1.8rem}.top p{margin:0;color:#C9D2E8}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1.5px solid var(--line);border-left:8px solid var(--purple);border-radius:14px;padding:14px;margin-bottom:14px}
+audio{width:100%}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;border:1.5px solid var(--purple);background:var(--purple-l);color:var(--purple);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+button.on{background:var(--purple);color:#fff}.msg{color:#D8482F;font-weight:700}
+.script{display:none}.script.open{display:block}.script p{margin:0 0 12px}
+</style></head><body>
+<div class="top"><small>LISTENING · ABOUT 3 MINUTES</small><h1>The Haircut Disaster</h1><p>Looking Good, Feeling Good</p></div>
+<main>
+<div class="card"><audio id="a" controls preload="metadata"></audio>
+<div class="row"><button id="back">⟲ 5 seconds</button><button id="slow">Slower</button></div><p class="msg" id="msg"></p></div>
+<div class="card"><button id="sbtn">Show the script</button><div class="script" id="script"></div></div>
+</main>
+<script>
+var LOCAL='shimaa-dec20-audio/haircut_disaster.mp3';
+var BACKUP='https://elevenlabsusercontent.com/database/workspace/e044b8aafd2a4ea29ac87bc6ecb72ac6/content_generation/content_asset/YszxAjrlU7ZA8kPveXIS/asset_preview.mp3?Expires=1797764400&KeyName=assets-cdn-key-1&Signature=2Xcdabz_N0hH--CpcLCOeOSkpGw=';
+var a=document.getElementById('a');
+a.addEventListener('error',function(){ if(!a.dataset.b){a.dataset.b=1;a.src=BACKUP;a.load()} else document.getElementById('msg').textContent='The audio is not available. Ask your teacher.' });
+a.src=LOCAL;
+document.getElementById('back').onclick=function(){a.currentTime=Math.max(0,a.currentTime-5)};
+document.getElementById('slow').onclick=function(){var on=this.classList.toggle('on');a.playbackRate=on?.85:1;this.textContent=on?'Slower: on':'Slower'};
+var S=["Hello, I'm Rasha. Two weeks ago, my best friend's daughter got engaged, and the party was on Thursday evening. I wanted to look nice, but I didn't have much time. On Wednesday, I saw a new salon near my house. It had a big sign in the window: \"Grand opening! Fifty percent off everything!\" Fifty percent! I went in immediately.", "The salon was beautiful, with white chairs, big mirrors and soft music. A young hairdresser smiled at me. Her name was Joy, and she was very friendly. I showed her a photo on my phone of a famous actress with long, wavy hair. I said, \"I just want a small change. Cut two centimetres, please. Only the ends.\" She nodded and said, \"No problem!\"", "I sat down, and Joy started to talk. She talked about her family, her cat, her favourite series, and her holiday in Thailand. She talked and talked, and she cut and cut. I closed my eyes because the music was so relaxing. I think I fell asleep for a few minutes.", "When I opened my eyes, I looked in the mirror, and I screamed. My long hair was on the floor! Now it was short. Very short. Shorter than my husband's hair! Joy looked at me, and then she looked at the photo on my phone. She said, \"Oh no. I'm so sorry. I thought you said twenty centimetres, not two!\"", "I didn't know what to say. I wanted to cry. Joy felt terrible too. She didn't charge me anything, and she gave me a free voucher for a facial and a manicure. Then the salon manager came and gave me a big box of chocolates. I took the chocolates, of course.", "At home, my husband opened the door and looked at me for a long time. Then he said, \"Who are you, and where is my wife?\" My children laughed so much. My daughter said, \"Mama, you look like a singer from the nineties!\"", "The next evening, I went to the engagement party. I was very nervous. But something strange happened. Everyone loved my new hair! My friends said, \"Rasha, you look ten years younger!\" Three women asked me for the name of my salon, and the bride's mother took a photo of my hair to show her hairdresser.", "So now I have short hair, and I love it. And Joy? She is my hairdresser now. But every time I sit in her chair, I keep my eyes open, and I say very slowly, \"Two. Centimetres. Only.\""];
+document.getElementById('script').innerHTML=S.map(function(p){return '<p>'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>'}).join('');
+document.getElementById('sbtn').onclick=function(){var on=document.getElementById('script').classList.toggle('open');this.textContent=on?'Hide the script':'Show the script'};
+</script></body></html>
