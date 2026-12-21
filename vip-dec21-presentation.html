@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dream Winter Trip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#172342;--muted:#56628a;--sky:#2d6fd8;--pink:#e8508a;--sun:#ffb020;--mint:#13a89e;--pur:#7c4dff;--paper:#ffffff;--bgA:#dfeafb;--bgB:#f7f3ff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:#0f1b3a;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--bgA),var(--bgB))}
+.s{position:absolute;inset:0;padding:56px 76px;display:none;flex-direction:column}
+.s.on{display:flex;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.s.on{animation:none}}
+.kick{font:800 16px "Nunito",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+h1{font:700 76px/1 "Fredoka",system-ui,sans-serif;margin:10px 0 20px}
+h2{font:700 58px/1.05 "Fredoka",system-ui,sans-serif;margin:6px 0 24px}
+h2 em{color:var(--sky);font-style:normal}
+p{font-size:26px;margin:0 0 14px}.big{font-size:32px;line-height:1.35}
+.hint{color:var(--muted);font-size:22px}.note{margin-top:auto;font:700 24px "Nunito",system-ui,sans-serif;color:var(--mint)}
+.two{display:grid;grid-template-columns:1.3fr .9fr;gap:46px;align-items:center;flex:1}
+.qr{width:330px;height:330px;background:#fff;border-radius:18px;padding:10px;justify-self:center;box-shadow:0 10px 0 rgba(23,35,66,.12)}
+.go{display:inline-block;margin-top:14px;font:800 24px "Nunito",system-ui,sans-serif;color:#fff;background:var(--sky);padding:12px 24px;border-radius:14px;text-decoration:none}
+.steps{font-size:30px;line-height:1.45;padding-left:38px;margin:0}.steps li{margin-bottom:12px}.steps.sm{font-size:26px}
+.steps.two-col{columns:2;column-gap:56px;font-size:27px}
+.say{background:#fff;border-radius:10px;padding:2px 10px;font-weight:800;color:var(--pur)}
+.pass{display:grid;grid-template-columns:1fr 250px;background:var(--paper);border-radius:28px;box-shadow:0 18px 0 rgba(23,35,66,.12);margin:auto 0;overflow:hidden}
+.pl{padding:40px 48px}.air{font:800 18px "Nunito",system-ui,sans-serif;letter-spacing:.18em;color:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 30px}
+.grid small,.stub small{display:block;font:800 14px "Nunito",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grid b{font:600 28px "Fredoka",system-ui,sans-serif}
+.stub{border-left:4px dashed #cfd9ea;padding:40px 30px;background:linear-gradient(var(--sun),#ff8a3d);color:var(--ink);text-align:center}
+.seat{font:700 86px/1 "Fredoka",system-ui,sans-serif;margin-bottom:20px}.stub b{font:700 40px "Fredoka",system-ui,sans-serif}
+.bars{height:90px;margin-top:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px,var(--ink) 7px 9px,transparent 9px 14px)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:14px;padding:10px 16px;font-size:22px;font-weight:700}
+.rev{font:800 22px "Nunito",system-ui,sans-serif;border:0;border-radius:10px;padding:6px 12px;background:var(--bgA);color:transparent;cursor:pointer;min-width:160px;text-shadow:0 0 0 transparent;position:relative}
+.rev::after{content:"Show";position:absolute;inset:0;display:grid;place-items:center;color:var(--sky)}
+.rev.open{color:var(--ink);background:#fff3d6}.rev.open::after{content:none}
+.gram{display:grid;gap:10px;font:600 30px "Fredoka",system-ui,sans-serif}.gram div{background:#fff;border-radius:12px;padding:8px 18px}
+.gt{font:700 40px "Fredoka",system-ui,sans-serif;color:var(--sky);margin:18px 0}.gt b{color:var(--pink)}
+.ex{font-size:28px}.box{background:#fff;border-radius:18px;padding:18px 24px;margin-bottom:18px}.box b{font:700 24px "Fredoka",system-ui,sans-serif;color:var(--pur)}.box p{font-size:26px;margin:6px 0}
+.words{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:20px}
+.w{background:#fff;border-radius:18px;padding:44px 14px;text-align:center;box-shadow:0 6px 0 rgba(23,35,66,.08)}
+.w b{display:block;font:700 38px "Fredoka",system-ui,sans-serif;color:var(--sky)}.w span{font-size:28px;color:var(--muted)}
+.spell{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.sp{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center}.sp span{font:700 30px "Fredoka",system-ui,sans-serif;color:var(--pink)}
+.coin{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--sun));display:grid;place-items:center;align-content:center;font:700 72px/1 "Fredoka",system-ui,sans-serif;justify-self:center;box-shadow:0 14px 0 #d88a10}
+.coin small{font:800 26px "Nunito",system-ui,sans-serif}
+.wide{padding:40px 50px}.wide h2{font-size:48px;margin-bottom:14px}
+.dests{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1}
+.dest{background:#fff;border-radius:18px;padding:14px 16px;border-top:10px solid var(--c)}
+.dest h3{font:700 34px "Fredoka",system-ui,sans-serif;margin:0 0 6px;color:var(--c)}
+.pr{display:flex;justify-content:space-between;gap:8px;font-size:21px;padding:6px 0;border-bottom:1px dashed #e1e7f2}
+.pr small{color:var(--muted)}.pr b{font-variant-numeric:tabular-nums}.acts{margin-top:6px;background:#f6f8fd;border-radius:10px;padding:4px 8px}
+.calc{display:grid;gap:12px;max-width:900px}.calc div{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:14px 22px;font-size:30px}
+.calc .tot{background:var(--sun);font-weight:800}
+.frame p{font-size:30px;background:#fff;border-radius:14px;padding:10px 20px;margin-bottom:12px}.frame i{color:var(--muted);font-style:normal}
+.vote{align-items:center;justify-content:center;text-align:center}.trophy{font-size:150px;line-height:1}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+#bar button{font:800 16px "Nunito",system-ui,sans-serif;border:0;border-radius:12px;padding:9px 16px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#bar span{color:#fff;font:700 16px "Nunito",system-ui,sans-serif;min-width:70px;text-align:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+</style></head><body>
+<div id="stage"><section class="s title">
+ <div class="pass"><div class="pl"><div class="air">VIP AIRWAYS &nbsp;·&nbsp; BOARDING PASS</div>
+  <h1>Dream Winter Trip</h1>
+  <div class="grid"><div><small>Passengers</small><b>Layan · Lien · Motaz</b></div><div><small>Date</small><b>Monday 21 December</b></div>
+  <div><small>From</small><b>Dubai</b></div><div><small>To</small><b>Anywhere you like!</b></div><div><small>Budget</small><b>5,000 AED</b></div><div><small>Gate</small><b>English</b></div></div></div>
+  <div class="stub"><div class="seat">1A</div><small>Boarding</small><b>5:00</b><div class="bars"></div></div></div></section>
+<section class="s"><div class="kick">Step 1 · Warm-up</div><h2>Times Table Showdown 2</h2>
+ <div class="two"><div><p class="big">Ten minutes of the class game to wake up our brains!</p><p>Remember: points only for a <b>full sentence</b> with the number in words.</p>
+ <a class="go" href="https://ahmadmfadi98-prog.github.io/all-levels-homework/vip-times-table-showdown-2.html" target="_blank" rel="noopener">Open the game &#8599;</a></div><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdYAAAHWAQAAAADiYZX3AAAEgUlEQVR4Xu1dS24bMQzV1Aa6dIAeoEeZ3qBn6s3io+QABtxlgRgsxI9EJVlIw0VC4L3FBLFDDIciJOrxabJROYrHt6OWpRTYzgOxmgdiNQ/Eah6I1TwyxqoQ0as94oWInsupLo18YZyo7PRa6LkUuTCqWcbnhc/ziMeKGJw0+/2xSa7tRJJS5bp9p1IuNf9q6lkmxu97DLjvPD4rVjJf6WR0eS1E9/rZvc5Xlkhl58849eSz+neYr1bwWeP7Ze57/Um0/br82yS59pdzoT9PJyrX7fwmkF/G5wXA53lEYvU2V7b9ZZOqin/Q9elUtp0eG+33H8irw4iMUUZbXQfbIkfPF9KSnUsrV7LX1a9+Kysn1sElZMyNiM8yX/HcVMqFr48zXX/fznR9utX56la/uNm89lf/tCJyX9jOI2OstB5X1AmKS3ZlEnQDyBSDFPQO4BkWkDE3Ij67/SCTCFxaybavZpjtDCvjUH8V/koXw8h9YTuPjLGy+sqxCzW5hCE1cKXFc5iQo+AZlpExNyI+N16Ks0nZUCvPDczBcwXf8g91+xoiY5TR1komKZ6YIeUcqjBy1LKpsvHCwcumMOPzwud5RGLls4nR6vY+QfUvGODbDyAyRhltte+si1ydquq0pN3mNjf1tk4rsjBfLSFjbkR8HvqDthXkhW8oqKxnyFmHdXAdkTHKaCv1VVvajERgioG/4FyrFy7BVPIAncwqMuZGxGenv5JdYGOoZFpyZIOskqrOwjq4hsgYZbS1ddCYT5u5eD/YWfaRv4KubxkZcyPic+MZ3DykCivXaHYUgxP3Re4L23lkjFWTiloFJSQWd2q6mo9j4CV90DMsImNuRHx2PEMv3rXSMg6+95q1SYj+4DIiY5TRtvUHeQNoZZQorIxdcJos5q+MnM/4vPB5HpFYKc+gbCgvd9p3Nl3fqHHoqyT6OCuIjFFG25G/0q5gr6+sU8gqBtcaRH21iIy5EfF5PGczyqwGcZ9QV8Jpob5aRmSMMto6/ZUufEZ/mkpUCy87sMqtafDtq8iYGxGf22aPS3ZVhLpzqXxWsKv5lICQXIvcF7bzyBir4aizJZdu+6RxqGfrvQgL89UyMuZGxGer27uUQSoorxxV2YyTu6NuX0VkjDLaep0Mt2tEjMxnJDR92jroDxZiHVxDxtyI+Ox4UQlUP3bTNoAmuOp6GuiQVxEZo4y2Ts/QW4NOgixCUrsIa2qfZXxe+DyPSKx8H0cEDLYpFDpBXyDDxJZ6hHNeBxAZo4y2rqns5ivRLtiy6Ej3oYWY8Xnh8zwisXJ60aE1aK9U++BIKs47H0BkjDLatuJJ2QV3cF7Qu4J2xBB8+wFkzI2Iz8N5HHtfnyqx7NiX1lxtbcT7+tYRGaOMtu/ySs479xqdhaTtRTNybgJ952VkzI2Iz+/nKye4aoSVUO19Pwj+ahWRMcpoO9ZXqr/qL6p904v2LzBC33kFGXMj4vO4H9SjOJJNchDVvRTZXrgG/dU6ImOU0XbD/8eZRsbxhc/zQKzmgVjNA7Gax2fF6j9VBgxXbCUxtwAAAABJRU5ErkJggg==" alt="QR code to the game"></div></section>
+<section class="s"><div class="kick">Step 2 · Homework review</div><h2>Guess the thief!</h2>
+ <ol class="steps"><li>Read your mystery from the weekend homework aloud.</li><li><b>Stop before the end.</b> Don't say who did it!</li>
+ <li>The others guess: <span class="say">"I think ___ did it because ___."</span></li><li>Read the ending. A correct guess wins a point!</li></ol>
+ <p class="note">Lien reads first.</p></section>
+<section class="s"><div class="kick">Step 3 · Listening</div><h2>The Travel Agent</h2>
+ <div class="two"><div><p class="big">Mr Hughes calls Sunshine Travel to book a winter holiday for his family.</p>
+ <ol class="steps sm"><li>Listen once: where are they going?</li><li>Listen again: complete the booking form.</li><li>Listen again: find five sentences with <b>going to</b>.</li></ol>
+ <a class="go" href="https://ahmadmfadi98-prog.github.io/all-levels-homework/vip-travel-agent.html" target="_blank" rel="noopener">Open the listening &#8599;</a></div><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAa4AAAGuAQAAAADgjt83AAAD3klEQVR4Xu1cXW6jQAy2F6Q+EmkP0KOQq+3NkqPsAVaCx5VAXvlvGJKm0SJEOxn7AbWUKTDzYX/+GyTYIPOPDYMAIIbdSUxJTMlzCZQESp5LESgBIpr8XboJiAY+N/CpjohoaAh6Pnfxq3hEEe8WD7nXZ6ooYTgQXTpiltLoT3SBhgQqIPCRc3ZxoGS3BSgCyoYSVhSKkn5oFAyCjUWN0IV/VXUTKKkMJWsozwjQ/UW4nhg04xvRr3ciPAtAciniC4iH3MvitHf/aPypZgehGwD63+0EMN5eFguw1wIUMZO2/L2HTQhGVijQTgQjAonZEbwwcgBglukp4t3iIfeC8p2Pw/Tj40P4OJ/KK2PS3BsTox/KVNn/hT55QLmEj7PbZ1oEuJInzBqEX51hoY6OOjXJ+REx0ARK6kOJRURMeXAYzdiIOMY+HwIfiaaEJ/yRFKEUNj5kxkskjLaiJBZ7NSWj8NHQ2sa7xbC9+OSxM6m8BHo5SCBe42auX8TiqIgVCl3ySI5dt2PvlhAhEXqmJG5Yltkw0KgnrNrn2IeMu32xCso94aRQjI1o8k80iF/HlwRKquQlltnzrG9KAme8hDnrkicOXVKhj7PK7C0cRIsGVhhKieGwAV9sA45dgJQTNv/X6gXExLhPbGokeMmncuy6HXu3nL0KB0nlJksVklUmSRTWLjn2IeNu30BzSXoPAK7vE+B5bAER21ScJn9tCBHfPNwW2b5KeYnzU4+g8TR47NXLk2RqIvb6QF5Z4WXZvjyCppE2obWptjGVOoaPU6MucRxIvCSrY1xXR2vZdMRLatUlqTpazckCmpQdlsSwTE/kcWpEiVnTK7YcnLeSVyOzJ58QTfQJVEYUqvvKRjje7V5WqTyuINHeG4vLe9G8tWA4dQlP+Dv4phtk4xeQ8jhmbCzYmhLD2nihUVgns8FeK2WvmtQT11dpimSHvYlrSfl569ZGTMawOyliSha3JRUIeP+WiIBGVYtWn0ROuNJ4iemNpRNY6ao5xuLymEQV0mMpQilsfMjbGvqlJM1ahKWQwK1Q5HHqRclqz4HUZGHWJbVbJEYb7LVK9prvOWDaQlO/wl7zZoyIqtWpS1JUTaJlMyKeZsSzZoItHSwzI3ligIiq1che13TGi9NkpwGUjQd4Uq5SNOB9GCwbWVAMK9MTvt1MgK7YTMjd5FpV0g8nJD5ISzlCp7H6WO4yl3vjut3uhZTtmJU183nsNTzhOnmJ6hIrVuvmlqAjVhl8GDnd1/1Bup4b3rJCNjaZkY8bMRnDylRBsub/LbHfa6HLHZ9pmZ9prFus23MpAiX/ABD/y9tIC8kuAAAAAElFTkSuQmCC" alt="QR code to the listening"></div></section>
+<section class="s"><div class="kick">Step 3 · Check</div><h2>The booking form</h2><p class="hint">Click each answer to show it.</p><div class="form"><div class="fr"><span>Customer's name</span><button type="button" class="rev">Daniel Hughes</button></div><div class="fr"><span>Number of people</span><button type="button" class="rev">4: two adults and two children</button></div><div class="fr"><span>Destination</span><button type="button" class="rev">Switzerland</button></div><div class="fr"><span>They leave on</span><button type="button" class="rev">27 December</button></div><div class="fr"><span>They come back on</span><button type="button" class="rev">1 January</button></div><div class="fr"><span>Flight</span><button type="button" class="rev">Dubai to Zurich, 9:15 in the morning</button></div><div class="fr"><span>Luggage</span><button type="button" class="rev">two bags each</button></div><div class="fr"><span>Hotel</span><button type="button" class="rev">Mountain View Hotel, breakfast included</button></div><div class="fr"><span>Plans</span><button type="button" class="rev">skiing lessons, sightseeing, a chocolate factory</button></div><div class="fr"><span>Total cost</span><button type="button" class="rev">18,400 dirhams</button></div></div></section>
+<section class="s"><div class="kick">Step 4 · Grammar</div><h2>Plans: <em>going to</em></h2>
+ <div class="two"><div><div class="gram"><div>I'm</div><div>You're / We're / They're</div><div>He's / She's</div></div>
+  <div class="gt"><b>going to</b> + verb</div><p class="ex">We're <b>going to visit</b> Switzerland.</p><p class="ex">The children are <b>going to have</b> skiing lessons.</p></div>
+ <div><div class="box"><b>Question</b><p>Where <u>are</u> you <b>going to</b> go?</p><p>How <u>are</u> we <b>going to</b> get there?</p></div>
+  <div class="box"><b>Negative</b><p>I'm <u>not</u> <b>going to</b> take a lot of luggage.</p></div></div></div></section>
+<section class="s"><div class="kick">Step 5 · Vocabulary</div><h2>Ten travel words</h2><div class="words"><div class="w"><b>passport</b><span dir="rtl" lang="ar">جواز سفر</span></div><div class="w"><b>flight</b><span dir="rtl" lang="ar">رحلة طيران</span></div><div class="w"><b>luggage</b><span dir="rtl" lang="ar">أمتعة</span></div><div class="w"><b>book</b><span dir="rtl" lang="ar">يحجز</span></div><div class="w"><b>pack</b><span dir="rtl" lang="ar">يحزم الأمتعة</span></div><div class="w"><b>abroad</b><span dir="rtl" lang="ar">في الخارج</span></div><div class="w"><b>sightseeing</b><span dir="rtl" lang="ar">مشاهدة المعالم</span></div><div class="w"><b>souvenir</b><span dir="rtl" lang="ar">تذكار</span></div><div class="w"><b>budget</b><span dir="rtl" lang="ar">ميزانية</span></div><div class="w"><b>delayed</b><span dir="rtl" lang="ar">متأخر</span></div></div></section>
+<section class="s"><div class="kick">Step 5 · Spelling</div><h2>Spell it!</h2><p class="hint">The teacher says a word. Write it, then click to check.</p><div class="spell"><div class="sp"><span>1</span><button type="button" class="rev">passport</button></div><div class="sp"><span>2</span><button type="button" class="rev">flight</button></div><div class="sp"><span>3</span><button type="button" class="rev">luggage</button></div><div class="sp"><span>4</span><button type="button" class="rev">book</button></div><div class="sp"><span>5</span><button type="button" class="rev">pack</button></div><div class="sp"><span>6</span><button type="button" class="rev">abroad</button></div><div class="sp"><span>7</span><button type="button" class="rev">sightseeing</button></div><div class="sp"><span>8</span><button type="button" class="rev">souvenir</button></div><div class="sp"><span>9</span><button type="button" class="rev">budget</button></div><div class="sp"><span>10</span><button type="button" class="rev">delayed</button></div></div></section>
+<section class="s"><div class="kick">Step 6 · The challenge</div><h2>The 5,000 dirham challenge</h2>
+ <div class="two"><ol class="steps"><li>You have <b>5,000 AED</b> for a <b>5-day trip</b>: 4 nights in a hotel, food for 5 days.</li>
+  <li>Choose a place, a hotel and some activities from the price list.</li><li>Add it all up. Don't go over 5,000!</li>
+  <li>Present your plan with <b>going to</b>. Then answer the questions.</li></ol>
+ <div class="coin">5,000<small>AED</small></div></div></section>
+<section class="s wide"><div class="kick">Step 6 · Price list</div><h2>Where are you going to go?</h2><div class="dests"><div class="dest" style="--c:#2d6fd8"><h3>Switzerland</h3><div class="pr"><span>Return flight</span><b>1,800</b></div><div class="pr"><span>Hotel Snowflake <small>per night</small></span><b>300</b></div><div class="pr"><span>Alpine Palace <small>per night</small></span><b>700</b></div><div class="pr"><span>Food <small>per day</small></span><b>150</b></div><div class="acts"><div class="pr"><span>Skiing lesson</span><b>500</b></div><div class="pr"><span>Mountain train</span><b>300</b></div><div class="pr"><span>Chocolate factory</span><b>100</b></div><div class="pr"><span>Snow tubing</span><b>150</b></div></div></div><div class="dest" style="--c:#e8508a"><h3>Tokyo</h3><div class="pr"><span>Return flight</span><b>2,400</b></div><div class="pr"><span>Capsule hotel <small>per night</small></span><b>200</b></div><div class="pr"><span>City Tower Hotel <small>per night</small></span><b>600</b></div><div class="pr"><span>Food <small>per day</small></span><b>100</b></div><div class="acts"><div class="pr"><span>Theme park</span><b>400</b></div><div class="pr"><span>Sushi class</span><b>250</b></div><div class="pr"><span>Robot café</span><b>150</b></div><div class="pr"><span>Bullet train trip</span><b>450</b></div></div></div><div class="dest" style="--c:#7c4dff"><h3>London</h3><div class="pr"><span>Return flight</span><b>1,600</b></div><div class="pr"><span>Budget Inn <small>per night</small></span><b>350</b></div><div class="pr"><span>Riverside Hotel <small>per night</small></span><b>750</b></div><div class="pr"><span>Food <small>per day</small></span><b>200</b></div><div class="acts"><div class="pr"><span>Football stadium tour</span><b>300</b></div><div class="pr"><span>London Eye</span><b>150</b></div><div class="pr"><span>River boat trip</span><b>100</b></div><div class="pr"><span>Theatre show</span><b>400</b></div></div></div><div class="dest" style="--c:#13a89e"><h3>Maldives</h3><div class="pr"><span>Return flight</span><b>1,200</b></div><div class="pr"><span>Beach hut <small>per night</small></span><b>500</b></div><div class="pr"><span>Water villa <small>per night</small></span><b>1,100</b></div><div class="pr"><span>Food <small>per day</small></span><b>250</b></div><div class="acts"><div class="pr"><span>Snorkelling trip</span><b>300</b></div><div class="pr"><span>Dolphin boat</span><b>350</b></div><div class="pr"><span>Scuba lesson</span><b>600</b></div><div class="pr"><span>Sunset dinner</span><b>200</b></div></div></div></div><p class="hint">All prices are for one person, in dirhams.</p></section>
+<section class="s"><div class="kick">Step 6 · Plan it</div><h2>Do the maths</h2>
+ <div class="calc"><div><span>Flight</span><b>__________</b></div><div><span>Hotel: ______ × 4 nights</span><b>__________</b></div>
+ <div><span>Food: ______ × 5 days</span><b>__________</b></div><div><span>Activities</span><b>__________</b></div>
+ <div class="tot"><span>Total</span><b>__________ (5,000 or less!)</b></div></div></section>
+<section class="s"><div class="kick">Step 6 · Present</div><h2>My dream winter trip</h2>
+ <div class="frame"><p>I'm going to fly to <i>__________</i>.</p><p>I'm going to stay at <i>__________</i> for four nights.</p>
+ <p>On the first day, I'm going to <i>__________</i>.</p><p>I'm also going to <i>__________</i> and <i>__________</i>.</p>
+ <p>I'm going to buy <i>__________</i> as a souvenir.</p><p>My trip is going to cost <i>__________</i> dirhams.</p></div><p class="note">Lien presents first.</p></section>
+<section class="s"><div class="kick">Step 6 · Question time</div><h2>Ask the traveller!</h2>
+ <ol class="steps two-col"><li>How are you going to get to the hotel?</li><li>What are you going to eat?</li><li>What are you going to pack?</li>
+ <li>What are you going to do on the last day?</li><li>Who are you going to travel with?</li><li>What are you going to do if your flight is delayed?</li>
+ <li>How much money is left in your budget?</li><li>Why did you choose this place?</li></ol></section>
+<section class="s title vote"><div class="kick">Final step</div><h2>Vote for the best trip!</h2>
+ <p class="big">You can't vote for yourself. Say why: "I like ___'s trip because ___."</p><div class="trophy">&#127942;</div></section></div>
+<div id="bar"><button type="button" id="prev" aria-label="Previous slide">&#8592; Back</button><span id="num"></span><button type="button" id="next" aria-label="Next slide">Next &#8594;</button><button type="button" id="fs">Full screen</button></div>
+<script>
+const S = [...document.querySelectorAll(".s")], stage = document.getElementById("stage"); let i = 0;
+function fit(){ const k = Math.min(innerWidth/1280, (innerHeight-60)/720); stage.style.transform = `translate(-50%,calc(-50% - 22px)) scale(${k})`; }
+function show(n){ i = Math.max(0, Math.min(S.length-1, n)); S.forEach((s,j) => s.classList.toggle("on", j===i)); document.getElementById("num").textContent = `${i+1} / ${S.length}`; try{ history.replaceState(null, "", "#" + (i+1)); }catch(e){} }
+document.getElementById("prev").onclick = () => show(i-1);
+document.getElementById("next").onclick = () => show(i+1);
+document.getElementById("fs").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
+addEventListener("keydown", e => { if(["ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); show(i+1); } if(["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); show(i-1); } });
+let x0 = null; addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+addEventListener("touchend", e => { if(x0===null) return; const d = e.changedTouches[0].clientX - x0; if(Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); x0 = null; });
+stage.addEventListener("click", e => { const r = e.target.closest(".rev"); if(r) r.classList.toggle("open"); });
+addEventListener("resize", fit); fit(); show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script></body></html>
