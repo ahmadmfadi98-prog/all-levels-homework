@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hello 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--ink:#172342;--muted:#56628a;--sky:#2d6fd8;--pink:#e8508a;--sun:#ffb020;--mint:#13a89e;--pur:#7c4dff;--paper:#ffffff;--bgA:#ece6ff;--bgB:#fff2e6}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{background:#0f1b3a;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--bgA),var(--bgB))}
+.s{position:absolute;inset:0;padding:56px 76px;display:none;flex-direction:column}
+.s.on{display:flex;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.s.on{animation:none}}
+.kick{font:800 16px "Nunito",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+h1{font:700 76px/1 "Fredoka",system-ui,sans-serif;margin:10px 0 20px}
+h2{font:700 58px/1.05 "Fredoka",system-ui,sans-serif;margin:6px 0 24px}
+h2 em{color:var(--sky);font-style:normal}
+p{font-size:26px;margin:0 0 14px}.big{font-size:32px;line-height:1.35}
+.hint{color:var(--muted);font-size:22px}.note{margin-top:auto;font:700 24px "Nunito",system-ui,sans-serif;color:var(--mint)}
+.two{display:grid;grid-template-columns:1.3fr .9fr;gap:46px;align-items:center;flex:1}
+.qr{width:330px;height:330px;background:#fff;border-radius:18px;padding:10px;justify-self:center;box-shadow:0 10px 0 rgba(23,35,66,.12)}
+.go{display:inline-block;margin-top:14px;font:800 24px "Nunito",system-ui,sans-serif;color:#fff;background:var(--sky);padding:12px 24px;border-radius:14px;text-decoration:none}
+.steps{font-size:30px;line-height:1.45;padding-left:38px;margin:0}.steps li{margin-bottom:12px}.steps.sm{font-size:26px}
+.steps.two-col{columns:2;column-gap:56px;font-size:27px}
+.say{background:#fff;border-radius:10px;padding:2px 10px;font-weight:800;color:var(--pur)}
+.pass{display:grid;grid-template-columns:1fr 250px;background:var(--paper);border-radius:28px;box-shadow:0 18px 0 rgba(23,35,66,.12);margin:auto 0;overflow:hidden}
+.pl{padding:40px 48px}.air{font:800 18px "Nunito",system-ui,sans-serif;letter-spacing:.18em;color:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 30px}
+.grid small,.stub small{display:block;font:800 14px "Nunito",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.grid b{font:600 28px "Fredoka",system-ui,sans-serif}
+.stub{border-left:4px dashed #cfd9ea;padding:40px 30px;background:linear-gradient(var(--sun),#ff8a3d);color:var(--ink);text-align:center}
+.seat{font:700 86px/1 "Fredoka",system-ui,sans-serif;margin-bottom:20px}.stub b{font:700 40px "Fredoka",system-ui,sans-serif}
+.bars{height:90px;margin-top:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px,var(--ink) 7px 9px,transparent 9px 14px)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}
+.form.one{grid-template-columns:1fr}.fr.sub{margin:-6px 0 4px 40px;background:#fffaf0}.two.even{grid-template-columns:1fr 1fr}.two.even .box{padding:30px 32px}.two.even .box p{font-size:32px}.two.even .box b{font-size:30px}.stub .seat{font-size:64px}.box .small{font-size:20px;color:var(--muted)}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:14px;padding:10px 16px;font-size:22px;font-weight:700}
+.rev{font:800 22px "Nunito",system-ui,sans-serif;border:0;border-radius:10px;padding:6px 12px;background:var(--bgA);color:transparent;cursor:pointer;min-width:160px;text-shadow:0 0 0 transparent;position:relative}
+.rev::after{content:"Show";position:absolute;inset:0;display:grid;place-items:center;color:var(--sky)}
+.rev.open{color:var(--ink);background:#fff3d6}.rev.open::after{content:none}
+.gram{display:grid;gap:10px;font:600 30px "Fredoka",system-ui,sans-serif}.gram div{background:#fff;border-radius:12px;padding:8px 18px}
+.gt{font:700 40px "Fredoka",system-ui,sans-serif;color:var(--sky);margin:18px 0}.gt b{color:var(--pink)}
+.ex{font-size:28px}.box{background:#fff;border-radius:18px;padding:18px 24px;margin-bottom:18px}.box b{font:700 24px "Fredoka",system-ui,sans-serif;color:var(--pur)}.box p{font-size:26px;margin:6px 0}
+.words{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:20px}
+.w{background:#fff;border-radius:18px;padding:44px 14px;text-align:center;box-shadow:0 6px 0 rgba(23,35,66,.08)}
+.w b{display:block;font:700 38px "Fredoka",system-ui,sans-serif;color:var(--sky)}.w span{font-size:28px;color:var(--muted)}
+.spell{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.sp{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center}.sp span{font:700 30px "Fredoka",system-ui,sans-serif;color:var(--pink)}
+.coin{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--sun));display:grid;place-items:center;align-content:center;font:700 72px/1 "Fredoka",system-ui,sans-serif;justify-self:center;box-shadow:0 14px 0 #d88a10}
+.coin small{font:800 26px "Nunito",system-ui,sans-serif}
+.wide{padding:40px 50px}.wide h2{font-size:48px;margin-bottom:14px}
+.dests{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1}
+.dest{background:#fff;border-radius:18px;padding:14px 16px;border-top:10px solid var(--c)}
+.dest h3{font:700 34px "Fredoka",system-ui,sans-serif;margin:0 0 6px;color:var(--c)}
+.pr{display:flex;justify-content:space-between;gap:8px;font-size:21px;padding:6px 0;border-bottom:1px dashed #e1e7f2}
+.pr small{color:var(--muted)}.pr b{font-variant-numeric:tabular-nums}.acts{margin-top:6px;background:#f6f8fd;border-radius:10px;padding:4px 8px}
+.calc{display:grid;gap:12px;max-width:900px}.calc div{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:14px 22px;font-size:30px}
+.calc .tot{background:var(--sun);font-weight:800}
+.frame p{font-size:30px;background:#fff;border-radius:14px;padding:10px 20px;margin-bottom:12px}.frame i{color:var(--muted);font-style:normal}
+.vote{align-items:center;justify-content:center;text-align:center}.trophy{font-size:150px;line-height:1}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+#bar button{font:800 16px "Nunito",system-ui,sans-serif;border:0;border-radius:12px;padding:9px 16px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#bar span{color:#fff;font:700 16px "Nunito",system-ui,sans-serif;min-width:70px;text-align:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+</style></head><body>
+<div id="stage"><section class="s title">
+ <div class="pass"><div class="pl"><div class="air">VIP NEW YEAR PARTY &nbsp;·&nbsp; ADMIT THREE</div>
+  <h1>Hello 2027!</h1>
+  <div class="grid"><div><small>Guests</small><b>Layan · Lien · Motaz</b></div><div><small>Date</small><b>Wednesday 23 December</b></div>
+  <div><small>Countdown</small><b>9 days to go</b></div><div><small>Today</small><b>will & going to</b></div><div><small>Bring</small><b>Big ideas</b></div><div><small>Dress code</small><b>Party brains</b></div></div></div>
+  <div class="stub"><div class="seat">2027</div><small>Doors open</small><b>5:00</b><div class="bars"></div></div></div></section>
+<section class="s"><div class="kick">Step 1 · Warm-up</div><h2>Times Table Showdown 3</h2>
+ <div class="two"><div><p class="big">The last game of the year! 15 new questions and a new commentator.</p><p>Remember: points only for a <b>full sentence</b> with the number in words.</p>
+ <a class="go" href="https://ahmadmfadi98-prog.github.io/all-levels-homework/vip-times-table-showdown-3.html" target="_blank" rel="noopener">Open the game &#8599;</a></div><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdYAAAHWAQAAAADiYZX3AAAEnklEQVR4Xu1dS27cMAyV6wGynAFyIPcGPWtvEB8lBxjAsyzgAQt+JTsbyVoQAvgWSZOMQZkiKOrxSZ0gXcX719UnU0rxbD3CV/UIX9UjfFWP8FU9RvRVAoBdX/EOuCrOAF9ptvVxhrTAnuArJf5CwMdGfN8Ycz36fQUECpple08p3feUFgAOqbROH8C/w9CzSOy3ew1htx5evuJ8Jcnorv+CDfOVBlJaNvochh7/bo981Qiv+fWyezv5Z1poAbz/m/A7TMvf2w7rY97T+nu2BZPhNeawWw8vX53jKq0TxdUG9B1DCmPtPcGyfZ5ex2vMYbceXr6SddAWOfji4h0rLSytipKdVkmtr6Jub4PX/HrZ5XxFuSmlO31932D987zB+nhivnriH56a117y0VgH2+A1v152pR4XYIKikl2YBNkAEsUAVrzrh73GHHbr4eWrYj9IJILwV8QzbDPozhAZB/yR+StZDL3GHHbr4eUrra8oGTG7gMGFkWMcKFdalMOYHA2eoRle8+tlV/MVF+XChmp5riD6nSp4i7+o29vgNb9edi1f4ZrHDCnFEELJUY0m2iMSB8+ku9eYw249vHxVtHC0j6ODtgTF4HIL4yr49nZ4za+XXek7M1eFCUr2g5K0TpmrKLIiXzXBa3697B76gyxlkBx2KKi0qsdOYayDF+A1v152eR20pU0ykiHLZrjIEslD6GRa4TW/XnYL/RXvAo2h4rRUkA2HVTLWwTZ4za+XXeMZhPnUzEX7wcyyH/mr0PU1w2t+vexqH4e7N6q64m5zbjQXFEMh7vMac9ith5evjGegno2oGIQXzWo+eo9S0hd6hkZ4za+X3ZJnyJHDlRZ3dCiGBNIkjP5gM7zm18uu8QyarxDMvOeeTdZk8V9jP9gMr/n1sis8g3WWc99ZdX1HjUPUV9fgNb/OdteH5aHvm8oWXiLmA6AzOnz2i/Ia/eg95ktw9vMljDjmwzkb6t5kmdVB3CddHj6UE33nVowYGz1jNp7BBO1Kf6pK9CB0IMixr+AZGtAzRyM+a+cmRCKj/UE9l0r7wazm41QlsTbi+8aY69HjK+0PUt3EtHrWt2flqOwWheKK/WAzeuZoxGeP/UHmO8/KUY61Uu4evGgrRoyNnjEXccUiGNK3S3luYcaq9vJgYfSd29AzRyM+W+iQi6KcYogr+EJ4fKLfo75qwIix0TPmQs+QbwBRlai2C5l+V0pUBH8RVy3omaMRny3PTch9Miga5fODcqZL1kYVvsc5rwsYMTZ6xnw+76wtZ706xhZD6wqyU6O+akPPHI34bFm3yzlmqdvzvR8cSEZixXnnCxgxNnrGbLyoXJrGpGchYLDtoaoYgm+/gp45GvHZw3kcIhZytc4dHUpVWnMxgr9qxoix0TPmH/eqpTTvU3o96O6iia/qw3vV0vL9gdf3fe6TUvI9duPZeozoq5/5qhBcGWHFN8uIJ0LPcAEjxkbPmI/1ld7KYBfV6vnBzHPZBUbBX7WgZ45GfPa4H5TLjlW+d+KvtCEd+qt2jBgbPWOma4+vIf5/nAb0zFE8W4/wVT3CV/UIX9VjRF/9Bw0Q3ExW77CGAAAAAElFTkSuQmCC" alt="QR code to the game"></div></section>
+<section class="s"><div class="kick">Step 2 · Review</div><h2>My dream trip in 60 seconds</h2>
+ <ol class="steps"><li>Tell us about your 5,000 dirham trip from Monday. <b>No notes!</b></li><li>You have <b>60 seconds</b>. Use <b>going to</b>: <span class="say">"I'm going to fly to…"</span></li>
+ <li>The others listen for mistakes like <span class="say">"I'm go to…"</span></li><li>Catch a mistake and correct it: 1 point!</li></ol><p class="note">Lien goes first.</p></section>
+<section class="s"><div class="kick">Step 3 · Listening</div><h2>New Year, New Me</h2>
+ <div class="two"><div><p class="big">Mia and Sam talk about their New Year's resolutions on Kids Talk Radio.</p>
+ <ol class="steps sm"><li>Listen once: who are the three people?</li><li>Listen again: write each resolution and the reason.</li><li>Listen again: true or false?</li></ol>
+ <a class="go" href="https://ahmadmfadi98-prog.github.io/all-levels-homework/vip-new-year-radio.html" target="_blank" rel="noopener">Open the listening &#8599;</a></div><img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAa4AAAGuAQAAAADgjt83AAADiUlEQVR4Xu1cW27jMAyk1gbymdxgj5LeYI9U9Gb1UXKAAMnnAjG44JCUlNhutvmrxPlwldopYHbMx5BWYnoB868XvkRE8bUFwiRhkucIlgRLnuPHsGROhsOciAgHQ3oj0gNNflWEjlX8mH/3K2DmmxyY+XNvByJZCYj2OHsjPWsX31o2SdzbVgwQR2Fu5DoS80U8yDUlOp5GWY3yRfE5B/0LYcmOo+kgFQ/IMCeaDvJxz2yrGsGSjllClN4lzhxPOw02NMF5yCpY8jU6eHCOyEFoTvyRLLrwp1jleJkTAhARDeyrHkzyXbTMElCCrKrZw2+cE0+/b3JiHnk6nImmP+eR6VrVPi2bJO5tCStmCuA3UNlc6O5QIWqcvvKSusz91OxV4oxWx6h/5UDgyyDFsp6I562r7NV9iXiQI3iA9INv8hG/M4eCvASmCZasouUHJ0cc082Qx5p4pgQZWPmihU74ki20zxK4EcQZlV0RYjTOIPa4p8kcatkkcW/b2WvJQSziWA6SU9gciiLidBdx/MG5jpTexaHQ/m8i/XjacdXtQ8WMvl8o9GvowgUNzB/azBmUG3fdYdAnS7GhqnVZCWt5o6VvroQRYvSQFXq/rosH53to2SRa41gRDG1E2ns6OVBUNcwV5IQl9JI+fUkRSGxVmAPXInxRloA5oar1GXFK/QtBzTp7oAW0NKuTYwppG61HnKzBa2NYUESTvDI3oppbyyaJe1vVS6CbeZMGmarq8tWoI4gEFVaz3LDkAi2bxLNXb+8ZDx5bOJKXxNzrl2idJTYd7Z0ahB33G9YOdjZFH2cTHbDEHIUVwdXkvMEnGt3ntGySuLfVvKS8X4GUxCcHBJqwIHENvaTviGOSmToKbQf7rJoPmXg5HBGn44hjBPGq14fmMzdUdoXPiVm1DbQcqPy1Pkis6lUM/qpfKYLz6FpUwp1qr7mzV4+3OqpuX6hqHfuS+1KmzDHWaYpPrYWqtorWI05+cS9HFytv8NNbOJ6SBEt6ZYmnpr7JgMr0OV2tJ2BDoe+XJVb/yqSJR5/qpRx7A7T0dkJVW6LliLO8Nxl51Q0osB/Fdccpye4DmLDXfQhiorFrlvg2SLJrCVBPwAp93uySvh6c/0LLJlnshaRqfOn/VjMEnquEXtKbL7ERRoXPvT6+SG4zJ9XAWssPTtzbAin2e31EsCRM8hzBkmDJcwRLFvgHA6zauVBbw5IAAAAASUVORK5CYII=" alt="QR code to the listening"></div></section>
+<section class="s"><div class="kick">Step 3 · Check</div><h2>Who is going to do what?</h2><p class="hint">Click to show each answer.</p><div class="form one"><div class="fr"><span><b>Mia</b> is going to…</span><button type="button" class="rev">take up swimming</button></div><div class="fr sub"><span>Why?</span><button type="button" class="rev">She can't swim. Her friends go to the beach without her.</button></div><div class="fr"><span><b>Sam</b> is going to…</span><button type="button" class="rev">give up gaming at night</button></div><div class="fr sub"><span>Why?</span><button type="button" class="rev">He plays until midnight. It's a bad habit.</button></div><div class="fr"><span><b>Ben</b> is going to…</span><button type="button" class="rev">be nicer to his sister, Rosie</button></div><div class="fr sub"><span>Why?</span><button type="button" class="rev">She was sick last week, and he felt sad.</button></div></div></section>
+<section class="s"><div class="kick">Step 3 · Check</div><h2>True or false?</h2><div class="form one"><div class="fr"><span>1. Kids Talk Radio is a TV show.</span><button type="button" class="rev">False</button></div><div class="fr"><span>2. Sam plays video games until midnight.</span><button type="button" class="rev">True</button></div><div class="fr"><span>3. Sam's dad is going to keep his controller.</span><button type="button" class="rev">False</button></div><div class="fr"><span>4. Mia is going to have swimming lessons on Sundays.</span><button type="button" class="rev">False</button></div><div class="fr"><span>5. Ben's little sister is called Rosie.</span><button type="button" class="rev">True</button></div><div class="fr"><span>6. Ben is going to read Rosie a story every night.</span><button type="button" class="rev">True</button></div></div></section>
+<section class="s"><div class="kick">Step 4 · Vocabulary</div><h2>Ten New Year words</h2><div class="words"><div class="w"><b>resolution</b><span dir="rtl" lang="ar">عزم / قرار</span></div><div class="w"><b>goal</b><span dir="rtl" lang="ar">هدف</span></div><div class="w"><b>habit</b><span dir="rtl" lang="ar">عادة</span></div><div class="w"><b>improve</b><span dir="rtl" lang="ar">يحسّن</span></div><div class="w"><b>give up</b><span dir="rtl" lang="ar">يتوقف عن</span></div><div class="w"><b>take up</b><span dir="rtl" lang="ar">يبدأ هواية</span></div><div class="w"><b>promise</b><span dir="rtl" lang="ar">وعد</span></div><div class="w"><b>achieve</b><span dir="rtl" lang="ar">يحقق</span></div><div class="w"><b>healthy</b><span dir="rtl" lang="ar">صحي</span></div><div class="w"><b>future</b><span dir="rtl" lang="ar">المستقبل</span></div></div></section>
+<section class="s"><div class="kick">Step 4 · Spelling</div><h2>Spell it!</h2><p class="hint">The teacher says a word. Write it, then click to check.</p><div class="spell"><div class="sp"><span>1</span><button type="button" class="rev">resolution</button></div><div class="sp"><span>2</span><button type="button" class="rev">goal</button></div><div class="sp"><span>3</span><button type="button" class="rev">habit</button></div><div class="sp"><span>4</span><button type="button" class="rev">improve</button></div><div class="sp"><span>5</span><button type="button" class="rev">give up</button></div><div class="sp"><span>6</span><button type="button" class="rev">take up</button></div><div class="sp"><span>7</span><button type="button" class="rev">promise</button></div><div class="sp"><span>8</span><button type="button" class="rev">achieve</button></div><div class="sp"><span>9</span><button type="button" class="rev">healthy</button></div><div class="sp"><span>10</span><button type="button" class="rev">future</button></div></div></section>
+<section class="s"><div class="kick">Step 5 · Grammar</div><h2><em>will</em> or <em>going to</em>?</h2>
+ <div class="two even"><div class="box"><b>will = a guess about the future</b><p>In 2027, Motaz <b>will</b> be taller than his dad.</p><p>I think it <b>will</b> rain tomorrow.</p><p class="small">will + verb &nbsp;·&nbsp; won't = will not</p></div>
+ <div class="box"><b>going to = a plan I already made</b><p>I'm <b>going to</b> take up swimming.</p><p>We're <b>going to</b> visit Grandma on Friday.</p><p class="small">am / is / are + going to + verb</p></div></div></section>
+<section class="s"><div class="kick">Step 5 · Speaking game</div><h2>The fortune teller &#128302;</h2>
+ <ol class="steps"><li>Secretly write <b>5 funny predictions</b> for the other two: <span class="say">"In 2027, Motaz will…"</span></li>
+ <li>The fortune teller reads them in a spooky voice.</li><li>The person answers: <span class="say">"I hope so!"</span> <span class="say">"No way!"</span> <span class="say">"Maybe!"</span> and says why.</li>
+ <li>Vote for the funniest prediction!</li></ol></section>
+<section class="s"><div class="kick">Step 5 · Ideas</div><h2>Predictions to get you started</h2>
+ <div class="frame"><p>In 2027, ___ <b>will</b> meet a famous footballer.</p><p>In 2027, ___ <b>will</b> eat 100 pizzas.</p><p>In 2027, ___ <b>will</b> win a gold medal in…</p>
+ <p>In 2027, ___ <b>won't</b> lose a single game of…</p><p>In 2027, ___ <b>will</b> travel to… and see…</p></div></section>
+<section class="s"><div class="kick">Step 6 · Writing</div><h2>A letter to my future self</h2>
+ <div class="frame"><p>Dear me in December 2027,</p><p>This year, I'm going to <i>__________</i> because <i>__________</i>.</p><p>I'm also going to <i>__________</i> and <i>__________</i>.</p>
+ <p>I'm going to give up <i>__________</i>, and I'm going to take up <i>__________</i>.</p><p>I think next year will be <i>__________</i>. From, <i>__________</i></p></div>
+ <p class="note">Seal it in an envelope. We'll open it on the last day of the course!</p></section>
+<section class="s title vote"><div class="kick">Final step</div><h2>Happy New Year!</h2>
+ <p class="big">Vote for the funniest prediction. Then: see you in 2027!</p><div class="trophy">&#127878;</div></section></div>
+<div id="bar"><button type="button" id="prev" aria-label="Previous slide">&#8592; Back</button><span id="num"></span><button type="button" id="next" aria-label="Next slide">Next &#8594;</button><button type="button" id="fs">Full screen</button></div>
+<script>
+const S = [...document.querySelectorAll(".s")], stage = document.getElementById("stage"); let i = 0;
+function fit(){ const k = Math.min(innerWidth/1280, (innerHeight-60)/720); stage.style.transform = `translate(-50%,calc(-50% - 22px)) scale(${k})`; }
+function show(n){ i = Math.max(0, Math.min(S.length-1, n)); S.forEach((s,j) => s.classList.toggle("on", j===i)); document.getElementById("num").textContent = `${i+1} / ${S.length}`; try{ history.replaceState(null, "", "#" + (i+1)); }catch(e){} }
+document.getElementById("prev").onclick = () => show(i-1);
+document.getElementById("next").onclick = () => show(i+1);
+document.getElementById("fs").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
+addEventListener("keydown", e => { if(["ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); show(i+1); } if(["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); show(i-1); } });
+let x0 = null; addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+addEventListener("touchend", e => { if(x0===null) return; const d = e.changedTouches[0].clientX - x0; if(Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); x0 = null; });
+stage.addEventListener("click", e => { const r = e.target.closest(".rev"); if(r) r.classList.toggle("open"); });
+addEventListener("resize", fit); fit(); show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script></body></html>
