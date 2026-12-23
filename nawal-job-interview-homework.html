@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Job Interview Homework</title>
+<meta name="claude:search" content="An interactive English listening homework page built around a model job interview recording for a social care role. Learners play the audio, answer multiple-choice and true-or-false questions, complete useful interview phrases, put the candidate's story in order, then read the script and copy a score report. Clean card layout with a dark green header and a progress bar.">
+<style>
+:root{color-scheme:light;--ink:#1d2b36;--mute:#5d6b76;--bg:#f6f8fa;--card:#fff;--line:#d9e1e7;--teal:#1f6f5c;--teal2:#e3f1ed;--coral:#e0553d;--coral2:#fdece8;--violet:#6a4fb3;--violet2:#efeaf9;--sky:#2b86c5;--sky2:#e6f2fa;--gold:#c98a0b;--gold2:#fbf3dc;--ok:#1b8a4b;--okbg:#e5f6ec;--bad:#c0392b;--badbg:#fdeceb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+header{background:#14493c;color:#fff;padding:18px 0 14px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:#cfe8e0;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#14493c}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.who input{padding:8px 10px;border-radius:8px;border:0;font-size:15px;min-width:0;flex:1 1 200px;max-width:320px}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:10px 0 6px}
+.bar{height:8px;background:#e5ebef;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);width:0}
+.sc{margin:6px 0;font-size:14px;color:var(--mute)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.sec>h3{margin:0 0 4px;font-size:17px}
+.sec>p.i{margin:0 0 10px;color:var(--mute);font-size:14px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff}
+.q .t{font-weight:600;margin-bottom:6px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;margin:5px 0;font-size:15px;cursor:pointer;color:var(--ink)}
+.opt:hover{background:#f1f5f8}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:6px;font-size:14px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+input.txt{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:#fff}
+textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit}
+.btn{border:0;background:var(--teal);color:#fff;border-radius:9px;padding:8px 14px;font-size:14px;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.pdf{background:var(--coral)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card{border:1.5px solid var(--violet);background:var(--violet2);border-radius:9px;padding:8px 10px;margin:5px 0;cursor:pointer;font-size:15px}
+.card.used{opacity:.35;pointer-events:none}
+.ord{border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin:5px 0;background:#fff;display:flex;gap:8px}
+.ord b{color:var(--violet)}
+details{margin:8px 0;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fafcfd}
+summary{cursor:pointer;font-weight:600;color:var(--sky)}
+audio{width:100%;margin:6px 0}
+.tip{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14493c;color:#fff;padding:10px 14px;border-radius:10px;max-width:90%;display:none;z-index:9;font-size:15px}
+.done-row{margin:18px 0 40px;padding:12px;background:var(--gold2);border-radius:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.repview{font-size:14px;line-height:1.45}.repview .r{margin:1px 0;white-space:pre-wrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:6px 0}
+.steps div{border-radius:10px;padding:8px 10px;font-size:14px}
+@media(max-width:520px){header h1{font-size:19px}}
+</style></head><body>
+<header><div class="wrap">
+<h1>Homework: A Model Job Interview</h1>
+<p>Listen to a real-style job interview, answer the questions, and collect useful phrases for your practice interview on Monday. Write your name first. Your answers are saved automatically on this device.</p>
+<div class="who"><input id="nm" placeholder="Your name" aria-label="Your name"></div>
+</div></header>
+<div class="wrap"><div class="prog"><div class="bar"><i id="barI"></i></div><div class="sc" id="sum"></div></div><div id="main"></div></div>
+<div class="tip" id="tip"></div>
+<script>const D={"MCQ": [["What job is Helen interviewing for?", ["Family Support Coordinator", "Social Worker", "HR Manager"], 0], ["How many years of experience does Helen have?", ["More than ten", "More than twenty", "Thirty"], 1], ["How many people were in her team?", ["Five", "Fifteen", "Fifty"], 1], ["Why did Helen leave her last job?", ["She lost her job", "For personal reasons", "She moved to another city"], 1], ["What is her biggest strength?", ["She speaks three languages", "She is good with computers", "She is patient and calm"], 2], ["What was the family's problem in her story?", ["They couldn't pay their rent", "Their child was ill", "They lost their car"], 0], ["Where does Helen see herself in five years?", ["Working abroad", "Leading a programme and training new social workers", "Retired at home"], 1], ["When will the centre contact the candidates?", ["Tomorrow", "Next month", "By the end of next week"], 2]], "TF": [["David Hughes is the HR manager.", true], ["Helen started her career as a teacher.", false], ["Helen managed more than two hundred cases a year.", true], ["In the past, Helen found it difficult to say no.", true], ["Helen arranged emergency support for six months.", false], ["The father found a new job three months later.", true], ["Helen didn't read anything about the centre before the interview.", false], ["Helen asks about the salary.", false]], "FILL": [["\"Thank you for ______ me.\"", ["inviting"], "inviting"], ["\"I was ______ for a team of fifteen people.\"", ["responsible"], "responsible"], ["\"I had to leave for ______ reasons.\"", ["personal"], "personal"], ["\"For ______, many families came to our office when they were angry.\"", ["example"], "example"], ["\"That's a good ______.\"", ["question"], "question"], ["\"In the ______, I found it difficult to say no.\"", ["past"], "past"], ["\"Hmm, let me ______.\"", ["think"], "think"], ["\"I look ______ to hearing from you.\"", ["forward"], "forward"]], "STORY": ["A mother came to Helen's office with three children.", "Her husband had lost his job, and they couldn't pay their rent.", "Helen listened to her story and checked her documents.", "Helen contacted a housing charity and arranged emergency support.", "Helen helped the husband with his CV.", "The family kept their home, and the father found a new job."], "STORY_SHUF": [3, 0, 5, 2, 4, 1], "SCRIPT": ["DAVID: Good morning. You must be Helen Carter. I'm David Hughes, the HR manager here at Greenfield Family Centre. Please, have a seat.", "HELEN: Good morning, Mr Hughes. Thank you for inviting me. It's a pleasure to meet you.", "DAVID: Thank you for coming. So, this interview is for the Family Support Coordinator role. Let's start. Could you tell me a little about yourself?", "HELEN: Of course. I'm a social welfare professional with more than twenty years of experience. I started my career as a social worker, and later I became the head of a department in a large welfare organisation. I was responsible for a team of fifteen people, and we supported families with financial and social problems. I'm good at listening to people and at organising a team. Now I'm looking for a role where I can use my experience to help families in the community.", "DAVID: That's very interesting. Why did you leave your last job?", "HELEN: I had to leave for personal reasons. My family needed me at home for a while. Now things have changed, and I'm ready for a new challenge.", "DAVID: I see. What would you say are your main strengths?", "HELEN: I think my biggest strength is that I'm patient and calm. For example, many families came to our office when they were angry or very worried. I always listened first, and that helped them feel respected. I'm also very organised. I managed more than two hundred cases a year.", "DAVID: And what about your weaknesses?", "HELEN: That's a good question. In the past, I found it difficult to say no, so I sometimes took on too much work. Now I plan my week carefully, and I share tasks with my team.", "DAVID: Good. Can you tell me about a difficult situation at work, and what you did?", "HELEN: Yes. A few years ago, a mother came to us with three children. Her husband had lost his job, and they couldn't pay their rent. She was very upset, and she was afraid they would lose their home. First, I listened to her story and checked her documents. Then I contacted a housing charity and arranged emergency support for two months. I also helped her husband with his CV. In the end, the family kept their home, and three months later the father found a new job. I learned that small, quick actions can change a family's life.", "DAVID: That's a great example. Why do you want to work for Greenfield Family Centre?", "HELEN: I've read about your work with families and elderly people, and I really admire it. I believe everyone deserves to be treated with dignity, and that's exactly what your centre does. I'd like to be part of a team that makes a real difference.", "DAVID: Thank you. One more question. Where do you see yourself in five years?", "HELEN: Hmm, let me think. In five years, I hope I'll be leading a programme here, and maybe training new social workers.", "DAVID: Wonderful. Do you have any questions for us?", "HELEN: Yes, two questions, please. What would a typical day look like in this role? And when can I expect to hear from you?", "DAVID: Good questions. A typical day includes home visits in the morning and meetings with our partners in the afternoon. And we'll contact all candidates by the end of next week.", "HELEN: That sounds great. Thank you very much for your time. I look forward to hearing from you.", "DAVID: Thank you, Helen. It was very nice to meet you."]};
+
+const KEY='hw20_interview_v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+['a','c'].forEach(k=>S[k]=S[k]||{});S.name=S.name||'';S.ord=S.ord||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const Q={};
+function reg(id,label,html,res){Q[id]={label,html,res};return '<div id="q-'+id+'">'+html()+'</div>'}
+function refresh(id){const e=document.getElementById('q-'+id);if(e)e.innerHTML=Q[id].html();upd()}
+function mcq(id,text,opts,ans,n){
+  return reg(id,text,()=>{const a=S.a[id];let h='<div class="q"><div class="t">'+n+'. '+esc(text)+'</div>';
+    opts.forEach((o,i)=>{let c='opt';if(a!==undefined){if(i===ans)c+=' ok';else if(i===a)c+=' bad'}
+      h+='<button class="'+c+'" onclick="pick(\''+id+'\','+i+')">'+String.fromCharCode(97+i)+') '+esc(o)+'</button>'});
+    if(a!==undefined)h+='<div class="fb '+(a===ans?'ok':'bad')+'">'+(a===ans?'Correct!':'Correct answer: '+esc(opts[ans]))+'</div>';
+    return h+'</div>'},
+    ()=>{const a=S.a[id];return{user:a===undefined?'':opts[a],correct:opts[ans],ok:a===undefined?false:a===ans,done:a!==undefined}});
+}
+function pick(id,i){if(S.a[id]!==undefined)return;S.a[id]=i;save();refresh(id)}
+function tf(id,text,ans,n){
+  return reg(id,text,()=>{const a=S.a[id];let h='<div class="q"><div class="t">'+n+'. '+esc(text)+'</div><div class="row">';
+    [true,false].forEach(v=>{let c='opt';if(a!==undefined){if(v===ans)c+=' ok';else if(v===a)c+=' bad'}
+      h+='<button class="'+c+'" style="width:auto;min-width:110px" onclick="pickTf(\''+id+'\','+v+')">'+(v?'True':'False')+'</button>'});
+    h+='</div>';if(a!==undefined)h+='<div class="fb '+(a===ans?'ok':'bad')+'">'+(a===ans?'Correct!':'Correct answer: '+(ans?'True':'False'))+'</div>';
+    return h+'</div>'},
+    ()=>{const a=S.a[id];return{user:a===undefined?'':(a?'True':'False'),correct:ans?'True':'False',ok:a===undefined?false:a===ans,done:a!==undefined}});
+}
+function pickTf(id,v){if(S.a[id]!==undefined)return;S.a[id]=v;save();refresh(id)}
+function fill(id,text,accept,show,n){
+  return reg(id,text,()=>{const a=S.a[id]||'';const c=S.c[id];
+    let h='<div class="q"><div class="t">'+n+'. '+esc(text)+'</div><input class="txt" value="'+esc(a)+'" placeholder="Type the missing word" oninput="S.a[\''+id+'\']=this.value;save()" '+(c?'readonly':'')+'>';
+    if(!c)h+='<button class="btn" onclick="chk(\''+id+'\')">Check</button>';
+    else{const ok=accept.includes(norm(a));h+='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'Correct!':'Correct answer: '+esc(show))+'</div>'}
+    return h+'</div>'},
+    ()=>{const a=S.a[id]||'';return{user:a,correct:show,ok:accept.includes(norm(a)),done:!!S.c[id]}});
+}
+function chk(id){if(!String(S.a[id]||'').trim()){tip('Type a word first.');return}S.c[id]=1;save();refresh(id)}
+function story(){
+  return reg('story','Put Helen\'s story in order',()=>{
+    const o=S.ord;const done=S.c.story;let h='<div class="q"><div class="t">Tap the sentences in the correct order.</div>';
+    D.STORY_SHUF.forEach(i=>{h+='<div class="card'+(o.includes(i)?' used':'')+'" onclick="addOrd('+i+')">'+esc(D.STORY[i])+'</div>'});
+    h+='<div style="margin-top:10px">';o.forEach((i,k)=>{h+='<div class="ord"><b>'+(k+1)+'</b><span>'+esc(D.STORY[i])+'</span></div>'});h+='</div>';
+    if(!done)h+='<button class="btn" onclick="chkOrd()">Check</button><button class="btn alt" onclick="clrOrd()">Start again</button>';
+    else{const ok=o.every((v,k)=>v===k);h+='<div class="fb '+(ok?'ok':'bad')+'">'+(ok?'Correct! What happened, what Helen did, and the result.':'Correct order: '+D.STORY.map((s,k)=>(k+1)+'. '+s).join(' '))+'</div>'}
+    return h+'</div>'},
+    ()=>{const o=S.ord;const ok=o.length===6&&o.every((v,k)=>v===k);return{user:o.map(i=>i+1).join(', '),correct:'1, 2, 3, 4, 5, 6 (story order)',ok,done:!!S.c.story}});
+}
+function addOrd(i){if(S.c.story||S.ord.includes(i))return;S.ord.push(i);save();refresh('story')}
+function clrOrd(){S.ord=[];save();refresh('story')}
+function chkOrd(){if(S.ord.length<6){tip('Put all six sentences in order first.');return}S.c.story=1;save();refresh('story')}
+function sec(t,i,b){return '<div class="sec"><h3>'+t+'</h3><p class="i">'+i+'</p>'+b+'</div>'}
+function upd(){let d=0,t=0,p=0;Object.keys(Q).forEach(id=>{const r=Q[id].res();t++;if(r.done)d++;if(r.ok)p++});
+  document.getElementById('barI').style.width=Math.round(100*d/t)+'%';document.getElementById('sum').textContent='Done: '+d+' / '+t+'   Score: '+p+' / '+t}
+function reportText(){let d=0,t=0,p=0;const rows=[];let n=0;
+  Object.keys(Q).forEach(id=>{const r=Q[id].res();t++;if(r.done)d++;if(r.ok)p++;n++;
+    rows.push({t:n+'. '+Q[id].label,b:1});rows.push({t:'   Your answer: '+(r.user===''?'(no answer)':r.user)+(r.ok?'  [correct]':'  [check]'),c:r.ok?'ok':'bad'});
+    if(!r.ok)rows.push({t:'   Correct: '+r.correct,c:'ok'});rows.push({t:''})});
+  const head=['Homework after Class 20: Model Job Interview','Name: '+(S.name||'(not written)')+'   Date: '+new Date().toLocaleDateString('en-GB'),'Score: '+p+' / '+t+' | Completed: '+d+' / '+t,''];
+  return{head,rows,text:head.join('\n')+'\n'+rows.map(r=>r.t).join('\n')}}
+function report(){
+  if(!S.name.trim()){tip('Please write your name at the top first.');window.scrollTo(0,0);const e=document.getElementById('nm');e.focus();e.style.outline='3px solid #e0553d';return}
+  const R=reportText();let e=document.getElementById('rep');
+  if(!e){e=document.createElement('div');e.className='sec repview';e.id='rep';document.getElementById('main').appendChild(e)}
+  e.innerHTML='<h3>Your report</h3><p class="i">Press <b>Copy report</b>, then paste it into WhatsApp to your teacher.</p><button class="btn" onclick="copyRep()">Copy report</button>'
+   +'<div style="margin-top:10px">'+R.head.map(x=>'<div class="r"><b>'+esc(x)+'</b></div>').join('')+R.rows.map(r=>'<div class="r" style="'+(r.b?'font-weight:600;':'')+(r.c==='ok'?'color:var(--ok)':r.c==='bad'?'color:var(--bad)':'')+'">'+(esc(r.t)||'&nbsp;')+'</div>').join('')+'</div>'
+   +'<textarea id="rt" readonly hidden style="min-height:160px;margin-top:10px"></textarea>';
+  e.scrollIntoView({behavior:'smooth'})}
+function copyRep(){const txt=reportText().text;const ta=document.getElementById('rt');const fb=()=>{ta.value=txt;ta.hidden=false;ta.focus();ta.select();tip('Select all the text in the box and copy it.')};
+  try{navigator.clipboard.writeText(txt).then(()=>tip('Report copied. Now paste it to your teacher.')).catch(fb)}catch(e){fb()}}
+let tt;function tip(h){const e=document.getElementById('tip');e.innerHTML=h;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',4000)}
+function init(){
+  const nm=document.getElementById('nm');nm.value=S.name;nm.oninput=()=>{S.name=nm.value;save()};
+  let h='';
+  h+=sec('Listen','Helen Carter has a job interview at Greenfield Family Centre, a charity that helps families. David Hughes is the HR manager. The recording is about 3 and a half minutes.',
+    '<audio controls preload="metadata" src="nawal-interview-audio/interview.mp3"></audio><div class="steps"><div style="background:var(--sky2)"><b>Step 1</b><br>Listen once. Just listen.</div><div style="background:var(--violet2)"><b>Step 2</b><br>Do parts 1 and 2.</div><div style="background:var(--teal2)"><b>Step 3</b><br>Listen again. Do parts 3 and 4.</div></div>');
+  h+=sec('1. The interview','Choose the correct answer.',D.MCQ.map((q,i)=>mcq('m'+i,q[0],q[1],q[2],i+1)).join(''));
+  h+=sec('2. True or false?','Choose True or False.',D.TF.map((q,i)=>tf('t'+i,q[0],q[1],i+1)).join(''));
+  h+=sec('3. Interview phrases','Listen again. Write the missing word. These phrases are useful for your interview on Monday!',D.FILL.map((q,i)=>fill('f'+i,q[0],q[1],q[2],i+1)).join(''));
+  h+=sec('4. Helen\'s story','When David asks about a difficult situation, Helen tells a story in three parts: what happened, what she did, and the result.',story());
+  h+=sec('Script','Read the script after you finish. Underline phrases you want to use on Monday.','<details><summary>Show the script</summary>'+D.SCRIPT.map(l=>'<p style="margin:6px 0">'+esc(l)+'</p>').join('')+'</details>');
+  h+='<div class="sec" style="background:var(--gold2);border-color:#e6d3a0"><h3>Ready for Monday?</h3><p class="i" style="color:var(--ink)">Now practise your own answers to the five questions aloud. Use Helen\'s phrases!</p></div>';
+  h+='<div class="done-row"><b>Finished?</b><button class="btn pdf" onclick="report()">My report</button></div>';
+  document.getElementById('main').innerHTML=h;upd();
+}
+init();
+</script>
+</body></html>
