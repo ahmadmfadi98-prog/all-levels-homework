@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 7 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5f5f5f,#a9a9a9);--line:light-dark(#d6d6d6,#3a3a3a);--fill:light-dark(#f2f2f2,#1d1e21);--tile:light-dark(#111111,#f2f2f2);--tileInk:light-dark(#ffffff,#111111);--ok:light-dark(#11713a,#5fd38d);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+h1,h2,h3{font-family:Gelasio,Georgia,serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.cover{border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:18px 0;display:grid;gap:12px}
+.cover h1{font-size:clamp(34px,8vw,50px)}
+.cover p{margin:0;color:var(--soft)}
+.name{display:grid;gap:6px}
+.name label{font-weight:800;font-size:14px}
+.name input{border:2px solid var(--ink);background:var(--bg);padding:12px;font-size:17px;min-height:48px;width:100%}
+.progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;margin-top:18px}
+.bar{flex:1;height:8px;background:var(--fill)}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.progress span{font-weight:800;font-size:14px;white-space:nowrap}
+</style>
+<header class="cover">
+  <h1>Level 7 Review</h1>
+  <p>Listening · Vocabulary · Grammar · Speaking · Reading · 40 questions</p>
+  <div class="name"><label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="Type your full name"></div>
+</header>
+<div class="progress" id="prog"><div class="bar"><i id="barI"></i></div><span id="cnt">0 / 40</span></div>
+
+<style>
+.sec{margin-top:30px}
+.sh{display:flex;align-items:stretch;gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-bottom:6px}
+.sh b{background:var(--tile);color:var(--tileInk);font-family:Gelasio,Georgia,serif;font-size:24px;width:52px;display:grid;place-content:center}
+.sh h2{font-size:26px;padding:10px 14px}
+.part{margin-top:20px}
+.ph{font-weight:800;font-size:13px;letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.task{font-style:italic;color:var(--soft);margin:0 0 12px;font-size:15px}
+audio{width:100%;margin:4px 0 14px}
+.box{border:2px solid var(--ink);background:var(--fill);padding:10px 12px;text-align:center;font-weight:800;margin-bottom:14px;line-height:1.9}
+.box span{display:inline-block;margin:0 10px}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}
+.stem{margin:0 0 10px}
+.stem .n{font-family:Gelasio,Georgia,serif;font-weight:700;margin-right:6px}
+.gap{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink);text-align:center;font-weight:800;padding:0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--line);background:var(--bg);padding:9px 14px;min-height:44px;cursor:pointer;text-align:left;flex:0 1 auto}
+.opts button[aria-pressed=true]{background:var(--tile);color:var(--tileInk);border-color:var(--tile)}
+.opts button:disabled{cursor:default}
+.q input.txt{border:2px solid var(--ink);background:var(--bg);padding:10px;font-size:16px;min-height:46px;width:100%}
+.dlg{background:var(--fill);padding:12px 14px;margin-bottom:8px}
+.dlg p{margin:4px 0;display:grid;grid-template-columns:26px 1fr;gap:6px}
+.dlg p b{font-family:Gelasio,Georgia,serif}
+.art{background:var(--fill);padding:18px}
+.art h3{font-size:26px}
+.art .sub{font-family:Gelasio,Georgia,serif;font-style:italic;color:var(--soft);margin:2px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.art p{margin:0 0 10px;display:grid;grid-template-columns:22px 1fr;gap:8px}
+.art p b{font-family:Gelasio,Georgia,serif}
+.mark{margin-top:8px;font-size:14px;font-weight:800}
+.mark.ok{color:var(--ok)}.mark.bad{color:var(--bad)}
+</style>
+<div id="test"></div>
+
+<style>
+.send{margin-top:34px;display:grid;gap:10px}
+.send button{background:var(--tile);color:var(--tileInk);border:0;padding:16px;font-size:18px;font-weight:800;min-height:56px;cursor:pointer}
+.msg{color:var(--bad);font-weight:600;margin:0}
+.modal{position:fixed;inset:0;background:rgb(0 0 0 / .55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal div{background:var(--bg);padding:22px;max-width:420px;width:100%;border-top:4px solid var(--ink)}
+.modal h3{font-size:24px;margin-bottom:8px}
+.modal .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.modal button{flex:1 1 140px;min-height:48px;font-weight:800;border:2px solid var(--ink);background:var(--bg);cursor:pointer}
+.modal button.go{background:var(--tile);color:var(--tileInk)}
+</style>
+<div class="send" id="sendBox"><p class="msg" id="msg" hidden></p><button id="submit">Submit my answers</button></div>
+<div class="modal" id="modal" hidden><div><h3>Submit now?</h3><p id="mtext"></p><div class="row"><button id="back">Go back</button><button class="go" id="sure">Submit</button></div></div></div>
+
+<style>
+.result{margin-top:10px;border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:20px 0;display:grid;gap:14px}
+.result .who{font-size:15px;color:var(--soft);margin:0}
+.result .big{font-family:Gelasio,Georgia,serif;font-size:clamp(56px,16vw,84px);font-weight:700;line-height:1}
+.result .big small{font-size:.4em;color:var(--soft)}
+.grade{font-weight:800;font-size:20px}
+.rows{display:grid;gap:8px}
+.rows div{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:15px}
+.rows .t{height:10px;background:var(--fill)}
+.rows .t i{display:block;height:100%;background:var(--ink)}
+.rows span:last-child{text-align:right;font-weight:800}
+.tip{background:var(--fill);padding:12px 14px;font-weight:600;margin:0}
+.tip.ok{color:var(--ok)}.tip.bad{color:var(--bad)}
+.tip2{margin:0;color:var(--soft);font-size:14px}
+.retry{background:var(--tile);color:var(--tileInk);border:0;padding:14px;font-weight:800;min-height:50px;cursor:pointer}
+</style>
+<section id="result" hidden></section>
+</main>
+
+<script>
+{
+const T = (s) => s; // plain text helper
+const sections = [
+ { n: 1, title: 'Listening', parts: [
+  { label: 'Part A', task: 'Listen to three calls to a radio show. Choose the topic of each call.', audio: 'part-a.mp3', items: [
+   { s: 'Call 1: Zeynep and Mason discuss ___.', o: ['punctuality', 'dress and clothing', 'language'], a: 1 },
+   { s: 'Call 2: William and Paulina discuss ___.', o: ['greetings', 'taboos', 'language'], a: 0 },
+   { s: 'Call 3: Victor and Jill discuss ___.', o: ['table manners', 'taboos', 'language'], a: 2 } ] },
+  { label: 'Part B', task: 'Listen to three speakers. Choose the correct answer.', audio: 'part-b.mp3', items: [
+   { s: 'Speaker 1: Favorite reading format', o: ['e-reader', 'blogs', 'print books'], a: 1 },
+   { s: 'Speaker 2: Favorite kind of book', o: ['science fiction', 'mysteries', 'crime fiction'], a: 0 },
+   { s: 'Speaker 3: Favorite reading format', o: ['podcasts', 'newspapers', 'magazines'], a: 2 } ] },
+  { label: 'Part C', task: 'Listen to a doctor and three patients. Choose the correct words. There are three extra choices.', audio: 'part-c.mp3', box: ['a decongestant', 'a painkiller', 'dizziness', 'feeling tired', 'once a day', 'twice a day'], items: [
+   { s: 'Conversation 1: The medication is ___.', a: 'a painkiller' },
+   { s: 'Conversation 2: The dosage is ___.', a: 'twice a day' },
+   { s: 'Conversation 3: The side effects are ___.', a: 'feeling tired' } ] } ] },
+ { n: 2, title: 'Vocabulary', parts: [
+  { label: 'Part A', task: 'Choose the correct word or phrase.', items: [
+   { s: 'Arriving late to a business meeting is ___ in many countries.', o: ['impolite', 'customary', 'punctual'], a: 0 },
+   { s: 'Knowing how to greet people from other cultures is part of ___.', o: ['table manners', 'cultural literacy', 'taboo'], a: 1 } ] },
+  { label: 'Part B', task: 'Choose the correct word or phrase.', items: [
+   { s: 'There was coffee on my suit, so I had it ___.', o: ['delivered', 'dry-cleaned', 'shortened'], a: 1 },
+   { s: 'My passport expires next month. I need to get it ___.', o: ['renewed', 'repaired', 'lengthened'], a: 0 } ] },
+  { label: 'Part C', task: 'Choose the correct word or phrase.', items: [
+   { s: 'I couldn’t put that thriller down. It was ___.', o: ['a page-turner', 'trash', 'hard to follow'], a: 0 },
+   { s: 'She wrote the story of her own life in her ___.', o: ['biography', 'autobiography', 'travel book'], a: 1 } ] },
+  { label: 'Part D', task: 'Choose the correct phrase.', items: [
+   { s: 'I stood up too fast, and the room started spinning.', o: ['I felt dizzy.', 'I had a rash.', 'My foot was swollen.'], a: 0 },
+   { s: 'I ate some bad chicken and was sick all night. I had ___.', o: ['a bruise', 'food poisoning', 'an itch'], a: 1 } ] },
+  { label: 'Part E', task: 'Choose the correct disaster.', items: [
+   { s: 'There was no rain for two years, so the farmers suffered from a terrible ___.', o: ['flood', 'drought', 'tsunami'], a: 1 },
+   { s: 'The ground shook for thirty seconds during the ___.', o: ['earthquake', 'tornado', 'landslide'], a: 0 } ] } ] },
+ { n: 3, title: 'Grammar', parts: [
+  { label: 'Part A', task: 'Choose the correct word or phrase.', items: [
+   { s: 'Ali’s car is outside, so he ___ at home.', o: ['must be', 'might not be', 'can be'], a: 0 },
+   { s: 'You’ve met my sister before, ___?', o: ['haven’t you', 'have you', 'didn’t you'], a: 0 },
+   { s: 'I’ll get my brother ___ my bike this weekend.', o: ['fix', 'to fix', 'fixing'], a: 1 },
+   { s: 'We’re having our kitchen ___ next week.', o: ['paint', 'painting', 'painted'], a: 2 },
+   { s: 'Excuse me, can you tell me where ___?', o: ['is the bank', 'the bank is', 'does the bank'], a: 1 },
+   { s: 'By the time we arrived, the movie ___.', o: ['started', 'has started', 'had started'], a: 2 },
+   { s: 'I’m so tired. I wish I ___ up so late last night.', o: ['didn’t stay', 'hadn’t stayed', 'haven’t stayed'], a: 1 } ] },
+  { label: 'Part B', task: 'Change to indirect speech. Type the missing words.', items: [
+   { s: 'My mom said, “Don’t forget your keys.” → My mom told me ___ my keys.', text: ['not to forget'] },
+   { s: 'Sami said, “The storm is getting stronger.” → Sami said that the storm ___ stronger.', text: ['was getting'] } ] } ] },
+ { n: 4, title: 'Speaking', parts: [
+  { label: 'Part A', task: 'Complete the conversation with the phrases from the box.', box: ['Please do', 'Lovely weather', 'do you mind if'],
+    dlg: [['A', 'Good morning. I’m Sara Haddad.'], ['B', 'Omar Khalil. Nice to meet you.'], ['A', 'Nice to meet you, too.'], ['B', '(29) ___, isn’t it?'], ['A', 'It really is. By the way, (30) ___ I call you Omar?'], ['B', 'Not at all. (31) ___.'], ['A', 'And please call me Sara.']],
+    items: [{ s: 'Gap 29', a: 'Lovely weather' }, { s: 'Gap 30', a: 'do you mind if' }, { s: 'Gap 31', a: 'Please do' }] },
+  { label: 'Part B', task: 'Complete the conversation with the phrases from the box.', box: ['to do it', 'sorry to bother you', 'I won’t be able to'],
+    dlg: [['A', 'I’m (32) ___, Noor, but could you possibly do me a favor?'], ['B', 'Sure, Lina. What do you need?'], ['A', 'I’m in meetings all afternoon. Could you pick up my package from the post office?'], ['B', 'Sorry, (33) ___. I have a class at four. But maybe I could get my brother (34) ___ for you.'], ['A', 'Could you? I’d really appreciate that.']],
+    items: [{ s: 'Gap 32', a: 'sorry to bother you' }, { s: 'Gap 33', a: 'I won’t be able to' }, { s: 'Gap 34', a: 'to do it' }] },
+  { label: 'Part C', task: 'Complete the conversation with the phrases from the box.', box: ['One second', 'hope no one got hurt', 'You won’t believe'],
+    dlg: [['A', 'Ali! (35) ___ what’s happening.'], ['B', 'What?'], ['A', 'There’s a flood warning for our area! The radio just told everyone to stay inside.'], ['B', 'OK… (36) ___. I’ll turn on the news.'], ['A', 'Look at all that water on the roads!'], ['B', 'Oh no. Let’s (37) ___.']],
+    items: [{ s: 'Gap 35', a: 'You won’t believe' }, { s: 'Gap 36', a: 'One second' }, { s: 'Gap 37', a: 'hope no one got hurt' }] } ] },
+ { n: 5, title: 'Reading', parts: [
+  { label: 'Part A', task: 'Read the article. Then choose the correct answer.',
+    art: ['Every day, doctors around the world see patients with the same common symptoms: a fever, a runny nose and a headache. Finding out exactly which illness is causing these problems is called a diagnosis, and it isn’t always easy. Is it the flu, a different virus, or COVID-19? The doctor needs the answer to choose the right treatment.',
+      'One way to find the answer is a diagnostic test. Scientists in many countries work to create tests for common infections. When a new contagious disease appears, they work as fast as they can. First, they study the virus or bacteria behind the disease so they can recognize it in a patient’s body. When the test is ready, the next challenge is to produce it in very large numbers, so doctors everywhere can use it. This can be difficult if the test needs materials that are rare or expensive.',
+      'Testing also helps to control contagious diseases. Sometimes there is no treatment for a new illness yet. Even then, a diagnosis is useful, because the patient knows how to protect other people, for example by staying at home or wearing a mask. Test results are also shared with health organizations. They watch where outbreaks are happening and take action to stop them from growing.'],
+    items: [
+     { s: 'What is a diagnosis?', o: ['the medicine a doctor gives', 'finding out what illness a patient has', 'the test a patient takes'], a: 1 },
+     { s: 'What is the next step after scientists create a new test?', o: ['making a lot of tests', 'teaching doctors about it', 'selling it in pharmacies'], a: 0 },
+     { s: 'How does a diagnosis help when there is no treatment yet?', o: ['the patient can choose a medicine', 'the patient can avoid giving the disease to others', 'the patient can tell the government'], a: 1 } ] } ] },
+];
+
+// number every item and give choice options to box items
+const all = [];
+sections.forEach(sec => sec.parts.forEach(pt => pt.items.forEach(it => {
+  it.num = all.length + 1; it.sec = sec.title;
+  if (pt.box) { it.o = pt.box; it.a = pt.box.indexOf(it.a); }
+  all.push(it);
+})));
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KEY = 'l7-review-test-v2';
+const MAILTO = 'Daliaebrahim2353@gmail.com';
+if (location.hash === '#reset') { try { localStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname); }
+let st = { name: '', ans: {}, done: false, at: '' };
+try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) st = saved; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+const stemHTML = (it) => {
+  const filled = it.text ? (st.ans[it.num] || '') : (st.ans[it.num] !== undefined ? it.o[st.ans[it.num]] : '');
+  const g = `<span class="gap" id="g${it.num}">${esc(filled) || '&nbsp;'}</span>`;
+  const body = it.s.includes('___') ? esc(it.s).replace('___', g) : esc(it.s);
+  return `<p class="stem"><span class="n">${it.num}.</span>${body}</p>`;
+};
+const itemHTML = (it) => {
+  const ctrl = it.text
+    ? `<input class="txt" id="t${it.num}" data-n="${it.num}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">`
+    : `<div class="opts">${it.o.map((o, k) => `<button type="button" data-n="${it.num}" data-k="${k}" aria-pressed="${st.ans[it.num] === k}">${it.box ? '' : '<b>' + 'abc'[k] + '</b>&nbsp; '}${esc(o)}</button>`).join('')}</div>`;
+  return `<div class="q" id="q${it.num}">${stemHTML(it)}${ctrl}<div class="mark" id="m${it.num}"></div></div>`;
+};
+document.getElementById('test').innerHTML = sections.map(sec => `
+  <section class="sec"><div class="sh"><b>${sec.n}</b><h2>${sec.title}</h2></div>
+  ${sec.parts.map(pt => `<div class="part"><div class="ph">${pt.label.toUpperCase()}</div><p class="task">${esc(pt.task)}</p>
+    ${pt.audio ? `<audio controls preload="metadata" src="l7test-audio/${pt.audio}" controlsList="nodownload"></audio>` : ''}
+    ${pt.art ? `<div class="art"><h3>Testing for Illness</h3><div class="sub">How doctors find the answer</div>${pt.art.map((t, i) => `<p><b>${i + 1}</b><span>${esc(t)}</span></p>`).join('')}</div>` : ''}
+    ${pt.box ? `<div class="box">${pt.box.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}
+    ${pt.dlg ? `<div class="dlg">${pt.dlg.map(([w, t]) => `<p><b>${w}</b><span>${esc(t)}</span></p>`).join('')}</div>` : ''}
+    ${pt.items.map(itemHTML).join('')}</div>`).join('')}
+  </section>`).join('');
+
+const nm = document.getElementById('nm');
+nm.value = st.name;
+document.querySelectorAll('.txt').forEach(i => i.value = st.ans[i.dataset.n] || '');
+
+const answered = () => all.filter(it => it.text ? (st.ans[it.num] || '').trim() : st.ans[it.num] !== undefined).length;
+const prog = () => { const a = answered(); document.getElementById('cnt').textContent = a + ' / 40'; document.getElementById('barI').style.width = (a / 40 * 100) + '%'; };
+const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+const right = it => it.text ? it.text.some(t => norm(t) === norm(st.ans[it.num] || '')) : st.ans[it.num] === it.a;
+
+document.getElementById('test').addEventListener('click', e => {
+  const b = e.target.closest('.opts button'); if (!b || st.done) return;
+  const n = +b.dataset.n, k = +b.dataset.k; st.ans[n] = k;
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const it = all[n - 1]; const g = document.getElementById('g' + n); if (g) g.textContent = it.o[k];
+  save(); prog(); snap();
+});
+document.getElementById('test').addEventListener('input', e => {
+  const i = e.target.closest('.txt'); if (!i || st.done) return;
+  st.ans[i.dataset.n] = i.value; const g = document.getElementById('g' + i.dataset.n); if (g) g.textContent = i.value || '\u00a0';
+  save(); prog(); snap();
+});
+nm.addEventListener('input', () => { st.name = nm.value; save(); snap(); });
+// only one recording plays at a time
+document.querySelectorAll('audio').forEach(a => a.addEventListener('play', () => document.querySelectorAll('audio').forEach(x => x !== a && x.pause())));
+
+const msg = document.getElementById('msg'), modal = document.getElementById('modal');
+document.getElementById('submit').addEventListener('click', () => {
+  if (!st.name.trim()) { msg.hidden = false; msg.textContent = 'Please type your name at the top first.'; nm.focus(); nm.scrollIntoView({ block: 'center' }); return; }
+  msg.hidden = true;
+  const left = 40 - answered();
+  document.getElementById('mtext').textContent = left ? `You have ${left} unanswered question${left > 1 ? 's' : ''}. You can’t change your answers after you submit.` : 'You answered all 40 questions. You can’t change your answers after you submit.';
+  modal.hidden = false; document.getElementById('sure').focus();
+});
+document.getElementById('back').addEventListener('click', () => modal.hidden = true);
+document.getElementById('sure').addEventListener('click', () => {
+  modal.hidden = true;
+  if (!st.name.trim()) return;
+  st.done = true;
+  const d = new Date(); st.at = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  save(); snap(); finish(true);
+});
+
+function finish(scroll) {
+  nm.disabled = true;
+  document.querySelectorAll('.opts button, .txt').forEach(x => x.disabled = true);
+  document.getElementById('sendBox').hidden = true;
+  let score = 0; const per = {};
+  all.forEach(it => {
+    const ok = right(it); if (ok) score++;
+    per[it.sec] = per[it.sec] || [0, 0]; per[it.sec][1]++; if (ok) per[it.sec][0]++;
+    const m = document.getElementById('m' + it.num);
+    const corr = it.text ? it.text[0] : it.o[it.a];
+    m.className = 'mark ' + (ok ? 'ok' : 'bad');
+    m.textContent = ok ? '✓ Correct' : '✗ Correct answer: ' + corr;
+  });
+  const pct = score / 40;
+  const grade = pct >= .9 ? 'Excellent!' : pct >= .75 ? 'Very good!' : pct >= .6 ? 'Good work.' : 'Keep practising.';
+  const res = document.getElementById('result');
+  res.innerHTML = `<div class="result"><p class="who">${esc(st.name)} · ${esc(st.at)}</p>
+    <div class="big">${score}<small> / 40</small></div><div class="grade">${grade}</div>
+    <div class="rows">${Object.entries(per).map(([k, [a, b]]) => `<div><span>${k}</span><span class="t"><i style="width:${a / b * 100}%"></i></span><span>${a} / ${b}</span></div>`).join('')}</div>
+    <p class="tip" id="sendState">Sending your result to your teacher…</p><button type="button" class="retry" id="retry" hidden>Try again</button><p class="tip2">Scroll down to see the correct answers.</p></div>`;
+  res.hidden = false;
+  document.querySelector('main').insertBefore(res, document.getElementById('prog'));
+  document.getElementById('prog').hidden = true;
+  if (scroll) res.scrollIntoView({ block: 'start' });
+  st.score = score; st.per = per;
+  document.getElementById('retry').addEventListener('click', sendResult);
+  if (st.sent) showSent(); else sendResult();
+}
+function showSent() { const s = document.getElementById('sendState'); s.textContent = '✓ Your result was sent to your teacher.'; s.className = 'tip ok'; document.getElementById('retry').hidden = true; }
+function sendResult() {
+  const s = document.getElementById('sendState'), b = document.getElementById('retry');
+  s.textContent = 'Sending your result to your teacher…'; s.className = 'tip'; b.hidden = true;
+  const lines = all.map(it => {
+    const given = it.text ? (st.ans[it.num] || '') : (st.ans[it.num] !== undefined ? it.o[st.ans[it.num]] : '');
+    return `${it.num}. ${given || '(no answer)'} ${right(it) ? '✓' : '✗ (' + (it.text ? it.text[0] : it.o[it.a]) + ')'}`;
+  }).join('\n');
+  const body = {
+    _subject: `Level 7 Review: ${st.name} ${st.score}/40`, _template: 'table', _captcha: 'false',
+    Name: st.name, Score: `${st.score} / 40`, Date: st.at,
+    Listening: st.per.Listening.join(' / '), Vocabulary: st.per.Vocabulary.join(' / '), Grammar: st.per.Grammar.join(' / '), Speaking: st.per.Speaking.join(' / '), Reading: st.per.Reading.join(' / '),
+    Answers: lines,
+  };
+  fetch('https://formsubmit.co/ajax/' + MAILTO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.json()).then(j => { if (String(j.success) === 'true') { st.sent = true; save(); showSent(); } else throw new Error(j.message || 'not sent'); })
+    .catch(() => { s.textContent = '✗ Your result did not send. Check your internet and tap Try again. If it still does not work, take a screenshot of this screen and send it to your teacher.'; s.className = 'tip bad'; b.hidden = false; });
+}
+
+function snap() {}
+prog();
+if (st.done) finish(false);
+}
+</script>
+</body>
+</html>
