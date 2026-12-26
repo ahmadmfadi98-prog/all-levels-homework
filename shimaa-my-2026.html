@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026, by Noor · Listening</title>
+<style>
+:root{--navy:#1E2A4A;--purple:#6B3A8B;--purple-l:#F0E3F5;--cream:#FAF6EC;--muted:#6B7280;--line:#E3DCC9}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--cream);color:var(--navy);line-height:1.55}
+.top{background:var(--navy);color:#fff;padding:22px 18px}.top small{color:#F5B841;font-weight:800;letter-spacing:.1em;font-size:.75rem}
+.top h1{font-family:Georgia,serif;margin:6px 0 2px;font-size:1.8rem}.top p{margin:0;color:#C9D2E8}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1.5px solid var(--line);border-left:8px solid var(--purple);border-radius:14px;padding:14px;margin-bottom:14px}
+audio{width:100%}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;border:1.5px solid var(--purple);background:var(--purple-l);color:var(--purple);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+button.on{background:var(--purple);color:#fff}.msg{color:#D8482F;font-weight:700}
+.script{display:none}.script.open{display:block}.script p{margin:0 0 12px}
+</style></head><body>
+<div class="top"><small>LISTENING · ABOUT 1½ MINUTES</small><h1>My 2026, by Noor</h1><p>My Year 2026</p></div>
+<main>
+<div class="card"><audio id="a" controls preload="metadata"></audio>
+<div class="row"><button id="back">⟲ 5 seconds</button><button id="slow">Slower</button></div><p class="msg" id="msg"></p></div>
+<div class="card"><button id="sbtn">Show the script</button><div class="script" id="script"></div></div>
+</main>
+<script>
+var LOCAL='shimaa-dec26-audio/my_2026_noor.mp3';
+var BACKUP='https://elevenlabsusercontent.com/database/workspace/e044b8aafd2a4ea29ac87bc6ecb72ac6/content_generation/content_asset/BqXss0t6A0p2iOwdKIqj/asset_preview.mp3?Expires=1798272000&KeyName=assets-cdn-key-1&Signature=B6scaO1xwwgc3t4OsxIZIse8Z_8=';
+var a=document.getElementById('a');
+a.addEventListener('error',function(){ if(!a.dataset.b){a.dataset.b=1;a.src=BACKUP;a.load()} else document.getElementById('msg').textContent='The audio is not available. Ask your teacher.' });
+a.src=LOCAL;
+document.getElementById('back').onclick=function(){a.currentTime=Math.max(0,a.currentTime-5)};
+document.getElementById('slow').onclick=function(){var on=this.classList.toggle('on');a.playbackRate=on?.85:1;this.textContent=on?'Slower: on':'Slower'};
+var S=["Hi, I'm Noor. It's the end of the year, so I want to tell you about my 2026. It was a busy year, but a good one.", "In January, I started a new hobby. I joined a painting class at a community centre near my house. I was terrible at first! My first painting was a cat, but my husband thought it was a horse. Now I paint every Saturday morning, and I really love it.", "In April, we travelled to Jordan to visit my husband's family. We stayed for ten days. We swam in the Dead Sea, and we ate the best mansaf of my life. My children didn't want to come home.", "The summer was very hot, so we stayed inside a lot. We watched films together every night, and my son taught me how to play chess. He always wins!", "In October, something sad happened. My grandmother died. She was ninety-two years old, and she was a wonderful woman. I flew to Cairo, and I stayed with my mother for two weeks. It was a hard time, but my family was together.", "The funniest moment of the year? It was in November, at my nephew's birthday party. My husband wanted to light the candles, but he burned his eyebrow! He laughed, and everyone took photos.", "And these days? I'm learning to cook Turkish food, and I'm reading a book about the history of Egypt. Every evening, I walk on the Corniche with my sister.", "So that was my 2026. What about you? How was your year?"];
+document.getElementById('script').innerHTML=S.map(function(p){return '<p>'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>'}).join('');
+document.getElementById('sbtn').onclick=function(){var on=document.getElementById('script').classList.toggle('open');this.textContent=on?'Hide the script':'Show the script'};
+</script></body></html>
