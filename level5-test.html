@@ -479,7 +479,7 @@ function pdf(r){
       y+=2;doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor.apply(doc,navy);doc.text(s.name+"  ("+s.score+" / "+s.max+")",M,y);y+=6;head();
       r.detail.filter(function(d){return d.sec===k}).forEach(function(d,i){
         doc.setFont("helvetica","normal");doc.setFontSize(8.8);
-        var c=[String(d.n),doc.splitTextToSize(t(qText(d.n)),cw[1]),doc.splitTextToSize(t(d.given||"(no answer)"),cw[2]),doc.splitTextToSize(d.ok?"correct":t(d.correct),cw[3])];
+        var c=[String(d.n),doc.splitTextToSize(t(qText(d.n)),cw[1]),(doc.setFont("helvetica","bold"),doc.splitTextToSize(t(d.given||"(no answer)"),cw[2]-2)),doc.splitTextToSize(d.ok?"correct":t(d.correct),cw[3]-2)];
         var h=Math.max(c[1].length,c[2].length,c[3].length)*3.8+2.6;
         if(y+h>284){doc.addPage();y=20;head()}
         if(i%2===0){doc.setFillColor(246,248,251);doc.rect(M,y-3.4,W-2*M,h,"F")}
