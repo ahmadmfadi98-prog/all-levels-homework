@@ -222,6 +222,7 @@ var TOTAL_ITEMS=45, STORE="l5test_v1", TEST="L5", OBJ=44, CMAX=2, WMIN=100, WMAX
 
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 function escI(s){return esc(s).replace(/&lt;(\/?)i&gt;/g,"<$1i>")}
+var EH="7b7b89a988d590c4e62ba38769c71a026d949c4e68342afe06d4ee733d966eb5";function isEditor(e){try{var b=new TextEncoder().encode(String(e||"").trim().toLowerCase());return crypto.subtle.digest("SHA-256",b).then(function(x){return Array.prototype.map.call(new Uint8Array(x),function(v){return ("0"+v.toString(16)).slice(-2)}).join("")===EH}).catch(function(){return false})}catch(err){return Promise.resolve(false)}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var S=null, tick=null, submitting=false, warned={};
 function load(){try{return JSON.parse(localStorage.getItem(STORE)||"null")}catch(e){return null}}
@@ -330,7 +331,7 @@ function begin(){
 }
 function openTest(resumed){
   $("#startCard").hidden=true;$("#testArea").hidden=false;
-  $("#whoName").textContent=S.name;$("#whoEmail").textContent=S.email;$("#whoAttempt").textContent="Attempt "+S.attempt+(S.maxAttempts?" of "+S.maxAttempts:"");
+  $("#whoName").textContent=S.name;$("#whoEmail").textContent=S.email;$("#whoAttempt").textContent="Attempt "+S.attempt+(S.maxAttempts&&S.attempt>S.maxAttempts?" (editor)":S.maxAttempts?" of "+S.maxAttempts:"");
   render();startTimer();window.scrollTo(0,0);
   if(resumed)toast("Welcome back! Your test continues. The timer did not stop.");
 }
@@ -391,8 +392,8 @@ function showResult(r){
     (r.writingText?'<div class="wtext">'+esc(r.writingText)+'</div>':'')+
     '<h3 class="sub">Your answers</h3><div class="ans">'+ansHtml(r)+'</div>'+
     '<div class="vbox" style="border-style:solid;border-color:#bcd9d9">✅ Your result has been sent to your teacher. Download your PDF report below and keep it.</div>'+
-    '<div class="actions"><button class="btn gold" id="pdfBtn" type="button">⬇ Download PDF report</button></div></div>';
-  $("#resultArea").hidden=false;$("#pdfBtn").onclick=function(){pdf(r)};window.scrollTo(0,0);
+    '<div class="actions"><button class="btn gold" id="pdfBtn" type="button">⬇ Download PDF report</button><button class="btn ghost" id="retakeBtn" type="button" style="display:none">↻ Take the test again (editor)</button></div></div>';
+  $("#resultArea").hidden=false;$("#pdfBtn").onclick=function(){pdf(r)};$("#retakeBtn").onclick=retake;isEditor(r.email||(S&&S.email)).then(function(ok){var rb=$("#retakeBtn");if(ok&&rb)rb.style.display=""});window.scrollTo(0,0);
 }
 
 function qText(n){return String(QS[n].t).replace(/<br>/g," / ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/\s+/g," ").trim()}
