@@ -496,6 +496,8 @@ function I(){S.integ=S.integ||{left:0,away:0,paste:0,copy:0,shots:0};return S.in
 function inBox(n){n=n&&n.nodeType===3?n.parentNode:n;return !!(n&&n.closest&&n.closest("textarea"))}
 function bump(k,msg){var i=I();i[k]=(i[k]||0)+1;save();if(msg)toast(msg,3500)}
 
+/* a closed message for one email must not lock the Start button for a corrected email */
+document.addEventListener("input",function(e){var id=e.target&&e.target.id;if(id==="studentEmail"||id==="studentName"){var b=$("#startBtn");if(b&&b.disabled&&!(S&&S.sid&&!S.result)){b.disabled=false;var m=$("#startMsg");if(m)m.hidden=true}}});
 /* 1. copy, paste, selection */
 ["copy","cut"].forEach(function(ev){document.addEventListener(ev,function(e){if(!on())return;e.preventDefault();bump("copy","🚫 Copying is not allowed in this test.")},true)});
 ["paste","drop"].forEach(function(ev){document.addEventListener(ev,function(e){if(!on())return;e.preventDefault();bump("paste","🚫 Pasting is not allowed. Please type your own answer.")},true)});
