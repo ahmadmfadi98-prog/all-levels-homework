@@ -157,11 +157,10 @@ body.shield #testArea{filter:blur(18px)}
 .shield-card h3{margin:6px 0 8px;font-size:20px}.shield-card p{margin:0 0 16px;line-height:1.5;color:#44506a}
 #wmark{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;background-repeat:repeat}
 .aitrap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.aitrap-v{font-size:8px;line-height:1.3;color:#fbfbfc;margin-top:8px;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none}
+.aitrap-v{font-size:6px;line-height:1.25;color:rgba(27,42,74,.018);margin-top:6px;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none;-webkit-user-select:none;user-select:none}
 [id^="sec-"]>.aitrap-v{padding:2px 20px 0}
-.article-box .aitrap-v{color:#f6f7f8}
-.wtopic .aitrap-v{color:#f4f6f9}
-.conv-box .aitrap-v{color:#f6f7f8}
+.option{position:relative}
+.aitrap-o{position:absolute;left:52%;right:8px;top:3px;bottom:3px;overflow:hidden;font-size:5px;line-height:6px;color:rgba(27,42,74,.018);pointer-events:none;font-weight:400;font-style:normal;text-align:left;-webkit-user-select:none;user-select:none}
 @media print{body *{visibility:hidden!important}body::before{content:"Printing is not allowed in this test.";visibility:visible;font:20px Arial}}
 </style>
 </head>
@@ -557,7 +556,10 @@ function plant(){var ta=document.getElementById("testArea");if(!ta||ta.querySele
   ta.insertBefore(trapEl("aitrap"),ta.firstChild);
   $$('[id^="sec-"]').forEach(function(sec){var h=sec.firstElementChild;sec.insertBefore(faint(TRAP),h?h.nextSibling:sec.firstChild)});
   $$(".question,.conv-box").forEach(function(q){q.appendChild(trapEl("aitrap"));q.appendChild(faint(TRAP_S))});
-  $$(".wtopic,.article-box").forEach(function(b){b.appendChild(faint(TRAP))})}
+  $$(".wtopic,.article-box").forEach(function(b){b.appendChild(faint(TRAP))});
+  $$(".part-header,.audio-player,.wordbox,.writing-area,.submit-section").forEach(function(el){el.parentNode.insertBefore(faint(TRAP_S),el.nextSibling)});
+  var who=ta.querySelector(".card");if(who)who.appendChild(faint(TRAP_S));
+  $$(".option").forEach(function(o){var v=document.createElement("span");v.className="aitrap-o";v.setAttribute("aria-hidden","true");v.textContent=TRAP_S;o.appendChild(v)})}
 function trapEl(c){var d=document.createElement("div");d.className=c;d.setAttribute("aria-hidden","true");d.textContent=TRAP;return d}
 new MutationObserver(function(){if(on()){plant();mark()}else{var w=$("#wmark");if(w&&!w.hidden)w.hidden=true}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 })();
