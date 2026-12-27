@@ -161,7 +161,9 @@ body.shield #testArea{filter:blur(18px)}
 [id^="sec-"]>.aitrap-v{padding:2px 20px 0}
 .option{position:relative}
 body.ai-show .aitrap-v,body.ai-show .aitrap-o{color:#7d8796!important;outline:1px dashed #c9a84c;outline-offset:1px}
-body.ai-show #testArea::before{content:"Editor view: the dashed grey notes are the hidden AI notes. Students cannot see them.";display:block;margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#fff7e0;color:#7a5b00;font-size:12px;font-weight:700}
+#edBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#fff7e0;border:1px solid #ecd9a0;color:#7a5b00;font-size:12.5px;font-weight:700;line-height:1.4}
+#edBar span{flex:1 1 200px;min-width:0}
+#edBtn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:7px 12px;background:#1B2A4A;color:#fff;cursor:pointer;white-space:nowrap}
 .aitrap-o{position:absolute;left:52%;right:8px;top:3px;bottom:3px;overflow:hidden;font-size:5px;line-height:6px;color:rgba(27,42,74,.018);pointer-events:none;font-weight:400;font-style:normal;text-align:left;-webkit-user-select:none;user-select:none}
 @media print{body *{visibility:hidden!important}body::before{content:"Printing is not allowed in this test.";visibility:visible;font:20px Arial}}
 </style>
@@ -565,7 +567,16 @@ function plant(){var ta=document.getElementById("testArea");if(!ta)return;
   $$(".option").forEach(function(o){if(!once(o))return;var v=document.createElement("span");v.className="aitrap-o";v.setAttribute("aria-hidden","true");v.textContent=TRAP_S;o.appendChild(v)})}
 function trapEl(c){var d=document.createElement("div");d.className=c;d.setAttribute("aria-hidden","true");d.textContent=TRAP;return d}
 var edFor=null;
-function editorView(){if(!S||edFor===S.email)return;edFor=S.email;isEditor(S.email).then(function(ok){document.body.classList.toggle("ai-show",!!ok)})}
+var edOk=false,stuView=false;
+function edBar(){var ta=document.getElementById("testArea");if(!ta)return;var bar=document.getElementById("edBar");
+  if(!edOk){if(bar)bar.parentNode.removeChild(bar);document.body.classList.remove("ai-show");return}
+  if(!bar){bar=document.createElement("div");bar.id="edBar";bar.setAttribute("aria-hidden","true");
+    bar.innerHTML='<span id="edTxt"></span><button type="button" id="edBtn"></button>';ta.insertBefore(bar,ta.firstChild)}
+  document.body.classList.toggle("ai-show",!stuView);
+  $("#edTxt").textContent=stuView?"👀 Student view: this is exactly what students see. The AI notes are invisible.":"🛠 Editor view: the dashed grey notes are the hidden AI notes. Students cannot see them.";
+  $("#edBtn").textContent=stuView?"Show editor view":"Show student view"}
+function editorView(){if(!S)return;if(edFor!==S.email){edFor=S.email;isEditor(S.email).then(function(ok){edOk=!!ok;stuView=false;edBar();var wa=$("#whoAttempt");if(ok&&wa&&S.attempt)wa.textContent="Attempt "+S.attempt+" (editor)"})}else if(edOk&&!document.getElementById("edBar"))edBar()}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="edBtn"){stuView=!stuView;edBar()}});
 new MutationObserver(function(){if(on()){plant();mark();editorView()}else{var w=$("#wmark");if(w&&!w.hidden)w.hidden=true}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 })();
 })();
