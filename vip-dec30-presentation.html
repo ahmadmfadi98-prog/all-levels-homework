@@ -129,7 +129,7 @@ document.getElementById("pkGo").addEventListener("click", () => {
   const k = pool[Math.floor(Math.random()*pool.length)]; used.push(k);
   const [n,c,q] = PK[k], ans = ORDER[turn % 3], others = ORDER.filter(x => x!==ans), ask = others[Math.floor(Math.random()*2)]; turn++;
   document.getElementById("pkCard").style.setProperty("--pc", c);
-  document.getElementById("pkCat").textContent = n; document.getElementById("pkQ").textContent = q;
+  document.getElementById("pkCat").textContent = `Card ${k+1} · ${n}`; document.getElementById("pkQ").textContent = q;
   document.getElementById("pkWho").innerHTML = `<b>${ask}</b> asks <b>${ans}</b>`;
   document.getElementById("pkLeft").textContent = `${PK.length - used.length} cards left`;
 });
