@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Animal Olympics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#eef4fb;--card:#fff;--ink:#172342;--muted:#56628a;--line:#d6e0ee;--sky:#2d6fd8;--snow:#ffffff;--sun:#ffb020;--pink:#e8508a;--soft:#f3f7fd;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1628;--card:#18213a;--ink:#eaf0ff;--muted:#a7b3d6;--line:#28345a;--soft:#1d2845;--sky:#79a8ff;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+.scene{height:170px;background:linear-gradient(#0b6e4f,#3ccf8e);position:relative;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{max-width:760px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tag{display:inline-block;font:800 12px "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);border:2px solid var(--pink);border-radius:6px;padding:1px 8px}
+h1{font:600 clamp(32px,6vw,46px)/1.05 "Fredoka",sans-serif;margin:8px 0 6px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font:600 21px/1.2 "Fredoka",sans-serif;margin:0 0 8px}
+audio{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{font:800 15px "Nunito",sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--card);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wait{color:var(--muted);font-weight:700}
+.form{display:grid;gap:6px}
+.form div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:5px 0}
+.form span:last-child{color:var(--muted)}
+details summary{cursor:pointer;font:600 19px "Fredoka",sans-serif;color:var(--sky);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .sh,details:not([open]) .hd{display:none}
+.line{display:grid;grid-template-columns:1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--soft)}
+.line b{color:var(--sky)}.line.d b{color:var(--pink)}
+.steps{margin:0;padding-left:20px}
+</style></head><body>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 800 170" preserveAspectRatio="xMidYMax slice">
+ <rect x="0" y="150" width="800" height="20" fill="#d9603b"/><g stroke="#fff" stroke-width="2" opacity=".7"><path d="M0 156H800M0 164H800"/></g>
+ <g transform="translate(300 70)"><rect x="70" y="0" width="70" height="80" fill="#ffd23f"/><rect x="0" y="30" width="70" height="50" fill="#e4e8f2"/><rect x="140" y="45" width="70" height="35" fill="#f0a868"/>
+ <text x="105" y="50" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="600" fill="#172342">1</text><text x="35" y="66" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="26" font-weight="600" fill="#172342">2</text><text x="175" y="72" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="600" fill="#172342">3</text></g>
+ <g fill="none" stroke="#ffd23f" stroke-width="5"><circle cx="110" cy="60" r="22"/><circle cx="690" cy="60" r="22"/></g><path d="M100 18l10 20 10-20M680 18l10 20 10-20" stroke="#fff" stroke-width="4" fill="none"/>
+</svg></div>
+<div class="wrap">
+ <span class="tag">Listening · Live commentary</span>
+ <h1>The Animal Olympics</h1>
+ <p class="lead">Who is the fastest? Who is the strongest? Who is the laziest? Jack, the commentator, calls seven crazy events. Listen and find the winners.</p>
+ <div class="card"><div id="player"></div><p class="wait" id="wait">The recording will appear here soon.</p>
+  <div class="row" id="speeds" hidden><button class="btn" type="button" aria-pressed="true" data-r="1">Normal speed</button><button class="btn" type="button" aria-pressed="false" data-r="0.85">Slower</button></div></div>
+ <div class="card"><ol class="steps"><li>Listen once. Who won each event?</li><li>Listen again and complete the sentences on your handout.</li><li>Listen a third time. Underline every word that ends in <b>-er</b> or <b>-est</b>, and every <b>more</b> and <b>most</b>.</li></ol></div>
+ <div class="card"><h2>Who won?</h2><div class="form"><div><span>1. The 100-metre race</span><span>______________</span></div><div><span>2. Weightlifting</span><span>______________</span></div><div><span>3. The beauty contest</span><span>______________</span></div><div><span>4. The brain quiz</span><span>______________</span></div><div><span>5. The sleeping competition</span><span>______________</span></div><div><span>6. The most dangerous animal</span><span>______________</span></div><div><span>7. The crowd's favourite</span><span>______________</span></div></div></div>
+ <details class="card"><summary><span class="sh">Show the script &#9662;</span><span class="hd">Hide the script &#9652;</span></summary><div id="script"></div></details>
+</div>
+<script>
+const AUDIO = "", LINES = [["", "Good evening, and welcome to the Animal Olympics! I'm your commentator, Jack, and what a night we have for you!"], ["", "Event number one: the one-hundred-metre race. On the track tonight: the cheetah, the horse... and the tortoise! And they're off! The horse is fast, but the cheetah is faster than the horse! Much faster! And the tortoise? The tortoise is still at the start line. The cheetah wins! The cheetah is the fastest animal on land!"], ["", "Event number two: weightlifting. The elephant is the biggest and the heaviest animal here tonight. The gorilla is very strong. He lifts a car! But wait, a tiny ant is lifting a leaf. That leaf is fifty times heavier than the ant! For its size, the ant is the strongest animal in the competition! Gold medal for the ant!"], ["", "Event number three: the beauty contest. The parrot is very colourful: red, blue and yellow. But here comes the peacock! Look at those feathers! The peacock is more colourful than the parrot, and the judges say he is the most beautiful bird in the world!"], ["", "Event number four: the brain quiz. The parrot can say twenty words. Clever! But the dolphin answered every question. The dolphin is more intelligent than the parrot. Tonight, the dolphin is the most intelligent animal in the stadium!"], ["", "Event number five: the sleeping competition. The cat slept for fifteen hours. The sloth slept for twenty hours! The sloth is lazier than the cat. It's the laziest animal in the Olympics! And it's the funniest too. Look, it's asleep on the winner's podium!"], ["", "Event number six: the most dangerous animal. Everyone thinks it's the shark. But no! It's the mosquito! The mosquito is more dangerous than the shark. Small, but very, very dangerous!"], ["", "And finally, the most popular animal with the crowd tonight? The panda! It didn't win any medals, but everybody loves it. Right now, the panda is more famous than all the winners!"], ["", "That's all from the Animal Olympics. Goodnight, everyone!"]];
+const sc = document.getElementById("script");
+LINES.forEach(([w,t]) => { const d = document.createElement("div"); d.className = "line"; const s = document.createElement("span"); s.textContent = t; d.append(s); sc.appendChild(d); });
+if (AUDIO) { const a = document.createElement("audio"); a.controls = true; a.preload = "metadata"; a.src = AUDIO; document.getElementById("player").appendChild(a);
+  document.getElementById("wait").hidden = true; const sp = document.getElementById("speeds"); sp.hidden = false;
+  sp.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; a.playbackRate = +b.dataset.r; sp.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }); }
+</script></body></html>
